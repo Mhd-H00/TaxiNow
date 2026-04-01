@@ -1,5 +1,7 @@
 # TaxiNow
 
+Utvikling av en drosje app som dekker behov for passasjerer med automatisering av en del av rutiner som trenger menneskelig involvering.
+
 # Project structure
 
 ```mermaid
