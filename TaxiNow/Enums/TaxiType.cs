@@ -1,4 +1,4 @@
-﻿namespace TaxiNow.Enums;
+namespace TaxiNow.Enums;
 {
     public enum TaxiType
     {
@@ -7,5 +7,3 @@
         SevenSeater,
         MiniBus
     }
-
-}

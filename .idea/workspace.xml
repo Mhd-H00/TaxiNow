@@ -5,7 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6be48bf9-eacb-41f8-97fd-7545ed3e0263" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/TaxiNow/Enums/TaxiType.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TaxiNow/Enums/TaxiType.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow/Enums/TaxiType.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -50,13 +51,14 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.MCP Project settings loaded": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "MainTaxiNow",
+    "git-widget-placeholder": "feature/projectlead-core",
     "ignore.virus.scanning.warn.message": "true",
     "junie.onboarding.icon.badge.shown": "true",
     "node.js.detected.package.eslint": "true",
@@ -79,7 +81,8 @@
       <workItem from="1774989689701" duration="1935000" />
       <workItem from="1774992196825" duration="3000" />
       <workItem from="1774992215396" duration="233000" />
-      <workItem from="1775032008960" duration="5013000" />
+      <workItem from="1775032008960" duration="5870000" />
+      <workItem from="1775045589008" duration="239000" />
     </task>
     <task id="LOCAL−00001" summary="Prosjekt struktur mapper er lagt til. Ikke slett .gitkeep filene, jeg slette de seinere.">
       <option name="closed" value="true" />
