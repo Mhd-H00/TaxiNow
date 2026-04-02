@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TaxiNow.Tests/TaxiNow.Tests.csproj" />
+  <Project Path="TaxiNow/TaxiNow.csproj" />
+</Solution>
