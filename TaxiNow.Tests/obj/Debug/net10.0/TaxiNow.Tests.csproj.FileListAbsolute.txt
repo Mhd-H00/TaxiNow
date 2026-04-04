@@ -102,3 +102,5 @@ C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow.Tests\obj\Debug\net10.0\refin
 C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow.Tests\obj\Debug\net10.0\TaxiNow.Tests.pdb
 C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow.Tests\obj\Debug\net10.0\TaxiNow.Tests.genruntimeconfig.cache
 C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow.Tests\obj\Debug\net10.0\ref\TaxiNow.Tests.dll
+C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow.Tests\bin\Debug\net10.0\Data\no.json
+C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow.Tests\bin\Debug\net10.0\Data\en.json

@@ -13,3 +13,5 @@ C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow\obj\Debug\net10.0\refint\Taxi
 C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow\obj\Debug\net10.0\TaxiNow.pdb
 C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow\obj\Debug\net10.0\TaxiNow.genruntimeconfig.cache
 C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow\obj\Debug\net10.0\ref\TaxiNow.dll
+C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow\bin\Debug\net10.0\Data\no.json
+C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow\bin\Debug\net10.0\Data\en.json

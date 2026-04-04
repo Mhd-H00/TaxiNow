@@ -1,4 +1,7 @@
-﻿using System.Text.Json;
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text.Json;
 using TaxiNow.Enums;
 using TaxiNow.Interfaces;
 
@@ -7,7 +10,7 @@ namespace TaxiNow.Services
     public class LanguageService : ILanguageProvider
     {
         private Language _currentLanguage;
-        private Dictionary<string, string> _translations;
+        private Dictionary<string, string> _translations = new Dictionary<string, string>();
         private readonly string _dataPath;
 
         public Language CurrentLanguage => _currentLanguage;

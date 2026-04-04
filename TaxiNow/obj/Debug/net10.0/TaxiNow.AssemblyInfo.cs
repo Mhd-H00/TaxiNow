@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TaxiNow")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1ffcf58cc16153cbea4e411a1efe0589bd2eaa1e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c2bee7519133106244208d60e33b26425b1f5ff4")]
 [assembly: System.Reflection.AssemblyProductAttribute("TaxiNow")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TaxiNow")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
