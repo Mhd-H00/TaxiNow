@@ -1,0 +1,20 @@
+﻿bin/
+obj/
+
+# Rider
+.idea/
+
+# Visual Studio
+*.user
+*.suo
+.vs/
+
+# Compiled files
+*.dll
+*.exe
+*.pdb
+*.cache
+
+# OS files
+.DS_Store
+Thumbs.db
