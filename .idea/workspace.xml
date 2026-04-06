@@ -10,39 +10,7 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6be48bf9-eacb-41f8-97fd-7545ed3e0263" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/TaxiNow/Models/User.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow.Tests/bin/Debug/net10.0/TaxiNow.Tests.dll" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow.Tests/bin/Debug/net10.0/TaxiNow.Tests.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow.Tests/bin/Debug/net10.0/TaxiNow.Tests.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow.Tests/bin/Debug/net10.0/TaxiNow.Tests.pdb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow.Tests/bin/Debug/net10.0/TaxiNow.dll" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow.Tests/bin/Debug/net10.0/TaxiNow.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow.Tests/bin/Debug/net10.0/TaxiNow.exe" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow.Tests/bin/Debug/net10.0/TaxiNow.exe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow.Tests/bin/Debug/net10.0/TaxiNow.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow.Tests/bin/Debug/net10.0/TaxiNow.pdb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow.Tests/obj/Debug/net10.0/TaxiNow.Tests.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow.Tests/obj/Debug/net10.0/TaxiNow.Tests.AssemblyInfo.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow.Tests/obj/Debug/net10.0/TaxiNow.Tests.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow.Tests/obj/Debug/net10.0/TaxiNow.Tests.AssemblyInfoInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow.Tests/obj/Debug/net10.0/TaxiNow.Tests.csproj.AssemblyReference.cache" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow.Tests/obj/Debug/net10.0/TaxiNow.Tests.csproj.AssemblyReference.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow.Tests/obj/Debug/net10.0/TaxiNow.Tests.dll" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow.Tests/obj/Debug/net10.0/TaxiNow.Tests.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow.Tests/obj/Debug/net10.0/TaxiNow.Tests.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow.Tests/obj/Debug/net10.0/TaxiNow.Tests.pdb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow.Tests/obj/Debug/net10.0/TaxiNow.Tests.sourcelink.json" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow.Tests/obj/Debug/net10.0/TaxiNow.Tests.sourcelink.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow.Tests/obj/Debug/net10.0/ref/TaxiNow.Tests.dll" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow.Tests/obj/Debug/net10.0/ref/TaxiNow.Tests.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow.Tests/obj/Debug/net10.0/refint/TaxiNow.Tests.dll" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow.Tests/obj/Debug/net10.0/refint/TaxiNow.Tests.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow/Enums/Language.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow/Enums/Language.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow/Services/LanguageService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow/Services/LanguageService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow/TaxiNow.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow/TaxiNow.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow/bin/Debug/net10.0/TaxiNow.dll" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow/bin/Debug/net10.0/TaxiNow.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow/bin/Debug/net10.0/TaxiNow.exe" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow/bin/Debug/net10.0/TaxiNow.exe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow/bin/Debug/net10.0/TaxiNow.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow/bin/Debug/net10.0/TaxiNow.pdb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow/obj/Debug/net10.0/TaxiNow.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow/obj/Debug/net10.0/TaxiNow.AssemblyInfo.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow/obj/Debug/net10.0/TaxiNow.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow/obj/Debug/net10.0/TaxiNow.AssemblyInfoInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow/obj/Debug/net10.0/TaxiNow.csproj.CoreCompileInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow/obj/Debug/net10.0/TaxiNow.csproj.CoreCompileInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow/obj/Debug/net10.0/TaxiNow.dll" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow/obj/Debug/net10.0/TaxiNow.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow/obj/Debug/net10.0/TaxiNow.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow/obj/Debug/net10.0/TaxiNow.pdb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow/obj/Debug/net10.0/TaxiNow.sourcelink.json" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow/obj/Debug/net10.0/TaxiNow.sourcelink.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow/obj/Debug/net10.0/apphost.exe" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow/obj/Debug/net10.0/apphost.exe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow/obj/Debug/net10.0/ref/TaxiNow.dll" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow/obj/Debug/net10.0/ref/TaxiNow.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TaxiNow/obj/Debug/net10.0/refint/TaxiNow.dll" beforeDir="false" afterPath="$PROJECT_DIR$/TaxiNow/obj/Debug/net10.0/refint/TaxiNow.dll" afterDir="false" />
-    </list>
+    <list default="true" id="6be48bf9-eacb-41f8-97fd-7545ed3e0263" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -145,7 +113,7 @@
       <workItem from="1775045589008" duration="13362000" />
       <workItem from="1775208166048" duration="1545000" />
       <workItem from="1775220741983" duration="559000" />
-      <workItem from="1775283135671" duration="10796000" />
+      <workItem from="1775283135671" duration="11271000" />
     </task>
     <task id="LOCAL−00001" summary="Prosjekt struktur mapper er lagt til. Ikke slett .gitkeep filene, jeg slette de seinere.">
       <option name="closed" value="true" />
