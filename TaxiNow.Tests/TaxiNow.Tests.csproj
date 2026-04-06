@@ -23,8 +23,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="UnitTests\DataAccess\" />
-    <Folder Include="UnitTests\Payment\" />
     <Folder Include="UnitTests\Services\" />
   </ItemGroup>
 
