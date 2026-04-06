@@ -1,0 +1,17 @@
+C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow\bin\Debug\net10.0\TaxiNow.exe
+C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow\bin\Debug\net10.0\Data\no.json
+C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow\bin\Debug\net10.0\Data\en.json
+C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow\bin\Debug\net10.0\TaxiNow.deps.json
+C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow\bin\Debug\net10.0\TaxiNow.runtimeconfig.json
+C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow\bin\Debug\net10.0\TaxiNow.dll
+C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow\bin\Debug\net10.0\TaxiNow.pdb
+C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow\obj\Debug\net10.0\TaxiNow.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow\obj\Debug\net10.0\TaxiNow.AssemblyInfoInputs.cache
+C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow\obj\Debug\net10.0\TaxiNow.AssemblyInfo.cs
+C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow\obj\Debug\net10.0\TaxiNow.csproj.CoreCompileInputs.cache
+C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow\obj\Debug\net10.0\TaxiNow.sourcelink.json
+C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow\obj\Debug\net10.0\TaxiNow.dll
+C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow\obj\Debug\net10.0\refint\TaxiNow.dll
+C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow\obj\Debug\net10.0\TaxiNow.pdb
+C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow\obj\Debug\net10.0\TaxiNow.genruntimeconfig.cache
+C:\Users\mohammadh\Desktop\Gokstad\TaxiNow\TaxiNow\obj\Debug\net10.0\ref\TaxiNow.dll
