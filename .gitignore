@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿bin/
 obj/
 filoperasjoner.log
@@ -12,3 +13,10 @@ bestillinger/
 *.user
 *.suo
 *.suo
+=======
+.vs/
+bin/
+obj/
+*.user
+*.suo
+>>>>>>> 425bfbee1b80a01c80011f2a3565ca55113e1602
