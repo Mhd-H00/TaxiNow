@@ -1,0 +1,14 @@
+﻿bin/
+obj/
+filoperasjoner.log
+brukere/
+bilder/
+opptak/
+bevis/
+rapporter/
+bestillinger/
+.vs/
+.vscode/
+*.user
+*.suo
+*.suo
