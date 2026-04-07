@@ -1,4 +1,4 @@
-﻿namespace TaxiNow.Tests;
+﻿namespace TaxiNow.Tests.UnitTests.Models;
 
 public class UnitTest1
 {

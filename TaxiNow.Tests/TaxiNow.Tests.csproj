@@ -22,4 +22,8 @@
     <ProjectReference Include="..\TaxiNow\TaxiNow.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="UnitTests\Services\" />
+  </ItemGroup>
+
 </Project>
