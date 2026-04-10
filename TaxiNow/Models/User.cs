@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Linq;
+using System.Threading;
 using TaxiNow.Enums;
+using TaxiNow.Models;
 
 namespace TaxiNow.Models
 {
@@ -12,7 +14,6 @@ namespace TaxiNow.Models
         private Language _preferredLanguage;
         private UserRole _role;
 
-        public int Id { get; set; }
 
         public string Name
         {
@@ -82,9 +83,8 @@ namespace TaxiNow.Models
 
         public DateTime RegisteredAt { get; set; } = DateTime.UtcNow;
 
-        protected User(int id, string name, string phoneNumber, string email)
+        protected User(string name, string phoneNumber, string email)
         {
-            Id = id;
             Name = name;
             PhoneNumber = phoneNumber;
             Email = email;
@@ -107,3 +107,6 @@ namespace TaxiNow.Models
         }
     }
 }
+
+
+
