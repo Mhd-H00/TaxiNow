@@ -1,4 +1,3 @@
-﻿using TaxiNow.Enums;
 ﻿// Models/Driver.cs
 using System;
 using System.Collections.Generic;
@@ -9,24 +8,6 @@ namespace TaxiNow.Models
 {
     public class Driver : User
     {
-        public string LicenseNumber { get; set; }
-        public double Rating { get; set; }
-        public bool IsAvailable { get; set; }
-
-        public Driver(int id, string name, string phoneNumber, string email, string licenseNumber)
-            : base(id, name, phoneNumber, email)
-        {
-            LicenseNumber = licenseNumber;
-            Rating = 5.0;
-            IsAvailable = true;
-        }
-
-        public override string GetUserInfo()
-        {
-            return $"Driver: {Name}, License: {LicenseNumber}, Rating: {Rating:F1}, Available: {IsAvailable}";
-        }
-    }
-}
         // Identity
         public Gender Gender { get; set; }
         public DriverId Id { get; }
@@ -38,8 +19,8 @@ namespace TaxiNow.Models
 
 
         // Boolean properties
-        public bool IsOnDuty { get; set; } 
-        public bool IsAvailable { get; set; } 
+        public bool IsOnDuty { get; set; }
+        public bool IsAvailable { get; set; }
         public bool IsPinkTaxiDriver { get; set; }
         public bool IsBlackListed { get; set; }
 
@@ -121,7 +102,7 @@ namespace TaxiNow.Models
             return false;
         }
 
-  
+
         public bool CanDrive() => IsOnDuty && IsAvailable && IsWithinWorkingHours();
     }
 
