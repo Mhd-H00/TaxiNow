@@ -10,17 +10,18 @@ public class TaxiService
 {
     private readonly IRepository<Customer> _customerRepository;
     private readonly IRepository<Driver> _driverRepository;
-    private readonly IRepository<Ride> _rideRepository;
+    private readonly IRepository<Admin> _adminRepository;
+    //private readonly IRepository<Ride> _rideRepository;
 
 
     public TaxiService(
         IRepository<Customer> customerRepository,
-        IRepository<Driver> driverRepository,
-        IRepository<Ride> rideRepository)
+        IRepository<Driver> driverRepository)
+        //IRepository<Ride> rideRepository)
     {
         _customerRepository = customerRepository;
         _driverRepository = driverRepository;
-        _rideRepository = rideRepository;
+        //_rideRepository = rideRepository;
     }
 
     public void AddCustomer(Customer customer)
@@ -49,11 +50,28 @@ public class TaxiService
         return _driverRepository.GetAll();
     }
 
-    public List<Driver> GetAvailableDrivers()
+
+
+    // Attempts to find a costumer with the specified CustomerId in the repository.
+    public bool GetCustomerById(CustomerId id, out Customer? customer)
     {
-        return _driverRepository
-            .GetAll()
-            .Where(driver => driver.CanAcceptRide())
-            .ToList();
+        customer = _customerRepository.GetBy(c => c.Id == id);
+        return customer != null;
     }
+
+
+    // Attempts to find a driver with the specified driverId in the repository.
+    public bool GetDriverById(DriverId id, out Driver? driver)
+    {
+        driver = _driverRepository.GetBy(d => d.Id == id);
+        return driver != null;
+    }
+
+    // Attempts to find a admin with the specified adminId in the repository.
+    public bool GetAdminById(AdminId id, out Admin? admin)
+    {
+        admin = _adminRepository.GetBy(d => d.Id == id);
+        return admin != null;
+    }
+
 }
