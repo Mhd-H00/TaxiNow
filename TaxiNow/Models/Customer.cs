@@ -11,8 +11,7 @@ namespace TaxiNow.Models
     {
         // StrongId
         public CustomerId Id { get; }
-        private static int _counter;
-        public string LoyalityTier { get; set; }
+        public string LoyaltyTier { get; set; }
         public int TotalRides { get; set; }
         public int LoyaltyPoints { get; private set; }
         public TaxiType PreferredTaxiType { get; set; } = TaxiType.Standard; 
@@ -26,13 +25,12 @@ namespace TaxiNow.Models
         private List<DriverId> FavouriteDriverIds = new List<DriverId>();
 
 
-        public Customer(string name, string phoneNumber, string email)
+        public Customer(CustomerId id, string name, string phoneNumber, string email)
             : base(name, phoneNumber, email)
         {
-            var idValue = $"C{Interlocked.Increment(ref _counter):D3}";
-            Id = new CustomerId(idValue);
+            Id = id;
             Role = UserRole.Customer;
-            LoyalityTier = "Standard";
+            LoyaltyTier = "Standard";
             //AllergyProfile = new AllergyProfile(id, Id);
         }
 

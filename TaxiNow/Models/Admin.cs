@@ -9,7 +9,6 @@ namespace TaxiNow.Models
     public class Admin: User
     {
         // StrongId
-        private static int _counter;
         public AdminId Id { get; }
 
 
@@ -18,11 +17,10 @@ namespace TaxiNow.Models
         public bool CanManageDrivers { get; private set; } = true;
         public bool CanManageCustomers { get; private set; } = true;
 
-        public Admin(string name, string phoneNumber, string email)
+        public Admin(AdminId id, string name, string phoneNumber, string email)
         : base(name, phoneNumber, email)
         {
-            var idValue = $"A{Interlocked.Increment(ref _counter):D3}";
-            Id = new AdminId(idValue);
+            Id = id;
         }
 
 
