@@ -20,18 +20,20 @@ public class Program
         var adminRepository = new JsonRepository<Admin>(Path.Combine(dataFolder, "admin.json"));
 
         // Creating services
-        var taxiService = new TaxiService(customerRepository, driverRepository, adminRepository);
+        var userService = new UserService(customerRepository, driverRepository, adminRepository);
+        var customerService = new CustomerService(userService, customerRepository);
+        var driverService = new DriverService(userService, driverRepository);
 
         // Creating applications
         // Admin apps
-        var adminDriverApp = new AdminDriverApp(driverRepository, taxiService);
-        var adminCustomerApp = new AdminCustomerApp(customerRepository, taxiService);
+        var adminDriverApp = new AdminDriverApp(driverRepository, userService, driverService);
+        var adminCustomerApp = new AdminCustomerApp(customerRepository, userService, customerService);
         var adminMainApp = new AdminMainApp(adminDriverApp, adminCustomerApp);
 
         // Dummy data
-        var adminDummy = new AdminDummy(taxiService);
-        var driverDummy = new DriverDummy(taxiService);
-        var customerDummy = new CustomerDummy(taxiService);
+        var adminDummy = new AdminDummy(userService);
+        var driverDummy = new DriverDummy(userService);
+        var customerDummy = new CustomerDummy(userService);
 
         // Creating users if they not already exists
         adminDummy.Create4Admins();
