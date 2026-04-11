@@ -6,23 +6,23 @@ namespace TaxiNow.Services.Dummy.User
 {   
     public class DriverDummy
     {
-        private readonly TaxiService _taxiService;
+        private readonly UserService _userService;
 
-        public DriverDummy(TaxiService taxiService)
+        public DriverDummy(UserService userService)
         {
-            _taxiService = taxiService;
+            _userService = userService;
         }
 
         public void Create4Drivers()
         {
             // If json file is not empty, no new users will be added 
-            if (_taxiService.GetAllDrivers().Count > 0)
+            if (_userService.GetAllDrivers().Count > 0)
                 return;
 
-            _taxiService.AddDriver("Per", "91444134", "per@hotmail.com", Gender.Male);
-            _taxiService.AddDriver("Jonas", "91554122", "Jonas@hotmail.com", Gender.Male);
-            _taxiService.AddDriver("Maria", "91444133", "maria@hotmail.com", Gender.Female);
-            _taxiService.AddDriver("Maren", "91444156", "Jonas@hotmail.com", Gender.Female);
+            _userService.AddDriver("Per", "91444134", "per@hotmail.com", Gender.Male);
+            _userService.AddDriver("Jonas", "91554122", "Jonas@hotmail.com", Gender.Male);
+            _userService.AddDriver("Maria", "91444133", "maria@hotmail.com", Gender.Female);
+            _userService.AddDriver("Maren", "91444156", "Jonas@hotmail.com", Gender.Female);
 
         }
     }
