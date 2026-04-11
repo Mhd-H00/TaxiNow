@@ -8,11 +8,11 @@ namespace TaxiNow.Application.Shared
 {
     public class ApplicationBase
     {
-        private readonly TaxiService _taxiService;
+        public UserService _userService;
 
-        public ApplicationBase(TaxiService taxiService)
+        public ApplicationBase(UserService userService)
         {
-            _taxiService = taxiService;
+            _userService = userService;
         }
 
 
@@ -23,7 +23,7 @@ namespace TaxiNow.Application.Shared
             {
                 var customerId = Parser.IdCustomer("Enter customer id: ");
 
-                if (_taxiService.GetCustomerById(customerId, out Customer customer))
+                if (_userService.GetCustomerById(customerId, out Customer customer))
                 {
                     Console.WriteLine($"Customer {customer.Id} exists");
                     return customer;
@@ -39,7 +39,7 @@ namespace TaxiNow.Application.Shared
             {
                 var driverId = Parser.IdDriver("Enter driver id: ");
 
-                if (_taxiService.GetDriverById(driverId, out Driver driver))
+                if (_userService.GetDriverById(driverId, out Driver driver))
                 {
                     Console.WriteLine($"Driver {driver.Id} exists");
                     return driver;
@@ -55,7 +55,7 @@ namespace TaxiNow.Application.Shared
             {
                 var adminId = Parser.IdAdmin("Enter admin id: ");
 
-                if (_taxiService.GetAdminById(adminId, out Admin admin))
+                if (_userService.GetAdminById(adminId, out Admin admin))
                 {
                     Console.WriteLine($"Admin {admin.Id} exists");
                     return admin;
