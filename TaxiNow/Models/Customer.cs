@@ -1,31 +1,4 @@
-﻿using TaxiNow.Enums;
-
-namespace TaxiNow.Models
-{
-
-    public class Customer : User
-    {
-        
-        public string LoyalityTier { get; set; }
-        public int TotalRides { get; set; }
-
-        public Customer(int id, string name, string phoneNumber, string email)
-            : base(id, name, phoneNumber, email)
-        {
-            LoyalityTier = "Standatd";
-            TotalRides = 0;
-        }
-
-        public override string GetUserInfo()
-        {
-            
-            return $"Customer: {Name}, Loyalty: {LoyalityTier},  Total Rides: {TotalRides}";
-        }
-    }
-    
-}
-
-﻿
+﻿﻿
 using System;
 using System.Collections.Generic;
 using System.Threading;
@@ -39,7 +12,8 @@ namespace TaxiNow.Models
         // StrongId
         public CustomerId Id { get; }
         private static int _counter;
-
+        public string LoyalityTier { get; set; }
+        public int TotalRides { get; set; }
         public int LoyaltyPoints { get; private set; }
         public TaxiType PreferredTaxiType { get; set; } = TaxiType.Standard; 
         //public AllergyProfile AllergyProfile { get; set; }
@@ -58,6 +32,7 @@ namespace TaxiNow.Models
             var idValue = $"C{Interlocked.Increment(ref _counter):D3}";
             Id = new CustomerId(idValue);
             Role = UserRole.Customer;
+            LoyalityTier = "Standard";
             //AllergyProfile = new AllergyProfile(id, Id);
         }
 
