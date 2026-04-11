@@ -11,14 +11,17 @@ namespace TaxiNow.Application
     public class AdminCustomerApp : ApplicationBase
     {
         private readonly IRepository<Customer> _customerRepository;
+        private readonly CustomerService _customerService; 
 
         public AdminCustomerApp(
             IRepository<Customer> customerRepository,
-            TaxiService taxiService)
-            : base(taxiService)
+            UserService userService,
+            CustomerService customerService)
+            : base(userService)
 
         {
             _customerRepository = customerRepository;
+            _customerService = customerService;
         }
         public void CustomerAdminMenu()
         {
@@ -27,7 +30,7 @@ namespace TaxiNow.Application
             {
                 Console.WriteLine();
                 Console.WriteLine("""
-                1. Get customer by id
+                1. Get customer by id (Ex. C001)
                 2. Check customer loyality points
                 3. Blacklist customer
                 4. Add new customer
@@ -43,13 +46,29 @@ namespace TaxiNow.Application
 
                     case "1":
                         {
-                            GetCustomerById();
+                            var customer = GetCustomerById();
+                            var customerInfo =  customer.GetUserInfo();
+                            Console.WriteLine(customerInfo);
                             break;
                         }
 
                     case "2":
                         {
 
+                            break;
+                        }
+
+                    case "3":
+                        {
+                            var customerId = Parser.IdCustomer("CustomerId: "); 
+                            _customerService.BlackListCustomer(customerId);
+                            Console.WriteLine("Customer was succesfully blacklisted");
+                            break;
+                        }
+
+                    case "4":
+                        {
+                            RegisterCustomer();
                             break;
                         }
 
@@ -65,5 +84,25 @@ namespace TaxiNow.Application
                 }
             }
         }
+
+        public void RegisterCustomer()
+        {
+            try
+            {
+                string name = Parser.ReadNonEmptyString("Name: ");
+                string phone = Parser.ReadNonEmptyString("Phone: ");
+                string email = Parser.ReadNonEmptyString("E-mail: ");
+
+                _userService.AddCustomer(name, phone, email);
+
+                Console.WriteLine("Customer registered.");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error: {ex.Message}");
+            }
+        }
+
+        
     }
 }
