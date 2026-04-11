@@ -1,13 +1,13 @@
 ﻿
-using TaxiNow.Enums;
+//using TaxiNow.Enums;
 
 
-namespace TaxiNow.Interfaces
-{
-    public interface IAllergyAware
-    {
-        List<AllergyType> GetAllergies();
-        void AddAllergy(AllergyType allergy);
-        bool HasAllergy(AllergyType allergy);
-    }
-}
+//namespace TaxiNow.Interfaces
+//{
+//    public interface IAllergyAware
+//    {
+//        List<AllergyType> GetAllergies();
+//        void AddAllergy(AllergyType allergy);
+//        bool HasAllergy(AllergyType allergy);
+//    }
+//}

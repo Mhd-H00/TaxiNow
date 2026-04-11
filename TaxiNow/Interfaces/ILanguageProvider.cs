@@ -1,12 +1,10 @@
-﻿
-using TaxiNow.Enums;
-
+﻿using TaxiNow.Enums;
 
 namespace TaxiNow.Interfaces
 {
     public interface ILanguageProvider
     {
         string GetText(string key);
-        void SetLanguage(Language language);
+        void SetLanguage (Language language);
     }
 }

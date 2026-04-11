@@ -1,5 +1,10 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using System.Text.Json;
 using TaxiNow.Interfaces;
+using TaxiNow.Models;
 
 namespace TaxiNow.Repositories;
 
@@ -59,5 +64,10 @@ public class JsonRepository<T> : IRepository<T>
         {
             File.WriteAllText(_filePath, "[]");
         }
+    }
+
+    public T? GetBy(Func<T, bool> predicate)
+    {
+        return GetAll().FirstOrDefault(predicate);
     }
 }
