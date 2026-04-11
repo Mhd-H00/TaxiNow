@@ -38,14 +38,14 @@ namespace TaxiNow.Models
             }
         }
 
-        public Vehicle AssignedVehicle { get; private set; }
+        //public Vehicle AssignedVehicle { get; private set; }
         public int TotalTripsCompleted { get; set; } = 0;
         public double TodayEarnings { get; set; } = 0;
 
 
         // Lists
-        public List<AlcoholTest> AlcoholTestHistory { get; set; } = new List<AlcoholTest>();
-        public List<PhotoVerification> PhotoVerificationHistory { get; set; } = new List<PhotoVerification>();
+        //public List<AlcoholTest> AlcoholTestHistory { get; set; } = new List<AlcoholTest>();
+        //public List<PhotoVerification> PhotoVerificationHistory { get; set; } = new List<PhotoVerification>();
 
         public Driver(string name, string phoneNumber, string email, Gender gender)
             : base(name, phoneNumber, email)

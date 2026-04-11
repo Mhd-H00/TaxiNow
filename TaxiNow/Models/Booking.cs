@@ -30,7 +30,7 @@ namespace TaxiNow.Models
         }
 
         public Driver AssignedDriver { get; set; }
-        public Vehicle AssignedVehicle { get; set; }
+        //public Vehicle AssignedVehicle { get; set; }
         public TaxiType TaxiType { get; set; }
         public BookingStatus Status { get; set; }
         
@@ -104,13 +104,13 @@ namespace TaxiNow.Models
 
         public DateTime? ScheduledTime { get; set; }
         public bool IsPreScheduled { get; set; }
-        public Trip Trip { get; set; }
+        //public Trip Trip { get; set; }
 
         // Constructor
         public Booking()
         {
             BookedAt = DateTime.Now;
-            Status = BookingStatus.Pending;
+            //Status = BookingStatus.Pending;
         }
 
         // IBookable interface implementation
@@ -154,7 +154,7 @@ namespace TaxiNow.Models
                    $"Date: {CompletedAt:yyyy-MM-dd HH:mm}\n" +
                    $"Customer: {Customer?.Name ?? "N/A"}\n" +
                    $"Driver: {AssignedDriver?.Name ?? "N/A"}\n" +
-                   $"Vehicle: {AssignedVehicle?.LicensePlate ?? "N/A"}\n" +
+                   //$"Vehicle: {AssignedVehicle?.LicensePlate ?? "N/A"}\n" +
                    $"----------------------------\n" +
                    $"From: {PickupLocation}\n" +
                    $"To: {Destination}\n" +

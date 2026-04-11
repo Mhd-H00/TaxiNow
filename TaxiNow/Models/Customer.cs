@@ -7,7 +7,7 @@ using TaxiNow.Interfaces;
 
 namespace TaxiNow.Models
 {
-    public class Customer : User, IAllergyAware
+    public class Customer : User/*, IAllergyAware*/
     {
         // StrongId
         public CustomerId Id { get; }
@@ -15,7 +15,7 @@ namespace TaxiNow.Models
 
         public int LoyaltyPoints { get; private set; }
         public TaxiType PreferredTaxiType { get; set; } = TaxiType.Standard; 
-        public AllergyProfile AllergyProfile { get; set; }
+        //public AllergyProfile AllergyProfile { get; set; }
         public bool IsBlackListed { get; private set; }
 
         // Lists
@@ -31,7 +31,7 @@ namespace TaxiNow.Models
             var idValue = $"C{Interlocked.Increment(ref _counter):D3}";
             Id = new CustomerId(idValue);
             Role = UserRole.Customer;
-            AllergyProfile = new AllergyProfile(id, Id);
+            //AllergyProfile = new AllergyProfile(id, Id);
         }
 
         public bool CanBookTrip()
@@ -68,7 +68,7 @@ namespace TaxiNow.Models
             if (!_allergies.Contains(allergy))
             {
                 _allergies.Add(allergy);
-                AllergyProfile.AddAllergy(allergy);
+                //AllergyProfile.AddAllergy(allergy);
             }
         }
 
