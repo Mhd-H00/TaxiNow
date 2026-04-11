@@ -103,6 +103,11 @@ namespace TaxiNow.Models
 
 
         public bool CanDrive() => IsOnDuty && IsAvailable && IsWithinWorkingHours();
+
+        public void Blacklist()
+        {
+            IsBlackListed = true;
+        }
     }
 
 
