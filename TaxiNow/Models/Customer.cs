@@ -74,7 +74,15 @@ namespace TaxiNow.Models
 
 
         public bool HasAllergy(AllergyType allergy) => _allergies.Contains(allergy);
+
+
+        public void Blacklist()
+        {
+            IsBlackListed = true;
+        }
     }
+
+
 
 
 

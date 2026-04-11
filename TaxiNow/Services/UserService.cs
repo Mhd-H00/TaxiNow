@@ -7,14 +7,17 @@ using TaxiNow.Models;
 
 namespace TaxiNow.Services;
 
-public class TaxiService
+
+
+// This class is responsible for users Id generation and repositories 
+public class UserService
 {
     private readonly IRepository<Customer> _customerRepository;
     private readonly IRepository<Driver> _driverRepository;
     private readonly IRepository<Admin> _adminRepository;
 
 
-    public TaxiService(
+    public UserService(
         IRepository<Customer> customerRepository,
         IRepository<Driver> driverRepository,
         IRepository<Admin> adminRepository)
