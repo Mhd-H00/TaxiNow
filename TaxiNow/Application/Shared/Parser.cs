@@ -8,6 +8,36 @@ namespace TaxiNow.Application.Shared
     public class Parser
     {
 
+        public static int Int(string prompt)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                var input = Console.ReadLine();
+                if (int.TryParse(input, out int value))
+                {
+                    return value;
+                }
+                else
+                    Console.WriteLine("Invalid input");
+
+            }
+        }
+
+        public static string ReadNonEmptyString(string prompt)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                string? input = Console.ReadLine();
+
+                if (!string.IsNullOrWhiteSpace(input))
+                    return input.Trim();
+
+                Console.WriteLine("Input can not be empty. Try again.");
+            }
+        }
+
         // This method parses a DriverId
         public static DriverId IdDriver(string prompt)
         {
