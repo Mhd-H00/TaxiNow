@@ -1,7 +1,6 @@
 ﻿﻿
 using System;
 using System.Collections.Generic;
-using System.Threading;
 using TaxiNow.Enums;
 using TaxiNow.Interfaces;
 
@@ -54,7 +53,7 @@ namespace TaxiNow.Models
             $"Customer: {Name} | Phone: {PhoneNumber} | Preferred: {PreferredTaxiType}";
 
 
-        public virtual string GetWelcomeMessage()
+        public override string GetWelcomeMessage()
         {
             return $"Welcome, {Name}!";
         }
