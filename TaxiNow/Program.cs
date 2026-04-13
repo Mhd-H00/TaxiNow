@@ -15,14 +15,20 @@ public class Program
         string dataFolder = Path.Combine(AppContext.BaseDirectory, "Data");
 
         // Creating repositories
-        var customerRepository = new JsonRepository<Customer>(Path.Combine(dataFolder, "customers.json"));
-        var driverRepository = new JsonRepository<Driver>(Path.Combine(dataFolder, "drivers.json"));
-        var adminRepository = new JsonRepository<Admin>(Path.Combine(dataFolder, "admin.json"));
+        var customerRepository = new JsonRepository<Customer>(
+            Path.Combine(dataFolder, "customers.json"));
+        var driverRepository = new JsonRepository<Driver>(
+            Path.Combine(dataFolder, "drivers.json"));
+        var adminRepository = new JsonRepository<Admin>(
+            Path.Combine(dataFolder, "admin.json"));
 
         // Creating services
-        var userService = new UserService(customerRepository, driverRepository, adminRepository);
-        var customerService = new CustomerService(userService, customerRepository);
-        var driverService = new DriverService(userService, driverRepository);
+        var userService = new UserService(
+            customerRepository, driverRepository, adminRepository);
+        var customerService = new CustomerService(
+            userService, customerRepository);
+        var driverService = new DriverService(
+            userService, driverRepository);
 
         // Creating applications
         // Admin apps

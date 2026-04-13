@@ -46,7 +46,7 @@ namespace TaxiNow.Application.Shared
                 Console.Write(prompt);
                 var input = Console.ReadLine();
 
-                if (DriverId.TryParse(input, out DriverId value))
+                if (DriverId.TryParse(input!, out DriverId value))
                 {
                     return value;
                 }
@@ -64,7 +64,7 @@ namespace TaxiNow.Application.Shared
                 Console.Write(prompt);
                 var input = Console.ReadLine();
 
-                if (CustomerId.TryParse(input, out CustomerId value))
+                if (CustomerId.TryParse(input!, out CustomerId value))
                 {
                     return value;
                 }
@@ -82,7 +82,7 @@ namespace TaxiNow.Application.Shared
                 Console.Write(prompt);
                 var input = Console.ReadLine();
 
-                if (AdminId.TryParse(input, out AdminId value))
+                if (AdminId.TryParse(input!, out AdminId value))
                 {
                     return value;
                 }

@@ -171,7 +171,7 @@ namespace TaxiNow.Services
         }
 
         // Get vehicle by license plate
-        public Vehicle GetVehicleByLicensePlate(string licensePlate)
+        public Vehicle? GetVehicleByLicensePlate(string licensePlate)
         {
             if (string.IsNullOrWhiteSpace(licensePlate))
                 throw new ArgumentException("License plate cannot be empty.", nameof(licensePlate));

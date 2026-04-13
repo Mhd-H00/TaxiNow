@@ -9,7 +9,7 @@ namespace TaxiNow.Models
         private int _customerRating;
 
         public int Id { get; set; }
-        public Booking Booking { get; set; }
+        public Booking? Booking { get; set; }
         public TripStatus Status { get; set; }
         public DateTime? StartTime { get; set; }
         public DateTime? EndTime { get; set; }
