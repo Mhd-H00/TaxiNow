@@ -48,7 +48,7 @@ namespace TaxiNow.Models
         //public List<PhotoVerification> PhotoVerificationHistory { get; set; } = new List<PhotoVerification>();
 
         public Driver(DriverId id, string name, string phoneNumber, string email, Gender gender)
-            : base(name, phoneNumber, email)
+            : base(name, phoneNumber, email, UserRole.Driver)
         {
             Id = id;
             Role = UserRole.Driver;

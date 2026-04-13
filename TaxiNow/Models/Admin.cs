@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using TaxiNow.Enums;
 
 namespace TaxiNow.Models
 {
@@ -12,7 +13,7 @@ namespace TaxiNow.Models
         public bool CanManageCustomers { get; private set; } = true;
 
         public Admin(AdminId id, string name, string phoneNumber, string email)
-            : base(name, phoneNumber, email)
+            : base(name, phoneNumber, email, UserRole.Admin)
         {
             Id = id;
         }
