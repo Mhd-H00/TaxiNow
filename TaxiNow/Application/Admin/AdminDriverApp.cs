@@ -11,17 +11,14 @@ namespace TaxiNow.Application
 {
     public class AdminDriverApp : ApplicationBase
     {
-        private readonly IRepository<Driver> _driverRepository;
         private readonly DriverService _driverService;
 
         public AdminDriverApp(
-            IRepository<Driver> driverRepository,
             UserService userService,
             DriverService driverService)
             : base(userService)
 
         {
-            _driverRepository = driverRepository;
             _driverService = driverService;
         }
 
