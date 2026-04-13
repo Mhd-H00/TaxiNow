@@ -1,170 +1,170 @@
 ﻿using System;
-using TaxiNow.Interfaces;
 using TaxiNow.Enums;
 
 namespace TaxiNow.Models
 {
-    public class Booking : IBookable
+    public class Booking
     {
-        // Private fields for encapsulation
-        private string _pickupLocation;
-        private string _destination;
+        private string _pickupLocation = string.Empty;
+        private string _destination = string.Empty;
         private int _numberOfPassengers;
-        private Customer _customer;
-        private decimal _estimatedPrice;
-        private int _estimatedWaitMinutes;
+        private double _estimatedPrice;
+        private double _actualPrice;
 
-        // Properties
-        public int Id { get; set; }
-        
-        // Validated property - Customer (cannot be null)
-        public Customer Customer
-        {
-            get => _customer;
-            set
-            {
-                if (value == null)
-                    throw new ArgumentNullException(nameof(value), "Customer cannot be null.");
-                _customer = value;
-            }
-        }
-
-        public Driver AssignedDriver { get; set; }
-        //public Vehicle AssignedVehicle { get; set; }
+        public BookingId Id { get; }
+        public CustomerId CustomerId { get; set; }
+        public DriverId? DriverId { get; set; }
         public TaxiType TaxiType { get; set; }
-        public BookingStatus Status { get; set; }
-        
-        // Validated property - PickupLocation (cannot be null or empty)
+        public BookingStatus Status { get; set; } = BookingStatus.Requested;
+
         public string PickupLocation
         {
             get => _pickupLocation;
             set
             {
                 if (value == null)
-                    throw new ArgumentNullException(nameof(value));
+                    throw new ArgumentNullException(nameof(PickupLocation),
+                        "Pickup location cannot be null.");
                 if (string.IsNullOrWhiteSpace(value))
-                    throw new ArgumentException("Pickup location cannot be empty.", nameof(value));
+                    throw new ArgumentException(
+                        "Pickup location cannot be empty.", nameof(PickupLocation));
                 _pickupLocation = value;
             }
         }
 
-        // Validated property - Destination (cannot be null or empty)
         public string Destination
         {
             get => _destination;
             set
             {
                 if (value == null)
-                    throw new ArgumentNullException(nameof(value));
+                    throw new ArgumentNullException(nameof(Destination),
+                        "Destination cannot be null.");
                 if (string.IsNullOrWhiteSpace(value))
-                    throw new ArgumentException("Destination cannot be empty.", nameof(value));
+                    throw new ArgumentException(
+                        "Destination cannot be empty.", nameof(Destination));
                 _destination = value;
             }
         }
 
-        // Validated property - EstimatedPrice (must be >= 0)
-        public decimal EstimatedPrice
+        public double EstimatedPrice
         {
             get => _estimatedPrice;
             set
             {
                 if (value < 0)
-                    throw new ArgumentException("Estimated price cannot be negative.", nameof(value));
+                    throw new ArgumentException(
+                        "Estimated price cannot be negative.", nameof(EstimatedPrice));
                 _estimatedPrice = value;
             }
         }
 
-        public decimal? ActualPrice { get; set; }
-        public DateTime BookedAt { get; set; }
-        public DateTime? CompletedAt { get; set; }
-        
-        // Validated property - EstimatedWaitMinutes (must be >= 0)
-        public int EstimatedWaitMinutes
+        public double ActualPrice
         {
-            get => _estimatedWaitMinutes;
+            get => _actualPrice;
             set
             {
                 if (value < 0)
-                    throw new ArgumentException("Estimated wait minutes cannot be negative.", nameof(value));
-                _estimatedWaitMinutes = value;
+                    throw new ArgumentException(
+                        "Actual price cannot be negative.", nameof(ActualPrice));
+                _actualPrice = value;
             }
         }
-        
-        // Validated property - NumberOfPassengers (minimum 1)
+
         public int NumberOfPassengers
         {
             get => _numberOfPassengers;
             set
             {
                 if (value < 1)
-                    throw new ArgumentException("Number of passengers must be at least 1.", nameof(value));
+                    throw new ArgumentException(
+                        "Number of passengers must be at least 1.",
+                        nameof(NumberOfPassengers));
                 _numberOfPassengers = value;
             }
         }
 
+        public DateTime BookedAt { get; set; } = DateTime.UtcNow;
+        public DateTime? CompletedAt { get; set; }
         public DateTime? ScheduledTime { get; set; }
-        public bool IsPreScheduled { get; set; }
-        //public Trip Trip { get; set; }
+        public bool IsPreScheduled { get; set; } = false;
+        public int EstimatedWaitMinutes { get; set; }
+        public TripStatus TripStatus { get; set; } = TripStatus.NotStarted;
+        public DriverId? AssignedDriverId { get; set; }
+        public string? AssignedVehicleLicensePlate { get; set; }
+        public string? AssignedDriverName { get; set; }
 
-        // Constructor
-        public Booking()
+        public Booking(BookingId id, CustomerId customerId,
+            string pickupLocation, string destination,
+            TaxiType taxiType, int numberOfPassengers = 1)
         {
-            BookedAt = DateTime.Now;
-            //Status = BookingStatus.Pending;
+            Id = id;
+            CustomerId = customerId;
+            PickupLocation = pickupLocation;
+            Destination = destination;
+            TaxiType = taxiType;
+            NumberOfPassengers = numberOfPassengers;
+            BookedAt = DateTime.UtcNow;
         }
 
-        // IBookable interface implementation
         public bool Cancel()
         {
-            if (Status == BookingStatus.Completed || Status == BookingStatus.Cancelled)
-            {
-                return false; // Cannot cancel completed or already cancelled bookings
-            }
+            if (Status == BookingStatus.InProgress ||
+                Status == BookingStatus.Completed)
+                return false;
 
             Status = BookingStatus.Cancelled;
             return true;
         }
 
-        // IBookable interface implementation
         public string GetBookingSummary()
         {
-            return $"Booking #{Id}\n" +
-                   $"Customer: {Customer?.Name ?? "N/A"}\n" +
-                   $"From: {PickupLocation}\n" +
-                   $"To: {Destination}\n" +
-                   $"Passengers: {NumberOfPassengers}\n" +
-                   $"Taxi Type: {TaxiType}\n" +
-                   $"Status: {Status}\n" +
-                   $"Estimated Price: {EstimatedPrice:C}\n" +
-                   $"Booked At: {BookedAt:yyyy-MM-dd HH:mm}\n" +
-                   (IsPreScheduled ? $"Scheduled For: {ScheduledTime:yyyy-MM-dd HH:mm}\n" : "") +
-                   $"Estimated Wait: {EstimatedWaitMinutes} minutes";
+            return $"Booking #{Id} | " +
+                   $"Type: {TaxiType} | " +
+                   $"From: {PickupLocation} → {Destination} | " +
+                   $"Passengers: {NumberOfPassengers} | " +
+                   $"Est. Price: {EstimatedPrice:F2} NOK | " +
+                   $"Status: {Status}";
         }
 
-        // Additional method - GetReceipt
         public string GetReceipt()
         {
-            if (Status != BookingStatus.Completed)
-            {
-                return "Receipt not available - booking not completed";
-            }
+            return "╔══════════════════════════════════╗\n" +
+                   "║         TAXINOW RECEIPT          ║\n" +
+                   "╠══════════════════════════════════╣\n" +
+                   $"║ Booking:  #{Id,-22}║\n" +
+                   $"║ From:     {PickupLocation,-23}║\n" +
+                   $"║ To:       {Destination,-23}║\n" +
+                   $"║ Pass.:    {NumberOfPassengers,-23}║\n" +
+                   $"║ Est.:     {EstimatedPrice:F2} NOK           ║\n" +
+                   $"║ Final:    {ActualPrice:F2} NOK           ║\n" +
+                   $"║ Date:     {BookedAt:dd.MM.yyyy HH:mm}          ║\n" +
+                   $"║ Status:   {Status,-23}║\n" +
+                   "╚══════════════════════════════════╝";
+        }
+    }
 
-            return $"========== RECEIPT ==========\n" +
-                   $"Booking ID: {Id}\n" +
-                   $"Date: {CompletedAt:yyyy-MM-dd HH:mm}\n" +
-                   $"Customer: {Customer?.Name ?? "N/A"}\n" +
-                   $"Driver: {AssignedDriver?.Name ?? "N/A"}\n" +
-                   //$"Vehicle: {AssignedVehicle?.LicensePlate ?? "N/A"}\n" +
-                   $"----------------------------\n" +
-                   $"From: {PickupLocation}\n" +
-                   $"To: {Destination}\n" +
-                   $"Passengers: {NumberOfPassengers}\n" +
-                   $"Taxi Type: {TaxiType}\n" +
-                   $"----------------------------\n" +
-                   $"Estimated Price: {EstimatedPrice:C}\n" +
-                   $"Actual Price: {ActualPrice:C}\n" +
-                   $"============================\n" +
-                   $"Thank you for your business!";
+    public record struct BookingId(string Value)
+    {
+        public override string ToString() => Value;
+
+        public static bool TryParse(string input, out BookingId id)
+        {
+            id = default;
+
+            if (string.IsNullOrEmpty(input))
+                return false;
+
+            input = input.ToUpper().Trim();
+
+            if (input.Length == 4 &&
+                input.StartsWith("B") &&
+                int.TryParse(input[1..], out _))
+            {
+                id = new BookingId(input);
+                return true;
+            }
+            return false;
         }
     }
 }

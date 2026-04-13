@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 using TaxiNow.Models;
 using TaxiNow.Services;
 
@@ -15,15 +13,14 @@ namespace TaxiNow.Application.Shared
             _userService = userService;
         }
 
-
-        // This method returns a customer by id
         public Customer GetCustomerById()
         {
             while (true)
             {
                 var customerId = Parser.IdCustomer("Enter customer id: ");
 
-                if (_userService.GetCustomerById(customerId, out Customer customer))
+                if (_userService.GetCustomerById(customerId, out Customer? customer)
+                    && customer != null)
                 {
                     Console.WriteLine($"Customer {customer.Id} exists");
                     return customer;
@@ -39,7 +36,8 @@ namespace TaxiNow.Application.Shared
             {
                 var driverId = Parser.IdDriver("Enter driver id: ");
 
-                if (_userService.GetDriverById(driverId, out Driver driver))
+                if (_userService.GetDriverById(driverId, out Driver? driver)
+                    && driver != null)
                 {
                     Console.WriteLine($"Driver {driver.Id} exists");
                     return driver;
@@ -55,7 +53,8 @@ namespace TaxiNow.Application.Shared
             {
                 var adminId = Parser.IdAdmin("Enter admin id: ");
 
-                if (_userService.GetAdminById(adminId, out Admin admin))
+                if (_userService.GetAdminById(adminId, out Admin? admin)
+                    && admin != null)
                 {
                     Console.WriteLine($"Admin {admin.Id} exists");
                     return admin;
@@ -64,7 +63,5 @@ namespace TaxiNow.Application.Shared
                 Console.WriteLine("No admin with this id");
             }
         }
-
-
     }
 }
