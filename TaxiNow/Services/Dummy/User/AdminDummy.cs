@@ -18,7 +18,7 @@ namespace TaxiNow.Services.Dummy.User
             if (_userService.GetAllAdmins().Count > 0)
                 return;
 
-            _userService.AddAdmin("Per", "91444134", "per@hotmail.com");
+            _userService.AddAdmin("Jan", "91444134", "per@hotmail.com");
             _userService.AddAdmin("Lars", "91443436", "lars@hotmail.com");
             _userService.AddAdmin("Lise", "91443451", "lise@hotmail.com");
             _userService.AddAdmin("Ole", "91443433", "lars@hotmail.com");
