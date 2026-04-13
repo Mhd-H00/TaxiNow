@@ -10,17 +10,15 @@ namespace TaxiNow.Application
 {
     public class AdminCustomerApp : ApplicationBase
     {
-        private readonly IRepository<Customer> _customerRepository;
+
         private readonly CustomerService _customerService; 
 
         public AdminCustomerApp(
-            IRepository<Customer> customerRepository,
             UserService userService,
             CustomerService customerService)
             : base(userService)
 
         {
-            _customerRepository = customerRepository;
             _customerService = customerService;
         }
         public void CustomerAdminMenu()
