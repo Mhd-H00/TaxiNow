@@ -25,7 +25,7 @@ namespace TaxiNow.Models
 
 
         public Customer(CustomerId id, string name, string phoneNumber, string email)
-            : base(name, phoneNumber, email)
+            : base(name, phoneNumber, email, UserRole.Customer)
         {
             Id = id;
             Role = UserRole.Customer;
