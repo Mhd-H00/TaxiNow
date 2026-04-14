@@ -6,7 +6,6 @@ using TaxiNow.Models;
 using TaxiNow.Repositories;
 using TaxiNow.Services;
 using TaxiNow.Services.Dummy.User;
-using TaxiNow.Application.Shared;
 
 public class Program
 {
@@ -32,13 +31,9 @@ public class Program
             userService, driverRepository);
 
         // Creating applications
-        // Login
-        var loginApp = new UserLogin(
-            userService);
-
         // Admin apps
-        var adminDriverApp = new AdminDriverApp(userService, driverService);
-        var adminCustomerApp = new AdminCustomerApp(userService, customerService);
+        var adminDriverApp = new AdminDriverApp(driverRepository, userService, driverService);
+        var adminCustomerApp = new AdminCustomerApp(customerRepository, userService, customerService);
         var adminMainApp = new AdminMainApp(adminDriverApp, adminCustomerApp);
 
         // Dummy data
@@ -50,50 +45,18 @@ public class Program
         adminDummy.Create4Admins();
         customerDummy.Create4Customers();
         driverDummy.Create4Drivers();
+        
 
-        Console.WriteLine("Welcome to this program please enter your name");
+        adminMainApp.AdminMainMenu();
 
-        // Hint to make testing easier
-        Console.WriteLine("Hint: Jan = admin, Kjetil = customer, Per = driver");
+        Language chosen = LanguageService.ChooseLanguage();
+        LanguageService lang = new LanguageService();
+        lang.SetLanguage(chosen);
 
-        //Login
-        var user = loginApp.Login();
-        Console.WriteLine($"Innlogget som: {user.Name}");
-        Console.WriteLine($"Rolle: {user.Role}");
-
-        // Get user role (customer, admin or driver)
-        var userRole = user.Role;
-
-
-        switch (userRole)
-        {
-            case UserRole.Admin:
-                {
-                    adminMainApp.AdminMainMenu();
-                    break;
-                }
-
-            case UserRole.Customer:
-                {
-                    Language chosen = LanguageService.ChooseLanguage();
-                    LanguageService lang = new LanguageService();
-                    lang.SetLanguage(chosen);
-
-                    Console.WriteLine(lang.GetText("welcome"));
-                    Console.WriteLine(lang.GetText("choose_type"));
-                    Console.WriteLine(lang.GetText("standard"));
-                    Console.WriteLine(lang.GetText("rosa"));
-                    break;
-                }
-
-            case UserRole.Driver:
-                {
-                    // Driver meny implementasjon
-                    break;
-                }
-     
-        }
-
+        Console.WriteLine(lang.GetText("welcome"));
+        Console.WriteLine(lang.GetText("choose_type"));
+        Console.WriteLine(lang.GetText("standard"));
+        Console.WriteLine(lang.GetText("rosa"));
     }
 }
 
