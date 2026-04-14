@@ -83,11 +83,12 @@ namespace TaxiNow.Models
 
         public DateTime RegisteredAt { get; set; } = DateTime.UtcNow;
 
-        protected User(string name, string phoneNumber, string email)
+        protected User(string name, string phoneNumber, string email, UserRole role)
         {
             Name = name;
             PhoneNumber = phoneNumber;
             Email = email;
+            Role = role;
             RegisteredAt = DateTime.UtcNow;
         }
 
