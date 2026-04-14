@@ -11,7 +11,7 @@ namespace TaxiNow.Models
         // Identity
         public Gender Gender { get; set; }
         public DriverId Id { get; }
-        private static int _counter;
+
 
         // Time tracking
         public DateTime StartOfWorkDay { get; private set; }
@@ -47,11 +47,10 @@ namespace TaxiNow.Models
         //public List<AlcoholTest> AlcoholTestHistory { get; set; } = new List<AlcoholTest>();
         //public List<PhotoVerification> PhotoVerificationHistory { get; set; } = new List<PhotoVerification>();
 
-        public Driver(string name, string phoneNumber, string email, Gender gender)
-            : base(name, phoneNumber, email)
+        public Driver(DriverId id, string name, string phoneNumber, string email, Gender gender)
+            : base(name, phoneNumber, email, UserRole.Driver)
         {
-            var idValue = $"D{Interlocked.Increment(ref _counter):D3}";
-            Id = new DriverId(idValue);
+            Id = id;
             Role = UserRole.Driver;
             Gender = gender;
             Rating = 5.0;
@@ -104,6 +103,11 @@ namespace TaxiNow.Models
 
 
         public bool CanDrive() => IsOnDuty && IsAvailable && IsWithinWorkingHours();
+
+        public void Blacklist()
+        {
+            IsBlackListed = true;
+        }
     }
 
 

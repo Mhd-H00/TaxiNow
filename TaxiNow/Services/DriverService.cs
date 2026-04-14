@@ -1,0 +1,70 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using TaxiNow.Enums;
+using TaxiNow.Interfaces;
+using TaxiNow.Models;
+
+namespace TaxiNow.Services
+{
+    public class DriverService
+    {
+        private readonly IRepository<Driver> _driverRepository;
+        private readonly UserService _userService;
+
+        public DriverService(
+            UserService userService,
+            IRepository<Driver> driverRepository)
+        {
+            _driverRepository = driverRepository;
+            _userService = userService;
+        }
+
+        public void BlackListDriver(DriverId id)
+        {
+            List<Driver> drivers = _driverRepository.GetAll();
+            Driver? driver = drivers.FirstOrDefault(d => d.Id == id);
+
+            if (driver == null)
+                throw new InvalidOperationException("Could not find driver");
+
+            driver.Blacklist();
+            _driverRepository.SaveAll(drivers);
+        }
+
+        public List<Driver> GetAvailableDrivers()
+        {
+            return _driverRepository.GetAll()
+                .Where(d => d.CanDrive() && !d.IsBlackListed)
+                .ToList();
+        }
+
+        public List<Driver> GetAvailableRosaTaxiDrivers()
+        {
+            return _driverRepository.GetAll()
+                .Where(d => d.CanDrive() &&
+                            !d.IsBlackListed &&
+                            d.Gender == Gender.Female &&
+                            d.IsPinkTaxiDriver)
+                .ToList();
+        }
+
+        public Driver? GetDriverById(DriverId id)
+        {
+            return _driverRepository.GetAll()
+                .FirstOrDefault(d => d.Id == id);
+        }
+
+        public void SetDriverAvailability(DriverId id, bool isAvailable)
+        {
+            List<Driver> drivers = _driverRepository.GetAll();
+            Driver? driver = drivers.FirstOrDefault(d => d.Id == id);
+
+            if (driver == null)
+                throw new InvalidOperationException("Could not find driver");
+
+            driver.IsAvailable = isAvailable;
+            _driverRepository.SaveAll(drivers);
+        }
+    }
+}

@@ -49,7 +49,7 @@ namespace TaxiNow.Services
         }
 
         // Get available vehicles by type
-        public List<Vehicle> GetAvailableVehiclesByType<T>() where T : Vehicle
+        public List<T> GetAvailableVehiclesByType<T>() where T : Vehicle
         {
             return _vehicles.OfType<T>().ToList();
         }
@@ -79,7 +79,7 @@ namespace TaxiNow.Services
             // This can be extended based on your specific business rules
             
             // For example: If customer has pet allergy, they might need specific vehicles
-            if (customerAllergies.Contains(AllergyType.Pets))
+            if (customerAllergies.Contains(AllergyType.PetHair))
             {
                 // Only certain vehicles might be pet-free
                 // You can add a property to Vehicle like IsPetFree
@@ -171,7 +171,7 @@ namespace TaxiNow.Services
         }
 
         // Get vehicle by license plate
-        public Vehicle GetVehicleByLicensePlate(string licensePlate)
+        public Vehicle? GetVehicleByLicensePlate(string licensePlate)
         {
             if (string.IsNullOrWhiteSpace(licensePlate))
                 throw new ArgumentException("License plate cannot be empty.", nameof(licensePlate));
