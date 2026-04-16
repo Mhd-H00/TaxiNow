@@ -104,7 +104,7 @@ namespace TaxiNow.Application.Shared
                 {
                     foreach (var a in adminList)
                     {
-                        Console.WriteLine($"Driver with name {a.Name} exists");
+                        Console.WriteLine($"Admin with name {a.Name} exists");
                         return a;
 
                     }

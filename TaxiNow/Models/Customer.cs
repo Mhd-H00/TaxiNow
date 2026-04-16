@@ -9,7 +9,7 @@ namespace TaxiNow.Models
     public class Customer : User/*, IAllergyAware*/
     {
         // StrongId
-        public CustomerId Id { get; }
+        public CustomerId Id { get; init; }
         public string LoyaltyTier { get; set; }
         public int TotalRides { get; set; }
         public int LoyaltyPoints { get; private set; }

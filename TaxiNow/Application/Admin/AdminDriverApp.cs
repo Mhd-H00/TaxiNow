@@ -31,6 +31,8 @@ namespace TaxiNow.Application
                 1. Get driver by id (Ex. D001)
                 2. Blacklist driver
                 3. Add new driver
+                4. Get only available female drivers
+                5. Get only available drivers
                 q. Back to main window
                 """);
                 Console.WriteLine();
@@ -53,7 +55,7 @@ namespace TaxiNow.Application
                         {
                             var driverId = Parser.IdDriver("DriverId: ");
                             _driverService.BlackListDriver(driverId);
-                            Console.WriteLine("Customer was succesfully blacklisted");
+                            Console.WriteLine("Driver was succesfully blacklisted");
                             break;
                         }
 
@@ -61,6 +63,32 @@ namespace TaxiNow.Application
                         {
                             RegisterDriver();
                             break;
+                        }
+
+
+                    case "4":
+                        {
+                            var femaleDrivers = _driverService.GetAvailableRosaTaxiDrivers();
+                            foreach (var female in femaleDrivers)
+                            {
+                                var userInfo = female.GetUserInfo();
+                                Console.WriteLine(userInfo);
+                            }
+                            break;
+                        }
+
+
+                    case "5":
+                        {
+                            var availableDrivers = _driverService.GetAvailableDrivers();
+                            foreach (var d in availableDrivers)
+                            {
+                                var userInfo = d.GetUserInfo();
+                                Console.WriteLine(userInfo);
+                            }
+                            break;
+
+
                         }
 
 
