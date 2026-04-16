@@ -11,7 +11,7 @@ namespace TaxiNow.Models
         private double _estimatedPrice;
         private double _actualPrice;
 
-        public BookingId Id { get; }
+        public BookingId Id { get; init; }
         public CustomerId CustomerId { get; set; }
         public DriverId? DriverId { get; set; }
         public TaxiType TaxiType { get; set; }

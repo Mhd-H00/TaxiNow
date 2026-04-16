@@ -6,7 +6,7 @@ namespace TaxiNow.Models
 {
     public class Admin : User
     {
-        public AdminId Id { get; }
+        public AdminId Id { get; init; }
 
         public bool CanApproveRefunds { get; private set; }
         public bool CanManageDrivers { get; private set; } = true;
