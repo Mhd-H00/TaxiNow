@@ -66,5 +66,18 @@ namespace TaxiNow.Services
             driver.IsAvailable = isAvailable;
             _driverRepository.SaveAll(drivers);
         }
+
+        public void StartAllDriversWorkingDay()
+        {
+            List<Driver> drivers = _driverRepository.GetAll();
+
+            foreach (var driver in drivers)
+            {
+                driver.IsAvailable = true;
+                driver.StartWorkDay();
+            }
+
+            _driverRepository.SaveAll(drivers);
+        }
     }
 }
