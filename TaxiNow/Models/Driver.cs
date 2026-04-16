@@ -1,6 +1,7 @@
 ﻿// Models/Driver.cs
 using System;
 using System.Collections.Generic;
+using System.Text.Json.Serialization;
 using System.Threading;
 using TaxiNow.Enums;
 
@@ -10,18 +11,18 @@ namespace TaxiNow.Models
     {
         // Identity
         public Gender Gender { get; set; }
-        public DriverId Id { get; }
+        public DriverId Id { get; init; }
 
 
         // Time tracking
-        public DateTime StartOfWorkDay { get; private set; }
-        public DateTime EndOfWorkDay { get; private set; }
+        public DateTime StartOfWorkDay { get; set; }
+        public DateTime EndOfWorkDay { get; set; }
 
 
         // Boolean properties
-        public bool IsOnDuty { get; set; }
-        public bool IsAvailable { get; set; }
-        public bool IsPinkTaxiDriver { get; set; }
+        public bool IsOnDuty { get; set; } = true;
+        public bool IsAvailable { get; set; } = true;
+        public bool IsPinkTaxiDriver { get; set; } 
         public bool IsBlackListed { get; set; }
 
 
@@ -43,6 +44,10 @@ namespace TaxiNow.Models
         public double TodayEarnings { get; set; } = 0;
 
 
+        // Reference to drivers veichle
+        private readonly Vehicle _vehicle;
+
+
         // Lists
         //public List<AlcoholTest> AlcoholTestHistory { get; set; } = new List<AlcoholTest>();
         //public List<PhotoVerification> PhotoVerificationHistory { get; set; } = new List<PhotoVerification>();
@@ -54,7 +59,18 @@ namespace TaxiNow.Models
             Role = UserRole.Driver;
             Gender = gender;
             Rating = 5.0;
+
+            if (Gender == Gender.Female)
+            {
+                IsPinkTaxiDriver = true;
+            }
+            else
+            {
+                IsPinkTaxiDriver = false;
+            }
         }
+
+        
 
         public override string GetUserInfo() =>
             $"Driver: {Name} | Rating: {Rating:F1} | On Duty: {IsOnDuty} | Pink Taxi: {IsPinkTaxiDriver}";
