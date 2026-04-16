@@ -32,8 +32,10 @@ public class Program
 
         // Creating applications
         // Admin apps
-        var adminDriverApp = new AdminDriverApp(driverRepository, userService, driverService);
-        var adminCustomerApp = new AdminCustomerApp(customerRepository, userService, customerService);
+        // Creating applications
+// Admin apps
+        var adminDriverApp = new AdminDriverApp(userService, driverService);
+        var adminCustomerApp = new AdminCustomerApp(userService, customerService);
         var adminMainApp = new AdminMainApp(adminDriverApp, adminCustomerApp);
 
         // Dummy data
