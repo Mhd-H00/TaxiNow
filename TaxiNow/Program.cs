@@ -6,6 +6,7 @@ using TaxiNow.Models;
 using TaxiNow.Repositories;
 using TaxiNow.Services;
 using TaxiNow.Services.Dummy.User;
+using TaxiNow.Application.Shared;
 
 public class Program
 {
@@ -29,36 +30,79 @@ public class Program
             userService, customerRepository);
         var driverService = new DriverService(
             userService, driverRepository);
+        var fatigueMonitoringSerivce = new FatigueMonitoringService(
+            driverService);
 
         // Creating applications
+        // Login
+        var loginApp = new UserLogin(
+            userService);
+
         // Admin apps
-        // Creating applications
-// Admin apps
-        var adminDriverApp = new AdminDriverApp(userService, driverService);
+        var adminDriverApp = new AdminDriverApp(userService, driverService, fatigueMonitoringSerivce);
         var adminCustomerApp = new AdminCustomerApp(userService, customerService);
         var adminMainApp = new AdminMainApp(adminDriverApp, adminCustomerApp);
 
         // Dummy data
         var adminDummy = new AdminDummy(userService);
-        var driverDummy = new DriverDummy(userService);
+        var driverDummy = new DriverDummy(userService, driverService);
         var customerDummy = new CustomerDummy(userService);
 
         // Creating users if they not already exists
         adminDummy.Create4Admins();
         customerDummy.Create4Customers();
         driverDummy.Create4Drivers();
-        
 
-        adminMainApp.AdminMainMenu();
+        // Starts all dummy drivers working day
+        driverService.StartAllDriversWorkingDay();
 
-        Language chosen = LanguageService.ChooseLanguage();
-        LanguageService lang = new LanguageService();
-        lang.SetLanguage(chosen);
+        // Make all dummy drivers available and start their workday
+        driverService.StartAllDriversWorkingDay();
 
-        Console.WriteLine(lang.GetText("welcome"));
-        Console.WriteLine(lang.GetText("choose_type"));
-        Console.WriteLine(lang.GetText("standard"));
-        Console.WriteLine(lang.GetText("rosa"));
+
+        Console.WriteLine("Welcome to this program please enter your name");
+
+        // Hint to make testing easier
+        Console.WriteLine("Hint: Jan = admin, Kjetil = customer, Per = driver");
+
+        //Login
+        var user = loginApp.Login();
+        Console.WriteLine($"Innlogget som: {user.Name}");
+        Console.WriteLine($"Rolle: {user.Role}");
+
+        // Get user role (customer, admin or driver)
+        var userRole = user.Role;
+
+
+        switch (userRole)
+        {
+            case UserRole.Admin:
+                {
+                    adminMainApp.AdminMainMenu();
+                    break;
+                }
+
+            case UserRole.Customer:
+                {
+                    Language chosen = LanguageService.ChooseLanguage();
+                    LanguageService lang = new LanguageService();
+                    lang.SetLanguage(chosen);
+
+                    Console.WriteLine(lang.GetText("welcome"));
+                    Console.WriteLine(lang.GetText("choose_type"));
+                    Console.WriteLine(lang.GetText("standard"));
+                    Console.WriteLine(lang.GetText("rosa"));
+                    break;
+                }
+
+            case UserRole.Driver:
+                {
+                    // Driver meny implementasjon
+                    break;
+                }
+
+        }
+
     }
 }
 
