@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using TaxiNow.Application.Shared;
 using TaxiNow.Enums;
@@ -12,14 +13,17 @@ namespace TaxiNow.Application
     public class AdminDriverApp : ApplicationBase
     {
         private readonly DriverService _driverService;
+        private readonly FatigueMonitoringService _fatigueMonitoringService;
 
         public AdminDriverApp(
             UserService userService,
-            DriverService driverService)
+            DriverService driverService,
+            FatigueMonitoringService fatigueMonitoringService)
             : base(userService)
 
         {
             _driverService = driverService;
+            _fatigueMonitoringService = fatigueMonitoringService;
         }
 
         public void DriverAdminMenu()
@@ -33,6 +37,7 @@ namespace TaxiNow.Application
                 3. Add new driver
                 4. Get only available female drivers
                 5. Get only available drivers
+                6. Check if driver is fatigue
                 q. Back to main window
                 """);
                 Console.WriteLine();
@@ -87,8 +92,22 @@ namespace TaxiNow.Application
                                 Console.WriteLine(userInfo);
                             }
                             break;
+                        }
 
+                    case "6":
+                        {
+                            var id = Parser.IdDriver("DriverId: ");
+                            var fatigueDrivers = _fatigueMonitoringService.GetFatiguedDrivers();
+                            Driver? driver = fatigueDrivers.FirstOrDefault(d => d.Id == id);
 
+                            if (driver == null)
+                            {
+                                Console.WriteLine("Could not fint fatigue driver with this ID.");
+                                break;
+                            }
+
+                            Console.WriteLine($"Driver with name {driver.Name} needs to rest");
+                            break;
                         }
 
 
