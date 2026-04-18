@@ -1,7 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
+using System.Net.WebSockets;
 using TaxiNow.Application.Shared;
 using TaxiNow.Enums;
 using TaxiNow.Interfaces;
@@ -14,16 +13,19 @@ namespace TaxiNow.Application
     {
         private readonly DriverService _driverService;
         private readonly FatigueMonitoringService _fatigueMonitoringService;
+        private readonly VehicleService _vehicleService;
 
         public AdminDriverApp(
             UserService userService,
             DriverService driverService,
-            FatigueMonitoringService fatigueMonitoringService)
+            FatigueMonitoringService fatigueMonitoringService,
+            VehicleService vehicleService)
             : base(userService)
 
         {
             _driverService = driverService;
             _fatigueMonitoringService = fatigueMonitoringService;
+            _vehicleService = vehicleService;
         }
 
         public void DriverAdminMenu()
@@ -35,9 +37,11 @@ namespace TaxiNow.Application
                 1. Get driver by id (Ex. D001)
                 2. Blacklist driver
                 3. Add new driver
-                4. Get only available female drivers
-                5. Get only available drivers
-                6. Check if driver is fatigue
+                4. Check if driver is fatigue
+
+                5. Deactivate drivers account
+                6. Activate drivers account
+
                 q. Back to main window
                 """);
                 Console.WriteLine();
@@ -58,9 +62,14 @@ namespace TaxiNow.Application
 
                     case "2":
                         {
-                            var driverId = Parser.IdDriver("DriverId: ");
-                            _driverService.BlackListDriver(driverId);
-                            Console.WriteLine("Driver was succesfully blacklisted");
+                            var driver = GetDriverById();
+
+                            bool changed = _driverService.BlackListDriver(driver.Id);
+
+                            Console.WriteLine(changed
+                                ? "Driver was successfully blacklisted."
+                                : "Driver was allready blacklisted.");
+
                             break;
                         }
 
@@ -73,29 +82,7 @@ namespace TaxiNow.Application
 
                     case "4":
                         {
-                            var femaleDrivers = _driverService.GetAvailableRosaTaxiDrivers();
-                            foreach (var female in femaleDrivers)
-                            {
-                                var userInfo = female.GetUserInfo();
-                                Console.WriteLine(userInfo);
-                            }
-                            break;
-                        }
 
-
-                    case "5":
-                        {
-                            var availableDrivers = _driverService.GetAvailableDrivers();
-                            foreach (var d in availableDrivers)
-                            {
-                                var userInfo = d.GetUserInfo();
-                                Console.WriteLine(userInfo);
-                            }
-                            break;
-                        }
-
-                    case "6":
-                        {
                             var id = Parser.IdDriver("DriverId: ");
                             var fatigueDrivers = _fatigueMonitoringService.GetFatiguedDrivers();
                             Driver? driver = fatigueDrivers.FirstOrDefault(d => d.Id == id);
@@ -108,11 +95,42 @@ namespace TaxiNow.Application
 
                             Console.WriteLine($"Driver with name {driver.Name} needs to rest");
                             break;
+
+                        }
+
+
+
+                    case "5":
+                        {
+                            var driver = GetDriverById();
+
+                            bool changed = _driverService.DeactivateDriverAccount(driver.Id);
+
+                            Console.WriteLine(changed
+                                ? "Account was successfully deactivated."
+                                : "Driver's account was already deactivated.");
+
+                            break;
+                        }
+
+
+                    case "6":
+                        {
+                            var driver = GetDriverById();
+
+                            bool changed = _driverService.ActivateDriverAccount(driver.Id);
+
+                            Console.WriteLine(changed
+                                ? "Account was successfully activated."
+                                : "Driver's account was already active.");
+
+                            break;
                         }
 
 
                     case "q":
                         {
+
                             return;
                         }
 
@@ -143,6 +161,7 @@ namespace TaxiNow.Application
             }
         }
 
+
         public static Gender ReturnGender()
         {
             while (true)
@@ -170,5 +189,6 @@ namespace TaxiNow.Application
                 }
             }
         }
+
     }
 }
