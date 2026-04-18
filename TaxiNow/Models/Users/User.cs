@@ -12,7 +12,8 @@ namespace TaxiNow.Models
         private string _phoneNumber = string.Empty;
         private string _email = string.Empty;
         private Language _preferredLanguage;
-        private UserRole _role;
+        public UserRole Role { get; init; }
+
 
 
         public string Name
@@ -75,11 +76,6 @@ namespace TaxiNow.Models
             set => _preferredLanguage = value;
         }
 
-        public UserRole Role
-        {
-            get => _role;
-            set => _role = value;
-        }
 
         public DateTime RegisteredAt { get; set; } = DateTime.UtcNow;
 
