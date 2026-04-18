@@ -38,10 +38,8 @@ namespace TaxiNow.Application
                 2. Blacklist driver
                 3. Add new driver
                 4. Check if driver is fatigue
-
                 5. Deactivate drivers account
                 6. Activate drivers account
-
                 q. Back to main window
                 """);
                 Console.WriteLine();
