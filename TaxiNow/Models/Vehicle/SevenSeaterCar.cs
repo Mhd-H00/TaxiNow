@@ -1,13 +1,16 @@
-﻿namespace TaxiNow.Models
+﻿using TaxiNow.Enums;
+
+namespace TaxiNow.Models
 {
     public class SevenSeaterCar : Vehicle
     {
         public int MaxPassengers { get; set; } = 6;
         public bool HasExtraLuggage { get; set; }
 
-        public SevenSeaterCar()
+        public SevenSeaterCar(Driver owner, string model) : base(owner, model, VehicleType.SevenSeater)
         {
             MaxPassengers = 6; // 7 seats total: 1 driver + 6 passengers
+            
         }
 
         public override string GetVehicleInfo()

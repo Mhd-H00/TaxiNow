@@ -20,17 +20,6 @@ namespace TaxiNow.Services
             _userService = userService;
         }
 
-        public void BlackListDriver(DriverId id)
-        {
-            List<Driver> drivers = _driverRepository.GetAll();
-            Driver? driver = drivers.FirstOrDefault(d => d.Id == id);
-
-            if (driver == null)
-                throw new InvalidOperationException("Could not find driver");
-
-            driver.Blacklist();
-            _driverRepository.SaveAll(drivers);
-        }
 
         public List<Driver> GetAvailableDrivers()
         {
@@ -55,6 +44,55 @@ namespace TaxiNow.Services
                 .FirstOrDefault(d => d.Id == id);
         }
 
+        public bool BlackListDriver(DriverId id)
+        {
+            List<Driver> drivers = _driverRepository.GetAll();
+            Driver? driver = drivers.FirstOrDefault(d => d.Id == id);
+
+            if (driver == null)
+                throw new InvalidOperationException("Could not find driver");
+
+            if (driver.IsBlackListed)
+                return false;
+
+            driver.IsBlackListed = true;
+            _driverRepository.SaveAll(drivers);
+            return true;
+        }
+
+
+        public bool ActivateDriverAccount(DriverId id)
+        {
+            List<Driver> drivers = _driverRepository.GetAll();
+            Driver? driver = drivers.FirstOrDefault(d => d.Id == id);
+
+            if (driver == null)
+                throw new InvalidOperationException("Could not find driver");
+
+            if (driver.IsActiveAccount)
+                return false;
+
+            driver.IsActiveAccount = true;
+            _driverRepository.SaveAll(drivers);
+            return true;
+        }
+
+        public bool DeactivateDriverAccount(DriverId id)
+        {
+            List<Driver> drivers = _driverRepository.GetAll();
+            Driver? driver = drivers.FirstOrDefault(d => d.Id == id);
+
+            if (driver == null)
+                throw new InvalidOperationException("Could not find driver");
+
+            if (!driver.IsActiveAccount)
+                return false;
+
+            driver.IsActiveAccount = false;
+            _driverRepository.SaveAll(drivers);
+            return true;
+        }
+
         public void SetDriverAvailability(DriverId id, bool isAvailable)
         {
             List<Driver> drivers = _driverRepository.GetAll();
@@ -73,7 +111,6 @@ namespace TaxiNow.Services
 
             foreach (var driver in drivers)
             {
-                driver.IsAvailable = true;
                 driver.StartWorkDay();
             }
 

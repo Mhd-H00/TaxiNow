@@ -1,4 +1,6 @@
-﻿namespace TaxiNow.Models
+﻿using TaxiNow.Enums;
+
+namespace TaxiNow.Models
 {
     public class MiniBus : Vehicle
     {
@@ -7,7 +9,7 @@
         public bool HasLuggageCompartment { get; set; }
         public bool IsAirConditioned { get; set; }
 
-        public MiniBus()
+        public MiniBus(Driver owner, string model) : base(owner, model, VehicleType.MiniBus)
         {
             MaxPassengers = 15; // 16 seats total: 1 driver + 15 passengers
         }
