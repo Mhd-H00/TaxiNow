@@ -5,16 +5,23 @@ using System.Linq;
 using System.Text.Json;
 using TaxiNow.Models;
 using TaxiNow.Enums;
+using TaxiNow.Interfaces;
+using TaxiNow.Repositories;
 
 namespace TaxiNow.Services
 {
     public class VehicleService
     {
+        private readonly IRepository<Vehicle> _vehicleRepository;
+        private readonly IRepository<Driver> _driverRepository;
         private List<Vehicle> _vehicles;
         private const string JsonFilePath = "Data/vehicles.json";
 
-        public VehicleService()
+        public VehicleService(IRepository<Vehicle> vehicleRepository,
+            IRepository<Driver> driverRepository)
         {
+            _driverRepository = driverRepository;
+            _vehicleRepository = vehicleRepository;
             _vehicles = new List<Vehicle>();
         }
 
@@ -24,10 +31,10 @@ namespace TaxiNow.Services
             if (vehicle == null)
                 throw new ArgumentNullException(nameof(vehicle), "Vehicle cannot be null.");
 
-            if (_vehicles.Any(v => v.LicensePlate == vehicle.LicensePlate))
+            if (_vehicleRepository.GetAll().Any(v => v.LicensePlate == vehicle.LicensePlate))
                 throw new InvalidOperationException($"Vehicle with license plate {vehicle.LicensePlate} already exists.");
 
-            _vehicles.Add(vehicle);
+            _vehicleRepository.Add(vehicle);
         }
 
         // Assign vehicle to driver
@@ -39,7 +46,7 @@ namespace TaxiNow.Services
             if (driver == null)
                 throw new ArgumentNullException(nameof(driver), "Driver cannot be null.");
 
-            var vehicle = _vehicles.FirstOrDefault(v => v.LicensePlate == licensePlate);
+            var vehicle = _vehicleRepository.GetAll().FirstOrDefault(v => v.LicensePlate == licensePlate);
             if (vehicle == null)
                 return false;
 
@@ -48,22 +55,42 @@ namespace TaxiNow.Services
             return true;
         }
 
-        // Get available vehicles by type
+        // Get vehicles by type
         public List<T> GetAvailableVehiclesByType<T>() where T : Vehicle
         {
-            return _vehicles.OfType<T>().ToList();
+            return _vehicleRepository.GetAll()
+                .OfType<T>()
+                .Where(v => v.Owner.IsAvailable == true)
+                .ToList();
         }
+
 
         // Get all available seven-seaters
         public List<SevenSeaterCar> GetAllAvailableSevenSeaters()
         {
-            return _vehicles.OfType<SevenSeaterCar>().ToList();
+            return _vehicleRepository.GetAll()
+                .OfType<SevenSeaterCar>()
+                .Where(v => v.Owner.IsAvailable == true)
+                .ToList();
         }
 
         // Get all available mini buses
         public List<MiniBus> GetAllAvailableMiniBuses()
         {
-            return _vehicles.OfType<MiniBus>().ToList();
+            return _vehicleRepository.GetAll()
+                .OfType<MiniBus>()
+                .Where(v => v.Owner.IsAvailable ==true)
+                .ToList();
+        }
+
+
+        // Get all available mini buses
+        public List<StandardCar> GetAllAvailableStandardCars()
+        {
+            return _vehicleRepository.GetAll()
+                .OfType<StandardCar>()
+                .Where(v => v.Owner.IsAvailable == true)
+                .ToList();
         }
 
         // Check vehicle compatibility with customer allergy profile
@@ -102,7 +129,7 @@ namespace TaxiNow.Services
             if (string.IsNullOrWhiteSpace(licensePlate))
                 throw new ArgumentException("License plate cannot be empty.", nameof(licensePlate));
 
-            var vehicle = _vehicles.FirstOrDefault(v => v.LicensePlate == licensePlate);
+            var vehicle = _vehicleRepository.GetAll().FirstOrDefault(v => v.LicensePlate == licensePlate);
             if (vehicle == null)
                 return false;
 
@@ -164,10 +191,11 @@ namespace TaxiNow.Services
             }
         }
 
+
         // Get all vehicles
         public List<Vehicle> GetAllVehicles()
         {
-            return _vehicles.ToList();
+            return _vehicleRepository.GetAll().ToList();
         }
 
         // Get vehicle by license plate
@@ -176,13 +204,42 @@ namespace TaxiNow.Services
             if (string.IsNullOrWhiteSpace(licensePlate))
                 throw new ArgumentException("License plate cannot be empty.", nameof(licensePlate));
 
-            return _vehicles.FirstOrDefault(v => v.LicensePlate == licensePlate);
+            return _vehicleRepository.GetAll().FirstOrDefault(v => v.LicensePlate == licensePlate);
         }
 
         // Get vehicle count
         public int GetVehicleCount()
         {
-            return _vehicles.Count;
+            return _vehicleRepository.GetAll().Count;
         }
+
+        // Adds a new Seven seated car with owner
+        public void AddSevenSeaterCar(Driver owner, string model)
+        {
+            var vehicles = _vehicleRepository.GetAll();
+
+            var vehicle = new SevenSeaterCar(owner, model);
+            _vehicleRepository.Add(vehicle);
+        }
+
+        // Adds a new minibus car with owner
+        public void Minibus(Driver owner, string model)
+        {
+            var vehicles = _vehicleRepository.GetAll();
+
+            var vehicle = new MiniBus(owner, model);
+            _vehicleRepository.Add(vehicle);
+        }
+
+        // Adds a new car with owner
+        public void StandardCar(Driver owner, string model)
+        {
+            var vehicles = _vehicleRepository.GetAll();
+
+            var vehicle = new StandardCar(owner, model);
+            _vehicleRepository.Add(vehicle);
+        }
+
+
     }
 }
