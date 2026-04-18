@@ -1,7 +1,7 @@
 ﻿using TaxiNow.Models;
 using TaxiNow.Interfaces;
 
-namespace TaxiNow.Services.Dummy.User
+namespace TaxiNow.Services.Dummy
 {
     public class AdminDummy
     {
