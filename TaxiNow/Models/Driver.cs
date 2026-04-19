@@ -44,8 +44,7 @@ namespace TaxiNow.Models
         public double TodayEarnings { get; set; } = 0;
 
 
-        // Reference to drivers veichle
-        private readonly Vehicle _vehicle;
+        
 
 
         // Lists
