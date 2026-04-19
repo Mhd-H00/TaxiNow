@@ -5,8 +5,9 @@ using TaxiNow.Enums;
 using TaxiNow.Models;
 using TaxiNow.Repositories;
 using TaxiNow.Services;
-using TaxiNow.Services.Dummy.User;
+using TaxiNow.Services.Dummy;
 using TaxiNow.Application.Shared;
+using TaxiNow.Application.Dummy;
 
 public class Program
 {
@@ -22,6 +23,8 @@ public class Program
             Path.Combine(dataFolder, "drivers.json"));
         var adminRepository = new JsonRepository<Admin>(
             Path.Combine(dataFolder, "admin.json"));
+        var vehicleRepository = new JsonRepository<Vehicle>(
+            Path.Combine(dataFolder, "vehicle.json"));
 
         // Creating services
         var userService = new UserService(
@@ -30,35 +33,36 @@ public class Program
             userService, customerRepository);
         var driverService = new DriverService(
             userService, driverRepository);
+        var vehicleService = new VehicleService(
+            vehicleRepository, driverRepository); 
         var fatigueMonitoringSerivce = new FatigueMonitoringService(
             driverService);
+        var languageService = new LanguageService();
 
-        // Creating applications
-        // Login
+        //Login
         var loginApp = new UserLogin(
             userService);
 
         // Admin apps
-        var adminDriverApp = new AdminDriverApp(userService, driverService, fatigueMonitoringSerivce);
+        var adminDriverApp = new AdminDriverApp(userService, driverService, fatigueMonitoringSerivce, vehicleService);
         var adminCustomerApp = new AdminCustomerApp(userService, customerService);
         var adminMainApp = new AdminMainApp(adminDriverApp, adminCustomerApp);
 
-        // Dummy data
+        // Customer apps
+        var customerSearchApp = new CustomerSearchApp(userService, driverService, vehicleService);
+        var customerApp = new CustomerApp(languageService, customerSearchApp, userService, driverService, vehicleService);
+
+        // Seed data
         var adminDummy = new AdminDummy(userService);
         var driverDummy = new DriverDummy(userService, driverService);
         var customerDummy = new CustomerDummy(userService);
+        var vehicleDummy = new VehicleDummy(driverRepository, vehicleRepository);
 
-        // Creating users if they not already exists
-        adminDummy.Create4Admins();
-        customerDummy.Create4Customers();
-        driverDummy.Create4Drivers();
+        // Seed app
+        var seedApp = new SeedApplication(adminDummy, customerDummy, driverDummy, vehicleDummy, driverService);
 
-        // Starts all dummy drivers working day
-        driverService.StartAllDriversWorkingDay();
-
-        // Make all dummy drivers available and start their workday
-        driverService.StartAllDriversWorkingDay();
-
+        // Enriches the Program with data and certain settings
+        seedApp.EnrichWithAllDummy();
 
         Console.WriteLine("Welcome to this program please enter your name");
 
@@ -67,8 +71,8 @@ public class Program
 
         //Login
         var user = loginApp.Login();
-        Console.WriteLine($"Innlogget som: {user.Name}");
-        Console.WriteLine($"Rolle: {user.Role}");
+        Console.WriteLine($"Logged in as {user.Name}");
+        Console.WriteLine($"Role: {user.Role}");
 
         // Get user role (customer, admin or driver)
         var userRole = user.Role;
@@ -92,6 +96,8 @@ public class Program
                     Console.WriteLine(lang.GetText("choose_type"));
                     Console.WriteLine(lang.GetText("standard"));
                     Console.WriteLine(lang.GetText("rosa"));
+
+                    customerApp.CustomerMenu();
                     break;
                 }
 

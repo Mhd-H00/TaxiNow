@@ -4,7 +4,7 @@ using System.Text;
 using TaxiNow.Interfaces;
 using TaxiNow.Models;
 
-namespace TaxiNow.Services.Dummy.User
+namespace TaxiNow.Services.Dummy
 {
     public class CustomerDummy
     {

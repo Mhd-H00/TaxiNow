@@ -21,7 +21,8 @@ public class JsonRepository<T> : IRepository<T>
         _filePath = filePath;
         _options = new JsonSerializerOptions
         {
-            WriteIndented = true
+            WriteIndented = true,
+            PropertyNameCaseInsensitive = true
         };
 
         EnsureFileExists();

@@ -4,17 +4,16 @@ namespace TaxiNow.Models
 {
     public class StandardCar : Vehicle
     {
-        public CarType CarType { get; set; }
         public int MaxPassengers { get; set; } = 4;
 
-        public StandardCar()
+        public StandardCar(Driver owner, string model) : base(owner, model, VehicleType.StandardCar)
         {
             MaxPassengers = 4;
         }
 
         public override string GetVehicleInfo()
         {
-            return $"Standard Car - {CarType}\n" +
+            return $"Standard Car - {Type}\n" +
                    $"Model: {Model}\n" +
                    $"License Plate: {LicensePlate}\n" +
                    $"Color: {Color}\n" +

@@ -28,7 +28,6 @@ namespace TaxiNow.Models
             : base(name, phoneNumber, email, UserRole.Customer)
         {
             Id = id;
-            Role = UserRole.Customer;
             LoyaltyTier = "Standard";
             //AllergyProfile = new AllergyProfile(id, Id);
         }
