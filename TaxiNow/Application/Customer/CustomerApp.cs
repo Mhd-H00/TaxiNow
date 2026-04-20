@@ -12,13 +12,13 @@ namespace TaxiNow.Application
     public class CustomerApp : ApplicationBase
     {
         private readonly LanguageService _languageService;
-        private readonly CustomerSearchApp _customerSearchApp;
+        private readonly SearchAndBookingApp _customerSearchApp;
         private readonly DriverService _driverService;
         private readonly VehicleService _vehicleService;
 
         public CustomerApp(
             LanguageService languageService,
-            CustomerSearchApp customerSearchApp,
+            SearchAndBookingApp customerSearchApp,
             UserService userService,
             DriverService driverService,
             VehicleService vehicleService)
@@ -37,7 +37,7 @@ namespace TaxiNow.Application
             {
                 Console.WriteLine();
                 Console.WriteLine("""
-                1. Search after available drivers
+                1. Search after and book available driver
                 q. Back to main window
                 """);
                 Console.WriteLine();
