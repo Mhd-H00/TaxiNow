@@ -54,7 +54,7 @@ public class Program
         var adminMainApp = new AdminMainApp(adminDriverApp, adminCustomerApp);
 
         // Customer apps
-        var customerSearchApp = new SearchAndBookingApp(userService, driverService, bookingService, vehicleService);
+        var customerSearchApp = new SearchAndBookingApp(userService, driverService, bookingService, vehicleService, vehicleRepository);
         var customerApp = new CustomerApp(languageService, customerSearchApp, userService, driverService, vehicleService);
 
         // Seed data
@@ -93,15 +93,6 @@ public class Program
 
             case UserRole.Customer:
                 {
-                    Language chosen = LanguageService.ChooseLanguage();
-                    LanguageService lang = new LanguageService();
-                    lang.SetLanguage(chosen);
-
-                    Console.WriteLine(lang.GetText("welcome"));
-                    Console.WriteLine(lang.GetText("choose_type"));
-                    Console.WriteLine(lang.GetText("standard"));
-                    Console.WriteLine(lang.GetText("rosa"));
-
                     customerApp.CustomerMenu();
                     break;
                 }
