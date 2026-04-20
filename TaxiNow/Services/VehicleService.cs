@@ -93,6 +93,14 @@ namespace TaxiNow.Services
                 .ToList();
         }
 
+        // Get all available rosa taxies
+        public List<Vehicle> GetAllAvailablePinkTaxies()
+        {
+            return _vehicleRepository.GetAll()
+                .Where(v => v.Owner.IsAvailable == true && v.Owner.Gender == Gender.Female)
+                .ToList();
+        }
+
         // Check vehicle compatibility with customer allergy profile
         public bool IsVehicleCompatibleWithAllergies(Vehicle vehicle, List<AllergyType> customerAllergies)
         {
