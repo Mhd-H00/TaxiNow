@@ -1,12 +1,12 @@
 ﻿
-//using TaxiNow.Models;
+using TaxiNow.Models;
 
 
-//namespace TaxiNow.Interfaces
-//{
-//    public interface IRefundProcessor
-//    {
-//        bool ProcessRefund(RefundRequest request);
-//        string GetDecisionReason();
-//    }
-//}
+namespace TaxiNow.Interfaces
+{
+    public interface IRefundProcessor
+    {
+        bool ProcessRefund(RefundRequest request);
+        string GetDecisionReason();
+    }
+}

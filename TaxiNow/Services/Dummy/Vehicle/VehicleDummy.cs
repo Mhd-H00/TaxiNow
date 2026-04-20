@@ -32,19 +32,21 @@ namespace TaxiNow.Services.Dummy
             var maria = _driverRepository.GetBy(d => d.Id == new DriverId("D003"));
             var maren = _driverRepository.GetBy(d => d.Id == new DriverId("D004"));
 
-
             // Creating a car assigned to owner Per
-            _vehicleRepository.Add(new SevenSeaterCar(per, "Ford Galaxy"));
+            if (per != null)
+                _vehicleRepository.Add(new SevenSeaterCar(per, "Ford Galaxy"));
 
             // Creating a minibus assigned to owner Jonas
-            _vehicleRepository.Add(new MiniBus(jonas, "Toyota minibus"));
+            if (jonas != null)
+                _vehicleRepository.Add(new MiniBus(jonas, "Toyota minibus"));
 
             // Creating a standard car assigned to owner Maria
-            _vehicleRepository.Add(new StandardCar(maria, "BMW X5"));
+            if (maria != null)
+                _vehicleRepository.Add(new StandardCar(maria, "BMW X5"));
 
             // Creating a standard car assigned to owner Maren
-            _vehicleRepository.Add(new StandardCar(maren, "Skoda Fabia"));
-
+            if (maren != null)
+                _vehicleRepository.Add(new StandardCar(maren, "Skoda Fabia"));
         }
     }
 }

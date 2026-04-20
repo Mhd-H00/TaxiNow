@@ -10,9 +10,11 @@ namespace TaxiNow.Models
     public class Driver : User
     {
         // Identity
+        
+        public bool IsActiveAccount { get; set; }
         public Gender Gender { get; set; }
         public DriverId Id { get; init; }
-        
+
 
         // Time tracking
         public DateTime StartOfWorkDay { get; set; }
@@ -24,7 +26,6 @@ namespace TaxiNow.Models
         public bool IsAvailable { get; set; } = true;
         public bool IsPinkTaxiDriver { get; set; } 
         public bool IsBlackListed { get; set; }
-        public bool IsActiveAccount { get; set; } = true;
 
 
         // Rating
@@ -40,8 +41,13 @@ namespace TaxiNow.Models
             }
         }
 
+        //public Vehicle AssignedVehicle { get; private set; }
         public int TotalTripsCompleted { get; set; } = 0;
         public double TodayEarnings { get; set; } = 0;
+
+
+        
+
 
         // Lists
         public List<AlcoholTest> AlcoholTestHistory { get; set; } = new List<AlcoholTest>();
@@ -51,6 +57,7 @@ namespace TaxiNow.Models
             : base(name, phoneNumber, email, UserRole.Driver)
         {
             Id = id;
+            Role = UserRole.Driver;
             Gender = gender;
             Rating = 5.0;
 
@@ -73,9 +80,8 @@ namespace TaxiNow.Models
         // Workday methods
         public void StartWorkDay()
         {
-            StartOfWorkDay = DateTime.Now;
-            IsAvailable = true;
             IsOnDuty = true;
+            StartOfWorkDay = DateTime.Now;
         }
 
         public void EndWorkDay()
