@@ -119,7 +119,7 @@ namespace TaxiNow.Application
             var availableminibuses = _vehicleService.GetAllAvailableMiniBuses();
             var availableStandardCars = _vehicleService.GetAllAvailableStandardCars();
             var availableSevenSeater = _vehicleService.GetAllAvailableSevenSeaters();
-            var availableRosaTaxies = _vehicleService.GetAllAvailableRosaTaxies();
+            var availableRosaTaxies = _vehicleService.GetAllAvailablePinkTaxies();
 
             var TaxiType = ReturnTaxiType();
 
