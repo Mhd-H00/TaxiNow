@@ -3,7 +3,10 @@ using System.Collections.Generic;
 using System.Text;
 using TaxiNow.Application.Shared;
 using TaxiNow.Enums;
+using TaxiNow.Interfaces;
+using TaxiNow.Models;
 using TaxiNow.Services;
+using System.Linq;
 
 namespace TaxiNow.Application
 {
@@ -12,18 +15,21 @@ namespace TaxiNow.Application
         private readonly DriverService _driverService;
         private readonly VehicleService _vehicleService;
         private readonly BookingService _bookingService;
+        private readonly IRepository<Vehicle> _vehicleRepository;
 
         public SearchAndBookingApp(
             UserService userService,
             DriverService driverService,
             BookingService bookingService,
-            VehicleService vehicleService)
+            VehicleService vehicleService,
+            IRepository<Vehicle> vehicleRepository)
             : base(userService)
 
         {
             _driverService = driverService;
             _vehicleService = vehicleService;
             _bookingService = bookingService;
+            _vehicleRepository = vehicleRepository;
         }
 
 
@@ -86,13 +92,22 @@ namespace TaxiNow.Application
 
                     case "5":
                         {
-                            var customer = GetCustomerById();
                             var driver = GetDriverById();
-
-                            var location = Parser.ReadNonEmptyString("Pickup location: ");
-                            var destination = Parser.ReadNonEmptyString("Destination: ");
                             var taxiType = ReturnTaxiType();
 
+                            // Checks that the driver has the Taxi type that customer expects
+                            var driverHasExpectedCar = _vehicleRepository.GetAll()
+                                .Any(v => v.Owner.Id == driver.Id && v.Type == taxiType);
+
+                            if (!driverHasExpectedCar)
+                            {
+                                Console.WriteLine("This driver does not have this taxi type. Please search by taxi type.");
+                                break;
+                            }
+
+                            var customer = GetCustomerById();
+                            var location = Parser.ReadNonEmptyString("Pickup location: ");
+                            var destination = Parser.ReadNonEmptyString("Destination: ");
 
                             _bookingService.CreateBooking(customer, driver, location, destination, taxiType);
                             Console.WriteLine("Booking was successfully registered.");
@@ -128,7 +143,7 @@ namespace TaxiNow.Application
                 Console.WriteLine("Available standard cars");
                 foreach (var standardCar in availableStandardCars)
                 {
-                    Console.WriteLine($"Model: {standardCar.Model} Driver: {standardCar.Owner.Name}");
+                    Console.WriteLine($"DriverId: {standardCar.Owner.Id} - TaxiType: {standardCar.Type} - Model: {standardCar.Model} - Driver: {standardCar.Owner.Name}");
                 }
             }
 
@@ -138,7 +153,7 @@ namespace TaxiNow.Application
                 Console.WriteLine("Available cars with seven seats");
                 foreach (var sevenSeater in availableSevenSeater)
                 {
-                    Console.WriteLine($"Model: {sevenSeater.Model} Driver: {sevenSeater.Owner.Name}");
+                    Console.WriteLine($"DriverId: {sevenSeater.Owner.Id} - TaxiType: {sevenSeater.Type} - Model: {sevenSeater.Model} - Driver: {sevenSeater.Owner.Name}");
                 }
 
             }
@@ -149,7 +164,7 @@ namespace TaxiNow.Application
                 Console.WriteLine("Available minibuses");
                 foreach (var minibus in availableminibuses)
                 {
-                    Console.WriteLine($"Model: {minibus.Model} Driver: {minibus.Owner.Name}");
+                    Console.WriteLine($"DriverId: {minibus.Owner.Id} - TaxiType: {minibus.Type} - Model: {minibus.Model} - Driver: {minibus.Owner.Name}");
                 }
             }
 
@@ -158,7 +173,7 @@ namespace TaxiNow.Application
                 Console.WriteLine("Available rosa taxies");
                 foreach (var taxi in availableRosaTaxies)
                 {
-                    Console.WriteLine($"Model: {taxi.Model} Driver: {taxi.Owner.Name}");
+                    Console.WriteLine($"DriverId: {taxi.Owner.Id} - TaxiType: {taxi.Type} Model: {taxi.Model} - Driver: {taxi.Owner.Name}");
                 }
             }
         }
