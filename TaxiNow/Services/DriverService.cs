@@ -116,5 +116,14 @@ namespace TaxiNow.Services
 
             _driverRepository.SaveAll(drivers);
         }
+
+        // Used temporary to determine which driver that is closest to customer. Implmented in SearchAndBookingApp.
+        public Driver GetRandomAvailableDriver()
+        {
+            var availableDrivers = GetAvailableDrivers();
+            Random random = new Random();
+            Driver driver = availableDrivers[random.Next(availableDrivers.Count)];
+            return driver;
+        }
     }
 }
