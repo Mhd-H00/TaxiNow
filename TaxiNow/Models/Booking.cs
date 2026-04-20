@@ -13,7 +13,7 @@ namespace TaxiNow.Models
 
         public BookingId Id { get; init; }
         public CustomerId CustomerId { get; set; }
-        public DriverId? DriverId { get; set; }
+        public DriverId? AssignedDriverId { get; set; }
         public TaxiType TaxiType { get; set; }
         public BookingStatus Status { get; set; } = BookingStatus.Requested;
 
@@ -90,16 +90,17 @@ namespace TaxiNow.Models
         public bool IsPreScheduled { get; set; } = false;
         public int EstimatedWaitMinutes { get; set; }
         public TripStatus TripStatus { get; set; } = TripStatus.NotStarted;
-        public DriverId? AssignedDriverId { get; set; }
         public string? AssignedVehicleLicensePlate { get; set; }
         public string? AssignedDriverName { get; set; }
 
         public Booking(BookingId id, CustomerId customerId,
+            DriverId? assignedDriverId,
             string pickupLocation, string destination,
             TaxiType taxiType, int numberOfPassengers = 1)
         {
             Id = id;
             CustomerId = customerId;
+            AssignedDriverId = assignedDriverId;
             PickupLocation = pickupLocation;
             Destination = destination;
             TaxiType = taxiType;

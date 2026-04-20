@@ -30,6 +30,7 @@ namespace TaxiNow.Services
 
         public Booking CreateBooking(
             Customer customer,
+            Driver driver,
             string pickupLocation,
             string destination,
             TaxiType taxiType,
@@ -54,6 +55,7 @@ namespace TaxiNow.Services
             var booking = new Booking(
                 bookingId,
                 customer.Id,
+                driver.Id,
                 pickupLocation,
                 destination,
                 taxiType,
@@ -140,7 +142,7 @@ namespace TaxiNow.Services
                 new Random().NextDouble() * 20 + 2, 1);
 
             string? plate = booking.AssignedVehicleLicensePlate;
-            if (plate != null)
+            if (!string.IsNullOrWhiteSpace(plate))
             {
                 var vehicle = _vehicleService.GetVehicleByLicensePlate(plate);
                 if (vehicle != null)

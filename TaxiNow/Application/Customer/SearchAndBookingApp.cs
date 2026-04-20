@@ -7,20 +7,23 @@ using TaxiNow.Services;
 
 namespace TaxiNow.Application
 {
-    public class CustomerSearchApp : ApplicationBase
+    public class SearchAndBookingApp : ApplicationBase
     {
         private readonly DriverService _driverService;
         private readonly VehicleService _vehicleService;
+        private readonly BookingService _bookingService;
 
-        public CustomerSearchApp(
+        public SearchAndBookingApp(
             UserService userService,
             DriverService driverService,
+            BookingService bookingService,
             VehicleService vehicleService)
             : base(userService)
 
         {
             _driverService = driverService;
             _vehicleService = vehicleService;
+            _bookingService = bookingService;
         }
 
 
@@ -30,9 +33,11 @@ namespace TaxiNow.Application
             {
                 Console.WriteLine();
                 Console.WriteLine("""
-                1. Search after all drivers
-                2. Search ater pink taxi driver
-                3. Searhc after vehicle by vehicletype
+                1. Search after closest driver
+                2. Search after all drivers
+                3. Search ater pink taxi driver
+                4. Search after vehicle by TaxiType
+                5. Create booking
                 q. Back to main window
                 """);
                 Console.WriteLine();
@@ -45,29 +50,52 @@ namespace TaxiNow.Application
 
                     case "1":
                         {
-                            var availableDrivers = _driverService.GetAvailableDrivers();
-                            foreach (var d in availableDrivers)
-                            {
-                                var userInfo = d.GetUserInfo();
-                                Console.WriteLine(userInfo);
-                            }
+                            // Since we don´t have GPS tracking or driver´s region a random driver is picked.
+                            var closestDriver = _driverService.GetRandomAvailableDriver();
+                            Console.WriteLine($"Driver Id: {closestDriver.Id} - Name: {closestDriver.Name} - Rating: {closestDriver.Rating}");
                             break;
+
                         }
 
                     case "2":
                         {
-                            var femaleDrivers = _driverService.GetAvailableRosaTaxiDrivers();
-                            foreach (var female in femaleDrivers)
+                            var availableDrivers = _driverService.GetAvailableDrivers();
+                            foreach (var d in availableDrivers)
                             {
-                                var userInfo = female.GetUserInfo();
-                                Console.WriteLine(userInfo);
+                                Console.WriteLine($"Driver Id: {d.Id} - Name: {d.Name} - Rating: {d.Rating}");
                             }
                             break;
                         }
 
                     case "3":
                         {
+                            var femaleDrivers = _driverService.GetAvailableRosaTaxiDrivers();
+                            foreach (var d in femaleDrivers)
+                            {
+                                Console.WriteLine($"Driver Id: {d.Id} - Name: {d.Name} - rating: {d.Rating}");
+
+                            }
+                            break;
+                        }
+
+                    case "4":
+                        {
                             PrintAvailableVehiclesByType();
+                            break;
+                        }
+
+                    case "5":
+                        {
+                            var customer = GetCustomerById();
+                            var driver = GetDriverById();
+
+                            var location = Parser.ReadNonEmptyString("Pickup location: ");
+                            var destination = Parser.ReadNonEmptyString("Destination: ");
+                            var taxiType = ReturnTaxiType();
+
+
+                            _bookingService.CreateBooking(customer, driver, location, destination, taxiType);
+                            Console.WriteLine("Booking was successfully registered.");
                             break;
                         }
 
@@ -91,10 +119,11 @@ namespace TaxiNow.Application
             var availableminibuses = _vehicleService.GetAllAvailableMiniBuses();
             var availableStandardCars = _vehicleService.GetAllAvailableStandardCars();
             var availableSevenSeater = _vehicleService.GetAllAvailableSevenSeaters();
+            var availableRosaTaxies = _vehicleService.GetAllAvailablePinkTaxies();
 
-            var vehicleType = ReturnVehicleType();
+            var TaxiType = ReturnTaxiType();
 
-            if (vehicleType == VehicleType.StandardCar)
+            if (TaxiType == TaxiType.Standard)
             {
                 Console.WriteLine("Available standard cars");
                 foreach (var standardCar in availableStandardCars)
@@ -104,7 +133,7 @@ namespace TaxiNow.Application
             }
 
 
-            if (vehicleType == VehicleType.SevenSeater)
+            if (TaxiType == TaxiType.SevenSeater)
             {
                 Console.WriteLine("Available cars with seven seats");
                 foreach (var sevenSeater in availableSevenSeater)
@@ -115,7 +144,7 @@ namespace TaxiNow.Application
             }
 
 
-            if (vehicleType == VehicleType.MiniBus)
+            if (TaxiType == TaxiType.MiniBus)
             {
                 Console.WriteLine("Available minibuses");
                 foreach (var minibus in availableminibuses)
@@ -123,10 +152,19 @@ namespace TaxiNow.Application
                     Console.WriteLine($"Model: {minibus.Model} Driver: {minibus.Owner.Name}");
                 }
             }
+
+            if (TaxiType == TaxiType.RosaTaxiNow)
+            {
+                Console.WriteLine("Available rosa taxies");
+                foreach (var taxi in availableRosaTaxies)
+                {
+                    Console.WriteLine($"Model: {taxi.Model} Driver: {taxi.Owner.Name}");
+                }
+            }
         }
 
 
-        public static VehicleType ReturnVehicleType()
+        public static TaxiType ReturnTaxiType()
         {
             while (true)
             {
@@ -134,18 +172,22 @@ namespace TaxiNow.Application
                 1. Standard car
                 2. Seven seater 
                 3. Minibus
+                4. Rosa
                 """);
 
                 var input = Parser.Int("Choice: ");
 
                 if (input == 1)
-                    return VehicleType.StandardCar;
+                    return TaxiType.Standard;
 
                 if (input == 2)
-                    return VehicleType.SevenSeater;
+                    return TaxiType.SevenSeater;
 
                 if (input == 3)
-                    return VehicleType.MiniBus;
+                    return TaxiType.MiniBus;
+
+                if (input == 4)
+                    return TaxiType.RosaTaxiNow;
 
                 else
                 {
@@ -155,5 +197,6 @@ namespace TaxiNow.Application
 
             }
         }
+
     }
 }

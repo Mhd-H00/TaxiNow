@@ -66,13 +66,13 @@ namespace TaxiNow.Services
             Console.WriteLine($"║ Est. Price: {booking.EstimatedPrice:F2} NOK{string.Empty,-20}║");
             Console.WriteLine($"║ Type:       {booking.TaxiType,-27}║");
  
-            string vehicleType = booking.NumberOfPassengers switch
+            string TaxiType = booking.NumberOfPassengers switch
             {
 > 7 => "MiniBus required",
 > 4 => "7-Seater required",
                 _   => "Standard Car"
             };
-            Console.WriteLine($"║ Vehicle:    {vehicleType,-27}║");
+            Console.WriteLine($"║ Vehicle:    {TaxiType,-27}║");
  
             if (booking.IsPreScheduled && booking.ScheduledTime.HasValue)
                 Console.WriteLine($"║ Scheduled:  " +

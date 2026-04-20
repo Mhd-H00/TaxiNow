@@ -25,6 +25,9 @@ public class Program
             Path.Combine(dataFolder, "admin.json"));
         var vehicleRepository = new JsonRepository<Vehicle>(
             Path.Combine(dataFolder, "vehicle.json"));
+        var bookingRepository = new JsonRepository<Booking>(
+            Path.Combine(dataFolder, "booking.json"));
+
 
         // Creating services
         var userService = new UserService(
@@ -38,6 +41,8 @@ public class Program
         var fatigueMonitoringSerivce = new FatigueMonitoringService(
             driverService);
         var languageService = new LanguageService();
+        var bookingService = new BookingService(bookingRepository, driverService, vehicleService);
+
 
         //Login
         var loginApp = new UserLogin(
@@ -49,7 +54,7 @@ public class Program
         var adminMainApp = new AdminMainApp(adminDriverApp, adminCustomerApp);
 
         // Customer apps
-        var customerSearchApp = new CustomerSearchApp(userService, driverService, vehicleService);
+        var customerSearchApp = new SearchAndBookingApp(userService, driverService, bookingService, vehicleService);
         var customerApp = new CustomerApp(languageService, customerSearchApp, userService, driverService, vehicleService);
 
         // Seed data

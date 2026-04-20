@@ -6,7 +6,7 @@ namespace TaxiNow.Models
     {
         public int MaxPassengers { get; set; } = 4;
 
-        public StandardCar(Driver owner, string model) : base(owner, model, VehicleType.StandardCar)
+        public StandardCar(Driver owner, string model) : base(owner, model, TaxiType.Standard)
         {
             MaxPassengers = 4;
         }

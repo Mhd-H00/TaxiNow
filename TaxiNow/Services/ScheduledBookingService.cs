@@ -22,6 +22,7 @@ namespace TaxiNow.Services
  
         public Booking ScheduleBooking(
             Customer customer,
+            Driver driver,
             string pickupLocation,
             string destination,
             TaxiType taxiType,
@@ -38,6 +39,7 @@ namespace TaxiNow.Services
  
             var booking = _bookingService.CreateBooking(
                 customer,
+                driver,
                 pickupLocation,
                 destination,
                 taxiType,
