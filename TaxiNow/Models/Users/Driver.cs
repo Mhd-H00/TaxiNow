@@ -10,6 +10,8 @@ namespace TaxiNow.Models
     public class Driver : User
     {
         // Identity
+        
+        public bool IsActiveAccount { get; set; }
         public Gender Gender { get; set; }
         public DriverId Id { get; init; }
 
