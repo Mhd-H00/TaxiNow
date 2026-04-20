@@ -16,7 +16,7 @@ namespace TaxiNow.Models
 
         // Refrence to drivers id
         public Driver Owner { get; init; }
-        public VehicleType Type { get; init; }
+        public TaxiType Type { get; init; }
         public string LicensePlate { get; set; } = string.Empty;
         public string Model { get; set; } 
         public string Color { get; set; } = string.Empty;
@@ -29,11 +29,11 @@ namespace TaxiNow.Models
         
         public bool HasAirFreshener { get; set; } = false;
 
-        protected Vehicle(Driver owner, string model, VehicleType vehicleType)
+        protected Vehicle(Driver owner, string model, TaxiType TaxiType)
         {
             Owner = owner;
             Model = model;
-            Type = vehicleType;
+            Type = TaxiType;
         }
 
 
