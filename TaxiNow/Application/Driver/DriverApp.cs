@@ -132,7 +132,7 @@ namespace TaxiNow.Application
             }
 
             var allVehicles = _vehicleService.GetAllVehicles();
-            var myVehicle = allVehicles.FirstOrDefault(v => v.Owner.Id == _currentDriver.Id);
+            var myVehicle = allVehicles.FirstOrDefault(v => v.OwnerId == _currentDriver.Id);
             
             if (myVehicle is not null)
             {
