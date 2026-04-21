@@ -20,19 +20,20 @@ namespace TaxiNow.Services
             _customerRepository = customerRepository;
             _userService = userService;
         }
-
-        public void BlackListCustomer(CustomerId id)
+        public bool BlackListDriver(CustomerId id)
         {
-
             List<Customer> customers = _customerRepository.GetAll();
             Customer? customer = customers.FirstOrDefault(c => c.Id == id);
 
             if (customer == null)
-                throw new InvalidOperationException("Could not find customer");
+                throw new InvalidOperationException("Could not find driver");
 
-            customer.Blacklist();
+            if (customer.IsBlackListed)
+                return false;
+
+            customer.IsBlackListed = true;
             _customerRepository.SaveAll(customers);
-
+            return true;
         }
 
 
