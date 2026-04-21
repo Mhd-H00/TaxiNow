@@ -58,28 +58,50 @@ namespace TaxiNow.Application
                         {
                             // Since we don´t have GPS tracking or driver´s region a random driver is picked.
                             var closestDriver = _driverService.GetRandomAvailableDriver();
+
+                            // Checks if there are any avalable drivers
+                            if (closestDriver == null)
+                            {
+                                Console.WriteLine("No available drivers right now.");
+                                break;
+                            }
                             Console.WriteLine($"Driver Id: {closestDriver.Id} - Name: {closestDriver.Name} - Rating: {closestDriver.Rating}");
                             break;
 
                         }
-
                     case "2":
                         {
                             var availableDrivers = _driverService.GetAvailableDrivers();
+
+                            if (!availableDrivers.Any())
+                            {
+                                Console.WriteLine("No available drivers right now.");
+                                break;
+                            }
+
                             foreach (var d in availableDrivers)
                             {
                                 Console.WriteLine($"Driver Id: {d.Id} - Name: {d.Name} - Rating: {d.Rating}");
                             }
+
                             break;
                         }
 
                     case "3":
                         {
                             var femaleDrivers = _driverService.GetAvailableRosaTaxiDrivers();
+
+                            // Checks if there are any avalable female drivers
+
+                            if (!femaleDrivers.Any())
+                            {
+                                Console.WriteLine("No available drivers right now.");
+                                break;
+                            }
+
                             foreach (var d in femaleDrivers)
                             {
                                 Console.WriteLine($"Driver Id: {d.Id} - Name: {d.Name} - rating: {d.Rating}");
-
                             }
                             break;
                         }
@@ -92,12 +114,20 @@ namespace TaxiNow.Application
 
                     case "5":
                         {
+                            var availableDrivers = _driverService.GetAvailableDrivers();
+
+                            if (!availableDrivers.Any())
+                            {
+                                Console.WriteLine("No available drivers right now.");
+                                break;
+                            }
+
                             var driver = GetDriverById();
                             var taxiType = ReturnTaxiType();
 
                             // Checks that the driver has the Taxi type that customer expects
                             var driverHasExpectedCar = _vehicleRepository.GetAll()
-                                .Any(v => v.Owner.Id == driver.Id && v.Type == taxiType);
+                                .Any(v => v.OwnerId == driver.Id && v.Type == taxiType);
 
                             if (!driverHasExpectedCar)
                             {
@@ -131,10 +161,40 @@ namespace TaxiNow.Application
         // Prints vehicles by type where vehicle owner (driver) is available
         public void PrintAvailableVehiclesByType()
         {
-            var availableminibuses = _vehicleService.GetAllAvailableMiniBuses();
+            var availableMinibuses = _vehicleService.GetAllAvailableMiniBuses();
             var availableStandardCars = _vehicleService.GetAllAvailableStandardCars();
             var availableSevenSeater = _vehicleService.GetAllAvailableSevenSeaters();
             var availableRosaTaxies = _vehicleService.GetAllAvailablePinkTaxies();
+
+
+            // Early return if thher 
+            if (!availableMinibuses.Any() && !availableStandardCars.Any() && !availableSevenSeater.Any() && !availableRosaTaxies.Any())
+            {
+                Console.WriteLine("There are no vehicles available right now");
+                return;
+            }
+
+
+            if (!availableMinibuses.Any())
+            {
+                Console.WriteLine("No available minibuses right now.");
+            }
+
+            if (!availableStandardCars.Any())
+            {
+                Console.WriteLine("No available standard cars right now.");
+            }
+
+            if (!availableSevenSeater.Any())
+            {
+                Console.WriteLine("No available seven seaters right now.");
+            }
+
+            if (!availableRosaTaxies.Any())
+            {
+                Console.WriteLine("No available rosa taxies right now.");
+            }
+
 
             var TaxiType = ReturnTaxiType();
 
@@ -143,7 +203,7 @@ namespace TaxiNow.Application
                 Console.WriteLine("Available standard cars");
                 foreach (var standardCar in availableStandardCars)
                 {
-                    Console.WriteLine($"DriverId: {standardCar.Owner.Id} - TaxiType: {standardCar.Type} - Model: {standardCar.Model} - Driver: {standardCar.Owner.Name}");
+                    Console.WriteLine($"DriverId: {standardCar.OwnerId} - TaxiType: {standardCar.Type} - Model: {standardCar.Model}");
                 }
             }
 
@@ -153,7 +213,7 @@ namespace TaxiNow.Application
                 Console.WriteLine("Available cars with seven seats");
                 foreach (var sevenSeater in availableSevenSeater)
                 {
-                    Console.WriteLine($"DriverId: {sevenSeater.Owner.Id} - TaxiType: {sevenSeater.Type} - Model: {sevenSeater.Model} - Driver: {sevenSeater.Owner.Name}");
+                    Console.WriteLine($"DriverId: {sevenSeater.OwnerId} - TaxiType: {sevenSeater.Type} - Model: {sevenSeater.Model}");
                 }
 
             }
@@ -162,9 +222,9 @@ namespace TaxiNow.Application
             if (TaxiType == TaxiType.MiniBus)
             {
                 Console.WriteLine("Available minibuses");
-                foreach (var minibus in availableminibuses)
+                foreach (var minibus in availableMinibuses)
                 {
-                    Console.WriteLine($"DriverId: {minibus.Owner.Id} - TaxiType: {minibus.Type} - Model: {minibus.Model} - Driver: {minibus.Owner.Name}");
+                    Console.WriteLine($"DriverId: {minibus.OwnerId} - TaxiType: {minibus.Type} - Model: {minibus.Model}");
                 }
             }
 
@@ -173,7 +233,7 @@ namespace TaxiNow.Application
                 Console.WriteLine("Available rosa taxies");
                 foreach (var taxi in availableRosaTaxies)
                 {
-                    Console.WriteLine($"DriverId: {taxi.Owner.Id} - TaxiType: {taxi.Type} Model: {taxi.Model} - Driver: {taxi.Owner.Name}");
+                    Console.WriteLine($"DriverId: {taxi.OwnerId} - TaxiType: {taxi.Type} Model: {taxi.Model}");
                 }
             }
         }
