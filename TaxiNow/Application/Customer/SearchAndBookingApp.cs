@@ -122,7 +122,22 @@ namespace TaxiNow.Application
                                 break;
                             }
 
+                            var customer = GetCustomerById();
+
+                            if (customer.IsBlackListed)
+                            {
+                                Console.WriteLine("Unfortunately, you are blacklisted and can not book");
+                                break;
+                            }
+
                             var driver = GetDriverById();
+
+                            if (driver.IsBlackListed)
+                            {
+                                Console.WriteLine("Unfortunately, you this driver is blacklisted and therefore not available");
+                                break;
+                            }
+
                             var taxiType = ReturnTaxiType();
 
                             // Checks that the driver has the Taxi type that customer expects
@@ -135,7 +150,6 @@ namespace TaxiNow.Application
                                 break;
                             }
 
-                            var customer = GetCustomerById();
                             var location = Parser.ReadNonEmptyString("Pickup location: ");
                             var destination = Parser.ReadNonEmptyString("Destination: ");
 
