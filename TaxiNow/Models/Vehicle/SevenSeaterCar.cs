@@ -7,7 +7,7 @@ namespace TaxiNow.Models
         public int MaxPassengers { get; set; } = 6;
         public bool HasExtraLuggage { get; set; }
 
-        public SevenSeaterCar(Driver owner, string model) : base(owner, model, TaxiType.SevenSeater)
+        public SevenSeaterCar(DriverId ownerId, string model) : base(ownerId, model, TaxiType.SevenSeater)
         {
             MaxPassengers = 6; // 7 seats total: 1 driver + 6 passengers
             
