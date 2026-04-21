@@ -24,18 +24,34 @@ namespace TaxiNow.Services
         public void SetLanguage(Language language)
         {
             _currentLanguage = language;
-            string fileName = language == Language.Norwegian ? "no.json" : "en.json";
-            string filePath = Path.Combine(_dataPath, fileName);
+            string fileName = language == Language.Norwegian
+                ? "no.json" : "en.json";
+
+            // Prøv AppContext.BaseDirectory først
+            string filePath = Path.Combine(
+                AppContext.BaseDirectory, "Data", fileName);
+
+            // Hvis ikke funnet, prøv relativ sti
+            if (!File.Exists(filePath))
+                filePath = Path.Combine("Data", fileName);
+
+            // Hvis fortsatt ikke funnet, prøv prosjektmappen
+            if (!File.Exists(filePath))
+                filePath = Path.Combine(
+                    AppDomain.CurrentDomain.BaseDirectory,
+                    "Data", fileName);
 
             if (File.Exists(filePath))
             {
                 string json = File.ReadAllText(filePath);
-                _translations = JsonSerializer.Deserialize<Dictionary<string, string>>(json)
+                _translations = JsonSerializer
+                                    .Deserialize<Dictionary<string, string>>(json)
                                 ?? new Dictionary<string, string>();
             }
             else
             {
-                Console.WriteLine($"Warning: Language file not found: {filePath}");
+                Console.WriteLine(
+                    $"Warning: Language file not found: {filePath}");
                 _translations = new Dictionary<string, string>();
             }
         }
