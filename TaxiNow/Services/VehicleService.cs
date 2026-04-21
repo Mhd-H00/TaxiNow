@@ -55,51 +55,54 @@ namespace TaxiNow.Services
             return true;
         }
 
-        // Get vehicles by type
+        private Driver? GetDriverForVehicle(Vehicle vehicle)
+        {
+            return _driverRepository.GetBy(d => d.Id == vehicle.OwnerId);
+        }
+
+        private bool IsVehicleOwnerAvailable(Vehicle vehicle)
+        {
+            var driver = GetDriverForVehicle(vehicle);
+            return driver != null && driver.CanDrive() && !driver.IsBlackListed;
+        }
+
         public List<T> GetAvailableVehiclesByType<T>() where T : Vehicle
         {
             return _vehicleRepository.GetAll()
                 .OfType<T>()
-                .Where(v => v.Owner.IsAvailable == true)
+                .Where(v => IsVehicleOwnerAvailable(v))
                 .ToList();
         }
 
-
-        // Get all available seven-seaters
         public List<SevenSeaterCar> GetAllAvailableSevenSeaters()
         {
-            return _vehicleRepository.GetAll()
-                .OfType<SevenSeaterCar>()
-                .Where(v => v.Owner.IsAvailable == true)
-                .ToList();
+            return GetAvailableVehiclesByType<SevenSeaterCar>();
         }
 
-        // Get all available mini buses
         public List<MiniBus> GetAllAvailableMiniBuses()
         {
-            return _vehicleRepository.GetAll()
-                .OfType<MiniBus>()
-                .Where(v => v.Owner.IsAvailable ==true)
-                .ToList();
+            return GetAvailableVehiclesByType<MiniBus>();
         }
 
-
-        // Get all available mini buses
         public List<StandardCar> GetAllAvailableStandardCars()
         {
-            return _vehicleRepository.GetAll()
-                .OfType<StandardCar>()
-                .Where(v => v.Owner.IsAvailable == true)
-                .ToList();
+            return GetAvailableVehiclesByType<StandardCar>();
         }
 
-        // Get all available rosa taxies
         public List<Vehicle> GetAllAvailablePinkTaxies()
         {
             return _vehicleRepository.GetAll()
-                .Where(v => v.Owner.IsAvailable == true && v.Owner.Gender == Gender.Female)
+                .Where(v =>
+                {
+                    var driver = _driverRepository.GetBy(d => d.Id == v.OwnerId);
+                    return driver != null &&
+                           driver.CanDrive() &&
+                           !driver.IsBlackListed &&
+                           driver.IsPinkTaxiDriver;
+                })
                 .ToList();
         }
+
 
         // Check vehicle compatibility with customer allergy profile
         public bool IsVehicleCompatibleWithAllergies(Vehicle vehicle, List<AllergyType> customerAllergies)
@@ -224,27 +227,21 @@ namespace TaxiNow.Services
         // Adds a new Seven seated car with owner
         public void AddSevenSeaterCar(Driver owner, string model)
         {
-            var vehicles = _vehicleRepository.GetAll();
-
-            var vehicle = new SevenSeaterCar(owner, model);
+            var vehicle = new SevenSeaterCar(owner.Id, model);
             _vehicleRepository.Add(vehicle);
         }
 
         // Adds a new minibus car with owner
         public void Minibus(Driver owner, string model)
         {
-            var vehicles = _vehicleRepository.GetAll();
-
-            var vehicle = new MiniBus(owner, model);
+            var vehicle = new MiniBus(owner.Id, model);
             _vehicleRepository.Add(vehicle);
         }
 
         // Adds a new car with owner
         public void StandardCar(Driver owner, string model)
         {
-            var vehicles = _vehicleRepository.GetAll();
-
-            var vehicle = new StandardCar(owner, model);
+            var vehicle = new StandardCar(owner.Id, model);
             _vehicleRepository.Add(vehicle);
         }
 
