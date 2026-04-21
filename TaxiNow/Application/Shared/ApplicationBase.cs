@@ -20,7 +20,7 @@ namespace TaxiNow.Application.Shared
                 var customerId = Parser.IdCustomer("Enter customer id: ");
 
                 if (_userService.GetCustomerById(customerId, out Customer? customer)
-                    && customer != null)
+                    && customer is not null)
                 {
                     Console.WriteLine($"Customer {customer.Id} exists");
                     return customer;
@@ -37,7 +37,7 @@ namespace TaxiNow.Application.Shared
                 var driverId = Parser.IdDriver("Enter driver id: ");
 
                 if (_userService.GetDriverById(driverId, out Driver? driver)
-                    && driver != null)
+                    && driver is not null)
                 {
                     Console.WriteLine($"Driver {driver.Id} exists");
                     return driver;
@@ -54,7 +54,7 @@ namespace TaxiNow.Application.Shared
                 var adminId = Parser.IdAdmin("Enter admin id: ");
 
                 if (_userService.GetAdminById(adminId, out Admin? admin)
-                    && admin != null)
+                    && admin is not null)
                 {
                     Console.WriteLine($"Admin {admin.Id} exists");
                     return admin;

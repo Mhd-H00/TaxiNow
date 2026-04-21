@@ -72,14 +72,14 @@ namespace TaxiNow.Models
                     var deviceData = JsonSerializer.Deserialize
 <AlcoholDeviceData>(json);
  
-                    if (deviceData != null && deviceData.IsValid)
+                    if (deviceData is not null && deviceData.IsValid)
                     {
                         Console.WriteLine(
                             $"📡 Reading from device: {TestDeviceId}");
                         return deviceData.BACLevel;
                     }
                 }
-                catch
+                catch (Exception)
                 {
                     Console.WriteLine(
                         "⚠️  Could not read device file. Simulating...");
@@ -87,7 +87,8 @@ namespace TaxiNow.Models
             }
  
             Console.WriteLine("🔬 Simulating alcohol test...");
-            return Math.Round(new Random().NextDouble() * 0.4, 3);
+            Random random = new Random();
+            return Math.Round(random.NextDouble() * 0.4, 3);
         }
  
         private void ShowResultInTerminal()
