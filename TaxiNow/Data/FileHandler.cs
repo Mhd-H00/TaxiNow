@@ -116,7 +116,7 @@ namespace TaxiNow
 
                 File.AppendAllText(_logFile, logLine + Environment.NewLine);
             }
-            catch
+            catch (Exception)
             {
                 // Logging should never crash the application
             }

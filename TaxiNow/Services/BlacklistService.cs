@@ -126,7 +126,7 @@ namespace TaxiNow.Services
             var target = customers
                 .FirstOrDefault(c => c.Id.Equals(customer.Id));
  
-            if (target != null)
+            if (target is not null)
             {
                 target.Blacklist();
                 _customerRepository.SaveAll(customers);
