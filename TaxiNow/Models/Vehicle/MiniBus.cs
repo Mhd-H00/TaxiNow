@@ -9,7 +9,7 @@ namespace TaxiNow.Models
         public bool HasLuggageCompartment { get; set; }
         public bool IsAirConditioned { get; set; }
 
-        public MiniBus(Driver owner, string model) : base(owner, model, TaxiType.MiniBus)
+        public MiniBus(DriverId ownerId, string model) : base(ownerId, model, TaxiType.MiniBus)
         {
             MaxPassengers = 15; // 16 seats total: 1 driver + 15 passengers
         }

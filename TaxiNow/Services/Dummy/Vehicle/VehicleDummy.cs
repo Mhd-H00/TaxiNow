@@ -22,31 +22,25 @@ namespace TaxiNow.Services.Dummy
 
         public void CreateDummyVehicle()
         {
-            // If json file is not empty, no new vehicles will be added 
             if (_vehicleRepository.GetAll().Count > 0)
                 return;
 
-            // Finding drivers in repository
-            var per = _driverRepository.GetBy(d => d.Id == new DriverId("D001"));
-            var jonas = _driverRepository.GetBy(d => d.Id == new DriverId("D002"));
-            var maria = _driverRepository.GetBy(d => d.Id == new DriverId("D003"));
-            var maren = _driverRepository.GetBy(d => d.Id == new DriverId("D004"));
+            var perId = new DriverId("D001");
+            var jonasId = new DriverId("D002");
+            var mariaId = new DriverId("D003");
+            var marenId = new DriverId("D004");
 
-            // Creating a car assigned to owner Per
-            if (per != null)
-                _vehicleRepository.Add(new SevenSeaterCar(per, "Ford Galaxy"));
+            if (_driverRepository.GetBy(d => d.Id == perId) != null)
+                _vehicleRepository.Add(new SevenSeaterCar(perId, "Ford Galaxy"));
 
-            // Creating a minibus assigned to owner Jonas
-            if (jonas != null)
-                _vehicleRepository.Add(new MiniBus(jonas, "Toyota minibus"));
+            if (_driverRepository.GetBy(d => d.Id == jonasId) != null)
+                _vehicleRepository.Add(new MiniBus(jonasId, "Toyota minibus"));
 
-            // Creating a standard car assigned to owner Maria
-            if (maria != null)
-                _vehicleRepository.Add(new StandardCar(maria, "BMW X5"));
+            if (_driverRepository.GetBy(d => d.Id == mariaId) != null)
+                _vehicleRepository.Add(new StandardCar(mariaId, "BMW X5"));
 
-            // Creating a standard car assigned to owner Maren
-            if (maren != null)
-                _vehicleRepository.Add(new StandardCar(maren, "Skoda Fabia"));
+            if (_driverRepository.GetBy(d => d.Id == marenId) != null)
+                _vehicleRepository.Add(new StandardCar(marenId, "Skoda Fabia"));
         }
     }
 }

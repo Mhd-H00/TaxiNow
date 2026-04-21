@@ -15,7 +15,7 @@ namespace TaxiNow.Models
         public int LoyaltyPoints { get; private set; }
         public TaxiType PreferredTaxiType { get; set; } = TaxiType.Standard; 
         //public AllergyProfile AllergyProfile { get; set; }
-        public bool IsBlackListed { get; private set; }
+        public bool IsBlackListed { get; set; }
 
         // Lists
         public List<Booking> BookingHistory { get; set; } = new List<Booking>();

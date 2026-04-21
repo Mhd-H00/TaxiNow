@@ -58,9 +58,14 @@ namespace TaxiNow.Application
 
                     case "3":
                         {
-                            var customerId = Parser.IdCustomer("CustomerId: "); 
-                            _customerService.BlackListCustomer(customerId);
-                            Console.WriteLine("Customer was succesfully blacklisted");
+                            var customer = GetCustomerById();
+
+                            bool changed = _customerService.BlackListDriver(customer.Id);
+
+                            Console.WriteLine(changed
+                                ? "Customer was successfully blacklisted."
+                                : "Customer was allready blacklisted.");
+
                             break;
                         }
 
