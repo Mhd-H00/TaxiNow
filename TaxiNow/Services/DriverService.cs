@@ -11,6 +11,7 @@ namespace TaxiNow.Services
     {
         private readonly IRepository<Driver> _driverRepository;
         private readonly UserService _userService;
+        private readonly Random _random = new Random();
 
         public DriverService(
             UserService userService,
@@ -118,12 +119,19 @@ namespace TaxiNow.Services
         }
 
         // Used temporary to determine which driver that is closest to customer. Implmented in SearchAndBookingApp.
-        public Driver GetRandomAvailableDriver()
+        public Driver? GetRandomAvailableDriver()
         {
-            var availableDrivers = GetAvailableDrivers();
-            Random random = new Random();
-            Driver driver = availableDrivers[random.Next(availableDrivers.Count)];
-            return driver;
+            var availableDrivers = _driverRepository.GetAll()
+                .Where(d => d.IsAvailable)
+                .ToList();
+
+            if (availableDrivers.Count == 0)
+            {
+                return null;
+            }
+
+            int index = _random.Next(availableDrivers.Count);
+            return availableDrivers[index];
         }
     }
 }
