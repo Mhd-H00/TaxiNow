@@ -57,6 +57,10 @@ public class Program
         var customerSearchApp = new SearchAndBookingApp(userService, driverService, bookingService, vehicleService, vehicleRepository);
         var customerApp = new CustomerApp(languageService, customerSearchApp, userService, driverService, vehicleService);
 
+        // Driver app
+        var fatigueMonitoringService = new FatigueMonitoringService(driverService);
+        var driverApp = new DriverApp(userService, driverService, bookingService, vehicleService, fatigueMonitoringService);
+
         // Seed data
         var adminDummy = new AdminDummy(userService);
         var driverDummy = new DriverDummy(userService, driverService);
@@ -99,7 +103,7 @@ public class Program
 
             case UserRole.Driver:
                 {
-                    // Driver meny implementasjon
+                    driverApp.DriverMenu();
                     break;
                 }
 

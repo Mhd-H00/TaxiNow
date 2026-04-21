@@ -8,8 +8,7 @@ namespace TaxiNow.Application.Dummy
 {
     public class SeedApplication
     {
-        private readonly VehicleDummy _dummyVehicle;
-
+        
         // Users
         private readonly AdminDummy _adminDummy;
         private readonly CustomerDummy _customerDummy;
