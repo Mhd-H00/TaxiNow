@@ -30,156 +30,123 @@ namespace TaxiNow.Application
 
         public void DriverMenu()
         {
+            var lang = LanguageService.Current;
             _currentDriver = GetDriverById();
-            
+
             while (true)
             {
-                Console.WriteLine();
-                Console.WriteLine($"🚕 Driver Menu - Welcome {_currentDriver.Name}");
-                Console.WriteLine("""
-                1. View Fatigue Status
-                2. View Available Bookings
-                3. View My Vehicle Info
-                4. View My Performance
-                5. Start/End Shift
-                q. Logout
-                """);
-                Console.WriteLine();
+                Console.Clear();
+                Console.WriteLine("\n╔══════════════════════════════════════╗");
+                Console.WriteLine($"║  🚕 {lang.GetText("driver_menu"),-33}║");
+                Console.WriteLine($"║  {lang.GetText("welcome"),-37}║");
+                Console.WriteLine("╠══════════════════════════════════════╣");
+                Console.WriteLine($"║  1. {lang.GetText("view_fatigue"),-33}║");
+                Console.WriteLine($"║  2. {lang.GetText("view_bookings"),-33}║");
+                Console.WriteLine($"║  3. {lang.GetText("view_vehicle"),-33}║");
+                Console.WriteLine($"║  4. {lang.GetText("view_performance"),-33}║");
+                Console.WriteLine($"║  5. {lang.GetText("toggle_shift"),-33}║");
+                Console.WriteLine($"║  q. {lang.GetText("logout"),-33}║");
+                Console.WriteLine("╚══════════════════════════════════════╝");
+                Console.Write($"\n{lang.GetText("choice")} ");
 
-                Console.Write("Choice: ");
                 var choice = Console.ReadLine();
-
                 switch (choice)
                 {
-                    case "1":
-                        ViewFatigueStatus();
-                        break;
-
-                    case "2":
-                        ViewAvailableBookings();
-                        break;
-
-                    case "3":
-                        ViewVehicleInfo();
-                        break;
-
-                    case "4":
-                        ViewPerformance();
-                        break;
-
-                    case "5":
-                        ToggleShift();
-                        break;
-
+                    case "1": ViewFatigueStatus(); break;
+                    case "2": ViewAvailableBookings(); break;
+                    case "3": ViewVehicleInfo(); break;
+                    case "4": ViewPerformance(); break;
+                    case "5": ToggleShift(); break;
                     case "q":
-                        Console.WriteLine("Logging out...");
+                        Console.WriteLine(lang.GetText("logging_out"));
                         return;
-
                     default:
-                        Console.WriteLine("Invalid choice");
+                        Console.WriteLine(lang.GetText("invalid_choice"));
                         break;
                 }
             }
         }
 
         private void ViewFatigueStatus()
+{
+    var lang = LanguageService.Current;
+    Console.WriteLine();
+    Console.WriteLine("📊 " + lang.GetText("fatigue_checking"));
+    if (_currentDriver is not null)
+    {
+        var level = _fatigueMonitoringService
+            .CheckDriverFatigue(_currentDriver);
+        Console.WriteLine(lang.GetText("fatigue_level") + $" {level}");
+    }
+}
+
+private void ViewAvailableBookings()
+{
+    var lang = LanguageService.Current;
+    Console.WriteLine();
+    Console.WriteLine("📋 " + lang.GetText("view_bookings") + ":");
+    var bookings = _bookingService.GetAllBookings()
+        .Where(b => b.AssignedDriverId == null).ToList();
+    if (bookings.Count == 0)
+    {
+        Console.WriteLine(lang.GetText("no_bookings"));
+        return;
+    }
+    foreach (var b in bookings)
+    {
+        Console.WriteLine($"  #{b.Id} | {b.PickupLocation} → {b.Destination}");
+        Console.WriteLine($"  {lang.GetText("passengers")} {b.NumberOfPassengers}");
+        Console.WriteLine($"  {lang.GetText("estimated_price")} {b.EstimatedPrice:F2} NOK\n");
+    }
+}
+
+private void ViewVehicleInfo()
+{
+    var lang = LanguageService.Current;
+    Console.WriteLine();
+    if (_currentDriver is null) { Console.WriteLine(lang.GetText("not_found")); return; }
+    var vehicle = _vehicleService.GetAllVehicles()
+        .FirstOrDefault(v => v.OwnerId == _currentDriver.Id);
+    if (vehicle is not null)
+    {
+        Console.WriteLine($"  {vehicle.LicensePlate} | {vehicle.Model} | {vehicle.Color} | {vehicle.Year}");
+        Console.WriteLine($"  {(vehicle.IsAvailable ? lang.GetText("yes_text") : lang.GetText("no_text"))}");
+    }
+    else Console.WriteLine(lang.GetText("no_vehicle"));
+}
+
+private void ViewPerformance()
+{
+    var lang = LanguageService.Current;
+    Console.WriteLine();
+    if (_currentDriver is not null)
+    {
+        Console.WriteLine($"  {lang.GetText("total_trips")} {_currentDriver.TotalTripsCompleted}");
+        Console.WriteLine($"  {lang.GetText("rating")} {_currentDriver.Rating:F1}/5.0");
+        Console.WriteLine($"  {lang.GetText("on_duty")} {(_currentDriver.IsOnDuty ? lang.GetText("yes_text") : lang.GetText("no_text"))}");
+        Console.WriteLine($"  {lang.GetText("today_earnings")} {_currentDriver.TodayEarnings:F2} NOK");
+    }
+}
+
+private void ToggleShift()
+{
+    var lang = LanguageService.Current;
+    Console.WriteLine();
+    if (_currentDriver is not null)
+    {
+        if (_currentDriver.IsOnDuty)
         {
-            Console.WriteLine();
-            Console.WriteLine("📊 Checking Fatigue Status...");
-            if (_currentDriver is not null)
-            {
-                var fatigueLevel = _fatigueMonitoringService.CheckDriverFatigue(_currentDriver);
-                Console.WriteLine($"Current Fatigue Level: {fatigueLevel}");
-            }
+            Console.WriteLine(lang.GetText("shift_ending"));
+            _currentDriver.EndWorkDay();
+            Console.WriteLine("✅ " + lang.GetText("shift_ended"));
         }
-
-        private void ViewAvailableBookings()
+        else
         {
-            Console.WriteLine();
-            Console.WriteLine("📋 Available Bookings:");
-            
-            var allBookings = _bookingService.GetAllBookings();
-            var availableBookings = allBookings
-                .Where(b => b.AssignedDriverId == null)
-                .ToList();
-
-            if (availableBookings.Count == 0)
-            {
-                Console.WriteLine("No available bookings at the moment.");
-                return;
-            }
-
-            foreach (var booking in availableBookings)
-            {
-                Console.WriteLine($"  • Booking #{booking.Id}");
-                Console.WriteLine($"    From: {booking.PickupLocation}");
-                Console.WriteLine($"    To: {booking.Destination}");
-                Console.WriteLine($"    Passengers: {booking.NumberOfPassengers}");
-                Console.WriteLine($"    Estimated Price: {booking.EstimatedPrice:C}");
-                Console.WriteLine();
-            }
+            Console.WriteLine(lang.GetText("shift_starting"));
+            _currentDriver.StartWorkDay();
+            Console.WriteLine("✅ " + lang.GetText("shift_started"));
         }
-
-        private void ViewVehicleInfo()
-        {
-            Console.WriteLine();
-            Console.WriteLine("🚗 My Vehicle Information:");
-
-            if (_currentDriver is null)
-            {
-                Console.WriteLine("Unable to retrieve driver information.");
-                return;
-            }
-
-            var allVehicles = _vehicleService.GetAllVehicles();
-            var myVehicle = allVehicles.FirstOrDefault(v => v.OwnerId == _currentDriver.Id);
-            
-            if (myVehicle is not null)
-            {
-                Console.WriteLine($"  License Plate: {myVehicle.LicensePlate}");
-                Console.WriteLine($"  Type: {myVehicle.Type}");
-                Console.WriteLine($"  Model: {myVehicle.Model}");
-                Console.WriteLine($"  Color: {myVehicle.Color}");
-                Console.WriteLine($"  Year: {myVehicle.Year}");
-                Console.WriteLine($"  Status: {(myVehicle.IsAvailable ? "Available" : "Not Available")}");
-            }
-            else
-            {
-                Console.WriteLine("No vehicle assigned to you.");
-            }
-        }
-
-        private void ViewPerformance()
-        {
-            Console.WriteLine();
-            Console.WriteLine("⭐ My Performance Metrics:");
-            if (_currentDriver is not null)
-            {
-                Console.WriteLine($"  Total Trips Completed: {_currentDriver.TotalTripsCompleted}");
-                Console.WriteLine($"  Rating: {_currentDriver.Rating:F1}/5.0");
-                Console.WriteLine($"  On Duty: {(_currentDriver.IsOnDuty ? "Yes" : "No")}");
-                Console.WriteLine($"  Today's Earnings: {_currentDriver.TodayEarnings:C}");
-            }
-        }
-
-        private void ToggleShift()
-        {
-            Console.WriteLine();
-            if (_currentDriver is not null)
-            {
-                if (_currentDriver.IsOnDuty)
-                {
-                    Console.WriteLine("Ending shift...");
-                    _currentDriver.EndWorkDay();
-                    Console.WriteLine("✅ Shift ended. See you tomorrow!");
-                }
-                else
-                {
-                    Console.WriteLine("Starting shift...");
-                    _currentDriver.StartWorkDay();
-                    Console.WriteLine("✅ Shift started. Good luck out there!");
-                }
-            }
-        }
+    }
+}
     }
 }

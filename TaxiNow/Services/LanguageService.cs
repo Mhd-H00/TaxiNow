@@ -9,15 +9,20 @@ namespace TaxiNow.Services
 {
     public class LanguageService : ILanguageProvider
     {
+        public static LanguageService Current { get; private set; } = new LanguageService();
+
         private Language _currentLanguage;
         private Dictionary<string, string> _translations = new Dictionary<string, string>();
         private readonly string _dataPath;
 
         public Language CurrentLanguage => _currentLanguage;
 
-        public LanguageService(string dataPath = "Data")
+        public LanguageService(string dataPath = "")
         {
-            _dataPath = dataPath;
+            _dataPath = string.IsNullOrEmpty(dataPath)
+                ? Path.Combine(AppContext.BaseDirectory, "Data")
+                : dataPath;
+            Current = this;
             SetLanguage(Language.Norwegian);
         }
 
@@ -27,26 +32,14 @@ namespace TaxiNow.Services
             string fileName = language == Language.Norwegian
                 ? "no.json" : "en.json";
 
-            // Prøv AppContext.BaseDirectory først
-            string filePath = Path.Combine(
-                AppContext.BaseDirectory, "Data", fileName);
-
-            // Hvis ikke funnet, prøv relativ sti
-            if (!File.Exists(filePath))
-                filePath = Path.Combine("Data", fileName);
-
-            // Hvis fortsatt ikke funnet, prøv prosjektmappen
-            if (!File.Exists(filePath))
-                filePath = Path.Combine(
-                    AppDomain.CurrentDomain.BaseDirectory,
-                    "Data", fileName);
+            string filePath = Path.Combine(_dataPath, fileName);
 
             if (File.Exists(filePath))
             {
                 string json = File.ReadAllText(filePath);
                 _translations = JsonSerializer
-                                    .Deserialize<Dictionary<string, string>>(json)
-                                ?? new Dictionary<string, string>();
+                    .Deserialize<Dictionary<string, string>>(json)
+                    ?? new Dictionary<string, string>();
             }
             else
             {
@@ -60,7 +53,6 @@ namespace TaxiNow.Services
         {
             if (_translations.TryGetValue(key, out string? value))
                 return value;
-
             return $"[{key}]";
         }
 

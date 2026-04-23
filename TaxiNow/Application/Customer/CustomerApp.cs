@@ -33,48 +33,25 @@ namespace TaxiNow.Application
 
         public void CustomerMenu()
         {
+            var lang = LanguageService.Current;
             while (true)
             {
-                Console.WriteLine();
-                Console.WriteLine("""
-                1. Search after and book available driver
-                q. Back to main window
-                """);
-                Console.WriteLine();
+                Console.Clear();
+                Console.WriteLine("\n╔══════════════════════════════════════╗");
+                Console.WriteLine("║           KUNDE MENY                 ║");
+                Console.WriteLine("╠══════════════════════════════════════╣");
+                Console.WriteLine($"║  1. {lang.GetText("search_book"),-33}║");
+                Console.WriteLine($"║  q. {lang.GetText("back"),-33}║");
+                Console.WriteLine("╚══════════════════════════════════════╝");
+                Console.Write($"\n{lang.GetText("choice")} ");
 
-                Console.Write("Choice: ");
                 var choice = Console.ReadLine();
-
                 switch (choice)
                 {
-
-                    case "1":
-                        {
-                            _customerSearchApp.SearchMenu();
-                            break;
-                        }
-
-                    case "2":
-                        {
-
-                            break;
-                        }
-
-                    case "3":
-                        {
-
-                            break;
-                        }
-
-
-                    case "q":
-                        {
-
-                            return;
-                        }
-
+                    case "1": _customerSearchApp.SearchMenu(); break;
+                    case "q": return;
                     default:
-                        Console.WriteLine("Invalid choice");
+                        Console.WriteLine(lang.GetText("invalid_choice"));
                         break;
                 }
             }

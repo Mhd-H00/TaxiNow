@@ -22,89 +22,67 @@ namespace TaxiNow.Application
             _customerService = customerService;
         }
         public void CustomerAdminMenu()
+{
+    var lang = LanguageService.Current;
+    while (true)
+    {
+        Console.Clear();
+        Console.WriteLine("\n╔══════════════════════════════════════╗");
+        Console.WriteLine($"║  {lang.GetText("manage_customers"),-36}║");
+        Console.WriteLine("╠══════════════════════════════════════╣");
+        Console.WriteLine($"║  1. {lang.GetText("get_customer"),-33}║");
+        Console.WriteLine($"║  2. {lang.GetText("loyalty_points"),-33}║");
+        Console.WriteLine($"║  3. {lang.GetText("blacklist_customer"),-33}║");
+        Console.WriteLine($"║  4. {lang.GetText("add_customer"),-33}║");
+        Console.WriteLine($"║  q. {lang.GetText("back"),-33}║");
+        Console.WriteLine("╚══════════════════════════════════════╝");
+        Console.Write($"\n{lang.GetText("choice")} ");
+        var choice = Console.ReadLine();
+
+        switch (choice)
         {
-
-            while (true)
-            {
-                Console.WriteLine();
-                Console.WriteLine("""
-                1. Get customer by id (Ex. C001)
-                2. Check customer loyality points
-                3. Blacklist customer
-                4. Add new customer
-                q. Back to main window
-                """);
-                Console.WriteLine();
-
-                Console.Write("Choice: ");
-                var choice = Console.ReadLine();
-
-                switch (choice)
-                {
-
-                    case "1":
-                        {
-                            var customer = GetCustomerById();
-                            var customerInfo =  customer.GetUserInfo();
-                            Console.WriteLine(customerInfo);
-                            break;
-                        }
-
-                    case "2":
-                        {
-
-                            break;
-                        }
-
-                    case "3":
-                        {
-                            var customer = GetCustomerById();
-
-                            bool changed = _customerService.BlackListDriver(customer.Id);
-
-                            Console.WriteLine(changed
-                                ? "Customer was successfully blacklisted."
-                                : "Customer was allready blacklisted.");
-
-                            break;
-                        }
-
-                    case "4":
-                        {
-                            RegisterCustomer();
-                            break;
-                        }
-
-
-                    case "q":
-                        {
-                            return;
-                        }
-
-                    default:
-                        Console.WriteLine("Invalid choice");
-                        break;
-                }
-            }
+            case "1":
+                var customer = GetCustomerById();
+                Console.WriteLine(customer.GetUserInfo());
+                break;
+            case "2":
+                var customerLP = GetCustomerById();
+                Console.WriteLine($"{lang.GetText("loyalty_points")} {customerLP.LoyaltyPoints}");
+                break;
+            case "3":
+                var customerBL = GetCustomerById();
+                bool blacklisted = _customerService.BlackListDriver(customerBL.Id);
+                Console.WriteLine(blacklisted
+                    ? lang.GetText("customer_blacklisted")
+                    : lang.GetText("customer_already_blacklisted"));
+                break;
+            case "4":
+                RegisterCustomer();
+                break;
+            case "q": return;
+            default:
+                Console.WriteLine(lang.GetText("invalid_choice"));
+                break;
         }
+    }
+}
 
-        public void RegisterCustomer()
-        {
-            try
-            {
-                string name = Parser.ReadNonEmptyString("Name: ");
-                string phone = Parser.ReadNonEmptyString("Phone: ");
-                string email = Parser.ReadNonEmptyString("E-mail: ");
-
-                _userService.AddCustomer(name, phone, email);
-
-                Console.WriteLine("Customer registered.");
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error: {ex.Message}");
-            }
-        }
+public void RegisterCustomer()
+{
+    var lang = LanguageService.Current;
+    try
+    {
+        string name = Parser.ReadNonEmptyString(lang.GetText("name") + " ");
+        string phone = Parser.ReadNonEmptyString(lang.GetText("phone") + " ");
+        string email = Parser.ReadNonEmptyString(lang.GetText("email") + " ");
+        _userService.AddCustomer(name, phone, email);
+        Console.WriteLine(lang.GetText("customer_registered"));
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"{lang.GetText("error")} {ex.Message}");
+    }
+}
 
         
     }
