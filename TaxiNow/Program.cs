@@ -73,15 +73,16 @@ public class Program
         // Enriches the Program with data and certain settings
         seedApp.EnrichWithAllDummy();
 
-        Console.WriteLine("Welcome to this program please enter your name");
+// Velg språk FØRST
+        Language chosen = LanguageService.ChooseLanguage();
+        languageService.SetLanguage(chosen);
 
-        // Hint to make testing easier
-        Console.WriteLine("Hint: Jan = admin, Kjetil = customer, Per = driver");
+        Console.WriteLine("\n" + languageService.GetText("enter_name"));
+        Console.WriteLine(languageService.GetText("hint"));
 
-        //Login
         var user = loginApp.Login();
-        Console.WriteLine($"Logged in as {user.Name}");
-        Console.WriteLine($"Role: {user.Role}");
+        Console.WriteLine($"{languageService.GetText("logged_in")}: {user.Name}");
+        Console.WriteLine($"{languageService.GetText("role")}: {user.Role}");
 
         // Get user role (customer, admin or driver)
         var userRole = user.Role;

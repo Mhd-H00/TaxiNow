@@ -1,9 +1,7 @@
 ﻿using System;
 using System.Linq;
-using System.Net.WebSockets;
 using TaxiNow.Application.Shared;
 using TaxiNow.Enums;
-using TaxiNow.Interfaces;
 using TaxiNow.Models;
 using TaxiNow.Services;
 
@@ -21,7 +19,6 @@ namespace TaxiNow.Application
             FatigueMonitoringService fatigueMonitoringService,
             VehicleService vehicleService)
             : base(userService)
-
         {
             _driverService = driverService;
             _fatigueMonitoringService = fatigueMonitoringService;
@@ -30,163 +27,103 @@ namespace TaxiNow.Application
 
         public void DriverAdminMenu()
         {
+            var lang = LanguageService.Current;
             while (true)
             {
-                Console.WriteLine();
-                Console.WriteLine("""
-                1. Get driver by id (Ex. D001)
-                2. Blacklist driver
-                3. Add new driver
-                4. Check if driver is fatigue
-                5. Deactivate drivers account
-                6. Activate drivers account
-                q. Back to main window
-                """);
-                Console.WriteLine();
-
-                Console.Write("Choice: ");
+                Console.Clear();
+                Console.WriteLine("\n╔══════════════════════════════════════╗");
+                Console.WriteLine($"║  {lang.GetText("manage_drivers"),-36}║");
+                Console.WriteLine("╠══════════════════════════════════════╣");
+                Console.WriteLine($"║  1. {lang.GetText("get_driver"),-33}║");
+                Console.WriteLine($"║  2. {lang.GetText("blacklist_driver"),-33}║");
+                Console.WriteLine($"║  3. {lang.GetText("add_driver"),-33}║");
+                Console.WriteLine($"║  4. {lang.GetText("check_fatigue"),-33}║");
+                Console.WriteLine($"║  5. {lang.GetText("deactivate_account"),-33}║");
+                Console.WriteLine($"║  6. {lang.GetText("activate_account"),-33}║");
+                Console.WriteLine($"║  q. {lang.GetText("back"),-33}║");
+                Console.WriteLine("╚══════════════════════════════════════╝");
+                Console.Write($"\n{lang.GetText("choice")} ");
                 var choice = Console.ReadLine();
 
                 switch (choice)
                 {
-
                     case "1":
-                        {
-                            var driver = GetDriverById();
-                            var driverInfo = driver.GetUserInfo();
-                            Console.WriteLine(driverInfo);
-                            break;
-                        }
-
+                        var driver = GetDriverById();
+                        if (driver != null) Console.WriteLine(driver.GetUserInfo());
+                        break;
                     case "2":
+                        var driverBL = GetDriverById();
+                        if (driverBL != null)
                         {
-                            var driver = GetDriverById();
-
-                            bool changed = _driverService.BlackListDriver(driver.Id);
-
-                            Console.WriteLine(changed
-                                ? "Driver was successfully blacklisted."
-                                : "Driver was allready blacklisted.");
-
-                            break;
+                            bool blacklisted = _driverService.BlackListDriver(driverBL.Id);
+                            Console.WriteLine(blacklisted ? lang.GetText("driver_blacklisted") : lang.GetText("driver_already_blacklisted"));
                         }
-
+                        break;
                     case "3":
-                        {
-                            RegisterDriver();
-                            break;
-                        }
-
-
+                        RegisterDriver();
+                        break;
                     case "4":
-                        {
-
-                            var id = Parser.IdDriver("DriverId: ");
-                            var fatigueDrivers = _fatigueMonitoringService.GetFatiguedDrivers();
-                            Driver? driver = fatigueDrivers.FirstOrDefault(d => d.Id == id);
-
-                            if (driver == null)
-                            {
-                                Console.WriteLine("Could not fint fatigue driver with this ID.");
-                                break;
-                            }
-
-                            Console.WriteLine($"Driver with name {driver.Name} needs to rest");
-                            break;
-
-                        }
-
-
-
+                        var id = Parser.IdDriver(lang.GetText("driver_id") + " ");
+                        var fatiguedDrivers = _fatigueMonitoringService.GetFatiguedDrivers();
+                        Driver? tired = fatiguedDrivers.FirstOrDefault(d => d.Id == id);
+                        Console.WriteLine(tired == null ? lang.GetText("no_fatigue_driver") : $"{tired.Name} {lang.GetText("driver_needs_rest")}");
+                        break;
                     case "5":
+                        var driverD = GetDriverById();
+                        if (driverD != null)
                         {
-                            var driver = GetDriverById();
-
-                            bool changed = _driverService.DeactivateDriverAccount(driver.Id);
-
-                            Console.WriteLine(changed
-                                ? "Account was successfully deactivated."
-                                : "Driver's account was already deactivated.");
-
-                            break;
+                            bool deactivated = _driverService.DeactivateDriverAccount(driverD.Id);
+                            Console.WriteLine(deactivated ? lang.GetText("account_deactivated") : lang.GetText("account_already_deactivated"));
                         }
-
-
+                        break;
                     case "6":
+                        var driverA = GetDriverById();
+                        if (driverA != null)
                         {
-                            var driver = GetDriverById();
-
-                            bool changed = _driverService.ActivateDriverAccount(driver.Id);
-
-                            Console.WriteLine(changed
-                                ? "Account was successfully activated."
-                                : "Driver's account was already active.");
-
-                            break;
+                            bool activated = _driverService.ActivateDriverAccount(driverA.Id);
+                            Console.WriteLine(activated ? lang.GetText("account_activated") : lang.GetText("account_already_active"));
                         }
-
-
-                    case "q":
-                        {
-
-                            return;
-                        }
-
+                        break;
+                    case "q": return;
                     default:
-                        Console.WriteLine("Invalid choice");
+                        Console.WriteLine(lang.GetText("invalid_choice"));
                         break;
                 }
             }
         }
 
-
         public void RegisterDriver()
         {
+            var lang = LanguageService.Current;
             try
             {
-                string name = Parser.ReadNonEmptyString("Name: ");
-                string phone = Parser.ReadNonEmptyString("Phone: ");
-                string email = Parser.ReadNonEmptyString("E-mail: ");
+                string name = Parser.ReadNonEmptyString(lang.GetText("name") + " ");
+                string phone = Parser.ReadNonEmptyString(lang.GetText("phone") + " ");
+                string email = Parser.ReadNonEmptyString(lang.GetText("email") + " ");
                 var gender = ReturnGender();
-
                 _userService.AddDriver(name, phone, email, gender);
-
-                Console.WriteLine("Driver registered.");
+                Console.WriteLine(lang.GetText("driver_registered"));
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Console.WriteLine($"{lang.GetText("error")} {ex.Message}");
             }
         }
-
 
         public static Gender ReturnGender()
         {
+            var lang = LanguageService.Current;
             while (true)
             {
-                Console.WriteLine("""
-                1. Male
-                2. Female
-                3. Other
-                """);
-
-                var input = Parser.Int("Choice: ");
-
-                if (input == 1)
-                    return Gender.Male;
-
-                if (input == 2)
-                    return Gender.Female;
-
-                if (input == 3)
-                    return Gender.Other;
-
-                else
-                {
-                    Console.WriteLine("Gender can not be empty");
-                }
+                Console.WriteLine($"1. {lang.GetText("male")}");
+                Console.WriteLine($"2. {lang.GetText("female")}");
+                Console.WriteLine($"3. {lang.GetText("other")}");
+                var input = Parser.Int(lang.GetText("choice") + " ");
+                if (input == 1) return Gender.Male;
+                if (input == 2) return Gender.Female;
+                if (input == 3) return Gender.Other;
+                Console.WriteLine(lang.GetText("invalid_choice"));
             }
         }
-
     }
 }
