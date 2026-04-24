@@ -38,7 +38,7 @@ namespace TaxiNow.Application
             {
                 Console.Clear();
                 Console.WriteLine("\n╔══════════════════════════════════════╗");
-                Console.WriteLine("║           KUNDE MENY                 ║");
+                Console.WriteLine($"║  {lang.GetText("customer_menu"),-36}║");
                 Console.WriteLine("╠══════════════════════════════════════╣");
                 Console.WriteLine($"║  1. {lang.GetText("search_book"),-33}║");
                 Console.WriteLine($"║  q. {lang.GetText("back"),-33}║");

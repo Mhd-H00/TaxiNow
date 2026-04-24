@@ -40,7 +40,7 @@ public class Program
             vehicleRepository, driverRepository); 
         var fatigueMonitoringSerivce = new FatigueMonitoringService(
             driverService);
-        var languageService = new LanguageService();
+        var languageService = new LanguageService(dataFolder);
         var bookingService = new BookingService(bookingRepository, driverService, vehicleService);
 
 

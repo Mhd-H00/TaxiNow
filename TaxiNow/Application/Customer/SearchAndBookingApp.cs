@@ -37,18 +37,19 @@ namespace TaxiNow.Application
         {
             while (true)
             {
-                Console.WriteLine();
-                Console.WriteLine("""
-                1. Search after closest driver
-                2. Search after all drivers
-                3. Search ater pink taxi driver
-                4. Search after vehicle by TaxiType
-                5. Create booking
-                q. Back to main window
-                """);
-                Console.WriteLine();
-
-                Console.Write("Choice: ");
+                var lang = LanguageService.Current;
+                Console.Clear();
+                Console.WriteLine("\n╔══════════════════════════════════════╗");
+                Console.WriteLine($"║  {lang.GetText("search_book"),-36}║");
+                Console.WriteLine("╠══════════════════════════════════════╣");
+                Console.WriteLine($"║  1. {lang.GetText("closest_driver"),-33}║");
+                Console.WriteLine($"║  2. {lang.GetText("all_drivers"),-33}║");
+                Console.WriteLine($"║  3. {lang.GetText("rosa_drivers"),-33}║");
+                Console.WriteLine($"║  4. {lang.GetText("search_by_type"),-33}║");
+                Console.WriteLine($"║  5. {lang.GetText("create_booking"),-33}║");
+                Console.WriteLine($"║  q. {lang.GetText("back"),-33}║");
+                Console.WriteLine("╚══════════════════════════════════════╝");
+                Console.Write($"\n{lang.GetText("choice")} ");
                 var choice = Console.ReadLine();
 
                 switch (choice)
@@ -62,7 +63,7 @@ namespace TaxiNow.Application
                             // Checks if there are any avalable drivers
                             if (closestDriver == null)
                             {
-                                Console.WriteLine("No available drivers right now.");
+                                Console.WriteLine(lang.GetText("no_drivers"));
                                 break;
                             }
                             Console.WriteLine($"Driver Id: {closestDriver.Id} - Name: {closestDriver.Name} - Rating: {closestDriver.Rating}");
@@ -126,7 +127,7 @@ namespace TaxiNow.Application
 
                             if (customer.IsBlackListed)
                             {
-                                Console.WriteLine("Unfortunately, you are blacklisted and can not book");
+                                Console.WriteLine(lang.GetText("customer_already_blacklisted"));
                                 break;
                             }
 
@@ -134,7 +135,7 @@ namespace TaxiNow.Application
 
                             if (driver.IsBlackListed)
                             {
-                                Console.WriteLine("Unfortunately, you this driver is blacklisted and therefore not available");
+                                Console.WriteLine(lang.GetText("driver_already_blacklisted"));
                                 break;
                             }
 
@@ -146,15 +147,15 @@ namespace TaxiNow.Application
 
                             if (!driverHasExpectedCar)
                             {
-                                Console.WriteLine("This driver does not have this taxi type. Please search by taxi type.");
+                                Console.WriteLine(lang.GetText("wrong_taxi_type"));
                                 break;
                             }
 
-                            var location = Parser.ReadNonEmptyString("Pickup location: ");
-                            var destination = Parser.ReadNonEmptyString("Destination: ");
+                            var location = Parser.ReadNonEmptyString(lang.GetText("enter_pickup") + " ");
+                            var destination = Parser.ReadNonEmptyString(lang.GetText("enter_destination") + " ");
 
                             _bookingService.CreateBooking(customer, driver, location, destination, taxiType);
-                            Console.WriteLine("Booking was successfully registered.");
+                            Console.WriteLine(lang.GetText("booking_confirmed"));
                             break;
                         }
 
@@ -166,7 +167,7 @@ namespace TaxiNow.Application
                         }
 
                     default:
-                        Console.WriteLine("Invalid choice");
+                        Console.WriteLine(lang.GetText("invalid_choice"));
                         break;
                 }
             }
@@ -257,14 +258,12 @@ namespace TaxiNow.Application
         {
             while (true)
             {
-                Console.WriteLine("""
-                1. Standard car
-                2. Seven seater 
-                3. Minibus
-                4. Rosa
-                """);
-
-                var input = Parser.Int("Choice: ");
+                var lang = LanguageService.Current;
+                Console.WriteLine($"1. {lang.GetText("standard")}");
+                Console.WriteLine($"2. {lang.GetText("seven_seater")}");
+                Console.WriteLine($"3. {lang.GetText("minibus")}");
+                Console.WriteLine($"4. {lang.GetText("rosa")}");
+                var input = Parser.Int(lang.GetText("choice") + " ");
 
                 if (input == 1)
                     return TaxiType.Standard;
