@@ -50,43 +50,58 @@ namespace TaxiNow.Application
                     case "1":
                         var driver = GetDriverById();
                         if (driver != null) Console.WriteLine(driver.GetUserInfo());
+                        Console.ReadKey();
                         break;
                     case "2":
                         var driverBL = GetDriverById();
                         if (driverBL != null)
                         {
                             bool blacklisted = _driverService.BlackListDriver(driverBL.Id);
-                            Console.WriteLine(blacklisted ? lang.GetText("driver_blacklisted") : lang.GetText("driver_already_blacklisted"));
+                            Console.WriteLine(blacklisted
+                                ? lang.GetText("driver_blacklisted")
+                                : lang.GetText("driver_already_blacklisted"));
                         }
+                        Console.ReadKey();
                         break;
                     case "3":
                         RegisterDriver();
+                        Console.ReadKey();
                         break;
                     case "4":
                         var id = Parser.IdDriver(lang.GetText("driver_id") + " ");
                         var fatiguedDrivers = _fatigueMonitoringService.GetFatiguedDrivers();
                         Driver? tired = fatiguedDrivers.FirstOrDefault(d => d.Id == id);
-                        Console.WriteLine(tired == null ? lang.GetText("no_fatigue_driver") : $"{tired.Name} {lang.GetText("driver_needs_rest")}");
+                        Console.WriteLine(tired == null
+                            ? lang.GetText("no_fatigue_driver")
+                            : $"{tired.Name} {lang.GetText("driver_needs_rest")}");
+                        Console.ReadKey();
                         break;
                     case "5":
                         var driverD = GetDriverById();
                         if (driverD != null)
                         {
                             bool deactivated = _driverService.DeactivateDriverAccount(driverD.Id);
-                            Console.WriteLine(deactivated ? lang.GetText("account_deactivated") : lang.GetText("account_already_deactivated"));
+                            Console.WriteLine(deactivated
+                                ? lang.GetText("account_deactivated")
+                                : lang.GetText("account_already_deactivated"));
                         }
+                        Console.ReadKey();
                         break;
                     case "6":
                         var driverA = GetDriverById();
                         if (driverA != null)
                         {
                             bool activated = _driverService.ActivateDriverAccount(driverA.Id);
-                            Console.WriteLine(activated ? lang.GetText("account_activated") : lang.GetText("account_already_active"));
+                            Console.WriteLine(activated
+                                ? lang.GetText("account_activated")
+                                : lang.GetText("account_already_active"));
                         }
+                        Console.ReadKey();
                         break;
                     case "q": return;
                     default:
                         Console.WriteLine(lang.GetText("invalid_choice"));
+                        Console.ReadKey();
                         break;
                 }
             }

@@ -52,22 +52,17 @@ namespace TaxiNow.Application
                     case "1":
                         CreateBookingFlow();
                         break;
-
                     case "2":
                         ShowAllDrivers();
                         break;
-
                     case "3":
                         ShowRosaDrivers();
                         break;
-
                     case "4":
                         PrintAvailableVehiclesByType();
                         break;
-
                     case "q":
                         return;
-
                     default:
                         Console.WriteLine(lang.GetText("invalid_choice"));
                         break;
@@ -137,18 +132,26 @@ namespace TaxiNow.Application
 
             if (booking.AssignedDriverId.HasValue)
             {
-                var driver = _driverService.GetDriverById(
+                var assignedDriverInfo = _driverService.GetDriverById(
                     booking.AssignedDriverId.Value);
-                var vehicle = _vehicleService.GetVehicleByLicensePlate(
-                    booking.AssignedVehicleLicensePlate ?? "");
 
-                if (driver != null)
-                    Console.Write($"Driver: {driver.Name}");
+                if (assignedDriverInfo != null)
+                    Console.Write($"Driver: {assignedDriverInfo.Name}");
 
-                if (vehicle != null)
-                    Console.WriteLine($" | {vehicle.Year} {vehicle.Model} | " +
-                        $"Plate: {vehicle.LicensePlate} | " +
-                        $"Type: {vehicle.GetType().Name}");
+                if (!string.IsNullOrEmpty(booking.AssignedVehicleLicensePlate))
+                {
+                    var vehicle = _vehicleService.GetVehicleByLicensePlate(
+                        booking.AssignedVehicleLicensePlate);
+
+                    if (vehicle != null)
+                        Console.WriteLine($" | {vehicle.Year} {vehicle.Model} | " +
+                            $"Plate: {vehicle.LicensePlate} | " +
+                            $"Type: {vehicle.GetType().Name}");
+                }
+                else
+                {
+                    Console.WriteLine();
+                }
             }
 
             if (taxiType == TaxiType.RosaTaxiNow)
