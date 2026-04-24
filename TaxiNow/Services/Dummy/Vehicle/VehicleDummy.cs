@@ -31,16 +31,16 @@ namespace TaxiNow.Services.Dummy
             var marenId = new DriverId("D004");
 
             if (_driverRepository.GetBy(d => d.Id == perId) != null)
-                _vehicleRepository.Add(new SevenSeaterCar(perId, "Ford Galaxy"));
+                _vehicleRepository.Add(new SevenSeaterCar(perId, "Ford Galaxy", "PP73920"));
 
             if (_driverRepository.GetBy(d => d.Id == jonasId) != null)
-                _vehicleRepository.Add(new MiniBus(jonasId, "Toyota minibus"));
+                _vehicleRepository.Add(new MiniBus(jonasId, "Toyota minibus", "PX44223"));
 
             if (_driverRepository.GetBy(d => d.Id == mariaId) != null)
-                _vehicleRepository.Add(new StandardCar(mariaId, "BMW X5"));
+                _vehicleRepository.Add(new StandardCar(mariaId, "BMW X5", "PP34221"));
 
             if (_driverRepository.GetBy(d => d.Id == marenId) != null)
-                _vehicleRepository.Add(new StandardCar(marenId, "Skoda Fabia"));
+                _vehicleRepository.Add(new StandardCar(marenId, "Skoda Fabia", "PP65533"));
         }
     }
 }
