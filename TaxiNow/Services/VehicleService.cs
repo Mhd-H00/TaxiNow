@@ -225,23 +225,23 @@ namespace TaxiNow.Services
         }
 
         // Adds a new Seven seated car with owner
-        public void AddSevenSeaterCar(Driver owner, string model)
+        public void AddSevenSeaterCar(Driver owner, string model, string licensePlate)
         {
-            var vehicle = new SevenSeaterCar(owner.Id, model);
+            var vehicle = new SevenSeaterCar(owner.Id, model, licensePlate);
             _vehicleRepository.Add(vehicle);
         }
 
         // Adds a new minibus car with owner
-        public void Minibus(Driver owner, string model)
+        public void Minibus(Driver owner, string model, string licensePlate)
         {
-            var vehicle = new MiniBus(owner.Id, model);
+            var vehicle = new MiniBus(owner.Id, model, licensePlate);
             _vehicleRepository.Add(vehicle);
         }
 
         // Adds a new car with owner
-        public void StandardCar(Driver owner, string model)
+        public void StandardCar(Driver owner, string model, string licensePlate)
         {
-            var vehicle = new StandardCar(owner.Id, model);
+            var vehicle = new StandardCar(owner.Id, model, licensePlate);
             _vehicleRepository.Add(vehicle);
         }
 

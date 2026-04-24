@@ -134,7 +134,7 @@ namespace TaxiNow.Application
 
                             if (driver.IsBlackListed)
                             {
-                                Console.WriteLine("Unfortunately, you this driver is blacklisted and therefore not available");
+                                Console.WriteLine("Unfortunately, this driver is blacklisted and therefore not available");
                                 break;
                             }
 

@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using System;
+using System.Text.Json.Serialization;
 using TaxiNow.Enums;
 
 namespace TaxiNow.Models
@@ -17,7 +18,26 @@ namespace TaxiNow.Models
         // Refrence to drivers id
         public DriverId OwnerId { get; init; }
         public TaxiType Type { get; init; }
-        public string LicensePlate { get; set; } = string.Empty;
+
+        // License plate can be null or empty, but if provided, it must be exactly 7 characters long
+        private string? _licensePlate;
+        public string? LicensePlate 
+        {
+            get => _licensePlate;
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    _licensePlate = null;
+                    return;
+                }
+
+                if (value.Length != 7)
+                    throw new ArgumentException("LicensePlate should have 7 characters", nameof(value));
+
+                _licensePlate = value;
+            }
+        }
         public string Model { get; set; } 
         public string Color { get; set; } = string.Empty;
         public int Year { get; set; }
@@ -29,11 +49,12 @@ namespace TaxiNow.Models
         
         public bool HasAirFreshener { get; set; } = false;
 
-        protected Vehicle(DriverId ownerId, string model, TaxiType TaxiType)
+        protected Vehicle(DriverId ownerId, string model, TaxiType TaxiType, string licenseplate)
         {
             OwnerId = ownerId;
             Model = model;
             Type = TaxiType;
+            LicensePlate = licenseplate;
         }
 
 
