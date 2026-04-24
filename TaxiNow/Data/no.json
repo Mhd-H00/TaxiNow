@@ -112,5 +112,17 @@
   "rating": "Vurdering:",
   "on_duty": "På vakt:",
   "yes_text": "Ja",
-  "no_text": "Nei"
+  "no_text": "Nei",
+  "closest_driver": "Finn nærmeste sjåfør",
+  "all_drivers": "Se alle tilgjengelige sjåfører",
+  "rosa_drivers": "Se Rosa TaxiNow sjåfører",
+  "search_by_type": "Søk etter kjøretøytype",
+  "create_booking": "Opprett bestilling",
+  "no_drivers": "Ingen tilgjengelige sjåfører akkurat nå.",
+  "wrong_taxi_type": "Denne sjåføren har ikke denne kjøretøytypen.",
+  "enter_customer_id": "Skriv inn kunde-ID (eks. C001):",
+  "enter_driver_id": "Skriv inn sjåfør-ID (eks. D001):",
+  "enter_admin_id": "Skriv inn admin-ID (eks. A001):",
+  "found": "Funnet",
+  "try_again": "Prøv igjen"
 }
