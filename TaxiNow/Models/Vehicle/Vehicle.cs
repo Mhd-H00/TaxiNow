@@ -40,7 +40,21 @@ namespace TaxiNow.Models
         }
         public string Model { get; set; } 
         public string Color { get; set; } = string.Empty;
-        public int Year { get; set; }
+
+        // Year can be null, but if provided, it must be between 1800 and the current year.
+        private int? _year;
+        public int? Year
+        {
+            get => _year;
+            set
+            {
+                if (value is not null && (value < 1800 || value > DateTime.Now.Year))
+                    throw new ArgumentException("This year is not valid.", nameof(value));
+
+                _year = value;
+            }
+        }
+
         public bool IsAvailable { get; set; } = true;
         
         

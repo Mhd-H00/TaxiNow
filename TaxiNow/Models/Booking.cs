@@ -77,7 +77,7 @@ namespace TaxiNow.Models
             set
             {
                 if (value < 1)
-                    throw new ArgumentException(
+                    throw new ArgumentOutOfRangeException(
                         "Number of passengers must be at least 1.",
                         nameof(NumberOfPassengers));
                 _numberOfPassengers = value;
