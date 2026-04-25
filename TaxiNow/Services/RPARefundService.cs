@@ -27,113 +27,107 @@ namespace TaxiNow.Services
         }
 
         public bool ProcessRefund(RefundRequest request)
-        {
-            if (request == null)
-                throw new ArgumentNullException(nameof(request));
+{
+    if (request == null)
+        throw new ArgumentNullException(nameof(request));
 
-            request.ProcessedByRPA = true;
-            request.ProcessedAt = DateTime.UtcNow;
+    var lang = LanguageService.Current;
 
-            double diff = request.PriceDifferencePercent;
+    request.ProcessedByRPA = true;
+    request.ProcessedAt = DateTime.UtcNow;
 
-            ShowRPAProcessing(request, diff);
+    double diff = request.PriceDifferencePercent;
 
-            if (diff <= 0)
-            {
-                request.Status = RefundStatus.Rejected;
-                request.ApprovedRefundAmount = 0;
-                _lastReason =
-                    "Actual price is not higher than estimated.";
-            }
-            else if (diff < PartialRefundThreshold)
-            {
-                request.Status = RefundStatus.Rejected;
-                request.ApprovedRefundAmount = 0;
-                _lastReason =
-                    $"Difference of {diff:F1}% is within " +
-                    "acceptable range (under 10%).";
-            }
-            else if (diff < AutoApproveThreshold)
-            {
-                request.Status = RefundStatus.ApprovedPartial;
-                request.ApprovedRefundAmount =
-                    Math.Round(request.PriceDifference * 0.5, 2);
-                _lastReason =
-                    $"Partial refund (50%) approved. " +
-                    $"Difference was {diff:F1}%.";
-            }
-            else if (diff < EscalateThreshold)
-            {
-                request.Status = RefundStatus.ApprovedFull;
-                request.ApprovedRefundAmount =
-                    Math.Round(request.PriceDifference, 2);
-                _lastReason =
-                    $"Full refund approved. Price exceeded " +
-                    $"estimate by {diff:F1}%.";
-            }
-            else
-            {
-                request.Status = RefundStatus.Escalated;
-                request.ApprovedRefundAmount = 0;
-                _lastReason =
-                    $"Difference of {diff:F1}% too large for " +
-                    "auto-processing. Escalated to admin.";
-            }
+    ShowRPAProcessing(request, diff);
 
-            request.DecisionReason = _lastReason;
-            _requests.Add(request);
+    if (diff <= 0)
+    {
+        request.Status = RefundStatus.Rejected;
+        request.ApprovedRefundAmount = 0;
+        _lastReason = lang.GetText("rpa_rejected_no_diff");
+    }
+    else if (diff < PartialRefundThreshold)
+    {
+        request.Status = RefundStatus.Rejected;
+        request.ApprovedRefundAmount = 0;
+        _lastReason = $"{lang.GetText("rpa_rejected_small")} ({diff:F1}%)";
+    }
+    else if (diff < AutoApproveThreshold)
+    {
+        request.Status = RefundStatus.ApprovedPartial;
+        request.ApprovedRefundAmount =
+            Math.Round(request.PriceDifference * 0.5, 2);
+        _lastReason = $"{lang.GetText("rpa_partial")} ({diff:F1}%)";
+    }
+    else if (diff < EscalateThreshold)
+    {
+        request.Status = RefundStatus.ApprovedFull;
+        request.ApprovedRefundAmount =
+            Math.Round(request.PriceDifference, 2);
+        _lastReason = $"{lang.GetText("rpa_full")} ({diff:F1}%)";
+    }
+    else
+    {
+        request.Status = RefundStatus.Escalated;
+        request.ApprovedRefundAmount = 0;
+        _lastReason = $"{lang.GetText("rpa_escalated")} ({diff:F1}%)";
+    }
 
-            ShowDecision(request);
-            request.SaveToJson(_dataPath);
+    request.DecisionReason = _lastReason;
+    _requests.Add(request);
 
-            return request.Status == RefundStatus.ApprovedFull ||
-                   request.Status == RefundStatus.ApprovedPartial;
-        }
+    ShowDecision(request);
+    request.SaveToJson(_dataPath);
 
-        private void ShowRPAProcessing(
-            RefundRequest request, double diff)
-        {
-            Console.WriteLine("\n╔══════════════════════════════════════╗");
-            Console.WriteLine("║        🤖 RPA PROCESSING...          ║");
-            Console.WriteLine("╠══════════════════════════════════════╣");
-            Console.WriteLine($"║ Booking:    #{request.BookingId,-24}║");
-            Console.WriteLine($"║ Estimated:  {request.EstimatedPrice:F2} NOK{string.Empty,-18}║");
-            Console.WriteLine($"║ Actual:     {request.ActualPrice:F2} NOK{string.Empty,-18}║");
-            Console.WriteLine($"║ Difference: {request.PriceDifference:F2} NOK{string.Empty,-18}║");
-            Console.WriteLine($"║ Diff %:     {diff:F1}%{string.Empty,-24}║");
-            Console.WriteLine("╠══════════════════════════════════════╣");
-            Console.WriteLine("║ Applying rules:                      ║");
-            Console.WriteLine($"║  < 10%:  Rejected{string.Empty,-21}║");
-            Console.WriteLine($"║ 10-20%:  Partial refund (50%){string.Empty,-10}║");
-            Console.WriteLine($"║ 20-50%:  Full refund{string.Empty,-18}║");
-            Console.WriteLine($"║  > 50%:  Escalated to admin{string.Empty,-12}║");
-            Console.WriteLine("╚══════════════════════════════════════╝");
-            System.Threading.Thread.Sleep(800);
-        }
+    return request.Status == RefundStatus.ApprovedFull ||
+           request.Status == RefundStatus.ApprovedPartial;
+}
 
-        private void ShowDecision(RefundRequest request)
-        {
-            string icon = request.Status switch
-            {
-                RefundStatus.ApprovedFull    => "✅",
-                RefundStatus.ApprovedPartial => "🔶",
-                RefundStatus.Rejected        => "❌",
-                RefundStatus.Escalated       => "📋",
-                _                            => "❓"
-            };
+private void ShowRPAProcessing(RefundRequest request, double diff)
+{
+    var lang = LanguageService.Current;
+    Console.WriteLine("\n╔══════════════════════════════════════╗");
+    Console.WriteLine($"║  🤖 {lang.GetText("rpa_processing"),-33}║");
+    Console.WriteLine("╠══════════════════════════════════════╣");
+    Console.WriteLine($"║ {lang.GetText("rpa_booking"),-12} #{request.BookingId,-24}║");
+    Console.WriteLine($"║ {lang.GetText("estimated_price"),-12} {request.EstimatedPrice:F2} NOK{string.Empty,-15}║");
+    Console.WriteLine($"║ {lang.GetText("actual_price"),-12} {request.ActualPrice:F2} NOK{string.Empty,-15}║");
+    Console.WriteLine($"║ {lang.GetText("rpa_difference"),-12} {request.PriceDifference:F2} NOK{string.Empty,-15}║");
+    Console.WriteLine($"║ {lang.GetText("rpa_diff_percent"),-12} {diff:F1}%{string.Empty,-24}║");
+    Console.WriteLine("╠══════════════════════════════════════╣");
+    Console.WriteLine($"║ {lang.GetText("rpa_rules"),-38}║");
+    Console.WriteLine($"║  < 10%:  {lang.GetText("rpa_rule_rejected"),-29}║");
+    Console.WriteLine($"║ 10-20%:  {lang.GetText("rpa_rule_partial"),-29}║");
+    Console.WriteLine($"║ 20-50%:  {lang.GetText("rpa_rule_full"),-29}║");
+    Console.WriteLine($"║  > 50%:  {lang.GetText("rpa_rule_escalated"),-29}║");
+    Console.WriteLine("╚══════════════════════════════════════╝");
+    System.Threading.Thread.Sleep(800);
+}
 
-            Console.WriteLine("\n╔══════════════════════════════════════╗");
-            Console.WriteLine("║           RPA DECISION               ║");
-            Console.WriteLine("╠══════════════════════════════════════╣");
-            Console.WriteLine($"║ Status:  {icon} {request.Status,-26}║");
-            Console.WriteLine($"║ Reason:  {request.DecisionReason,-28}║");
+private void ShowDecision(RefundRequest request)
+{
+    var lang = LanguageService.Current;
+    string icon = request.Status switch
+    {
+        RefundStatus.ApprovedFull    => "✅",
+        RefundStatus.ApprovedPartial => "🔶",
+        RefundStatus.Rejected        => "❌",
+        RefundStatus.Escalated       => "📋",
+        _                            => "❓"
+    };
 
-            if (request.ApprovedRefundAmount > 0)
-                Console.WriteLine(
-                    $"║ Refund:  {request.ApprovedRefundAmount:F2} NOK{string.Empty,-20}║");
+    Console.WriteLine("\n╔══════════════════════════════════════╗");
+    Console.WriteLine($"║  {lang.GetText("rpa_decision"),-36}║");
+    Console.WriteLine("╠══════════════════════════════════════╣");
+    Console.WriteLine($"║ {lang.GetText("rpa_status"),-10} {icon} {request.Status,-24}║");
+    Console.WriteLine($"║ {lang.GetText("rpa_reason"),-10} {request.DecisionReason,-28}║");
 
-            Console.WriteLine("╚══════════════════════════════════════╝");
-        }
+    if (request.ApprovedRefundAmount > 0)
+        Console.WriteLine(
+            $"║ {lang.GetText("rpa_refund_amount"),-10} {request.ApprovedRefundAmount:F2} NOK{string.Empty,-17}║");
+
+    Console.WriteLine("╚══════════════════════════════════════╝");
+}
 
         public string GetDecisionReason() => _lastReason;
 
