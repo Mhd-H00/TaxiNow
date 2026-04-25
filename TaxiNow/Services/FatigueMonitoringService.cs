@@ -88,6 +88,8 @@ namespace TaxiNow.Services
         private void ShowFatigueStatus(
             Driver driver, double hours, FatigueLevel level)
         {
+            var lang = LanguageService.Current;
+
             string icon = level switch
             {
                 FatigueLevel.Normal   => "✅",
@@ -99,26 +101,19 @@ namespace TaxiNow.Services
 
             string message = level switch
             {
-                FatigueLevel.Normal =>
-                    "You are within safe working hours.",
-                FatigueLevel.Warning =>
-                    "Warning! Consider taking a break soon.",
-                FatigueLevel.Critical =>
-                    "Mandatory break recommended! 8+ hours on duty.",
-                FatigueLevel.Blocked =>
-                    "BLOCKED! Maximum hours reached. End shift now!",
-                _ => string.Empty
+                FatigueLevel.Normal   => lang.GetText("fatigue_normal"),
+                FatigueLevel.Warning  => lang.GetText("fatigue_warning"),
+                FatigueLevel.Critical => lang.GetText("fatigue_critical"),
+                FatigueLevel.Blocked  => lang.GetText("fatigue_blocked"),
+                _                     => string.Empty
             };
 
             Console.WriteLine("\n╔══════════════════════════════════════╗");
-            Console.WriteLine("║          FATIGUE STATUS              ║");
+            Console.WriteLine($"║  {lang.GetText("fatigue_status"),-36}║");
             Console.WriteLine("╠══════════════════════════════════════╣");
-            Console.WriteLine($"║ Driver:   {driver.Name,-29}║");
-            Console.WriteLine($"║ Status:   {icon} {level,-26}║");
-            Console.WriteLine($"║ On Duty:  {hours:F1} hours{string.Empty,-24}║");
-            Console.WriteLine($"║ Warning:  {WarningHours}h | " +
-                $"Critical: {CriticalHours}h | " +
-                $"Block: {BlockedHours}h      ║");
+            Console.WriteLine($"║ {lang.GetText("name"),-10} {driver.Name,-27}║");
+            Console.WriteLine($"║ {lang.GetText("on_duty"),-10} {hours:F1}h{string.Empty,-25}║");
+            Console.WriteLine($"║ {lang.GetText("fatigue_level"),-10} {icon} {level,-23}║");
             Console.WriteLine("╠══════════════════════════════════════╣");
             Console.WriteLine($"║ {message,-38}║");
             Console.WriteLine("╚══════════════════════════════════════╝");

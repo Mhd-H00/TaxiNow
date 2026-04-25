@@ -1,12 +1,10 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
+using System.Linq;
 using TaxiNow.Application.Shared;
 using TaxiNow.Enums;
 using TaxiNow.Interfaces;
 using TaxiNow.Models;
 using TaxiNow.Services;
-using System.Linq;
 
 namespace TaxiNow.Application
 {
@@ -24,7 +22,6 @@ namespace TaxiNow.Application
             VehicleService vehicleService,
             IRepository<Vehicle> vehicleRepository)
             : base(userService)
-
         {
             _driverService = driverService;
             _vehicleService = vehicleService;
@@ -32,260 +29,218 @@ namespace TaxiNow.Application
             _vehicleRepository = vehicleRepository;
         }
 
-
         public void SearchMenu()
         {
+            var lang = LanguageService.Current;
             while (true)
             {
-                Console.WriteLine();
-                Console.WriteLine("""
-                1. Search after closest driver
-                2. Search after all drivers
-                3. Search ater pink taxi driver
-                4. Search after vehicle by TaxiType
-                5. Create booking
-                q. Back to main window
-                """);
-                Console.WriteLine();
-
-                Console.Write("Choice: ");
+                Console.Clear();
+                Console.WriteLine("\n╔══════════════════════════════════════╗");
+                Console.WriteLine($"║  {lang.GetText("search_book"),-36}║");
+                Console.WriteLine("╠══════════════════════════════════════╣");
+                Console.WriteLine($"║  1. {lang.GetText("create_booking"),-33}║");
+                Console.WriteLine($"║  2. {lang.GetText("all_drivers"),-33}║");
+                Console.WriteLine($"║  3. {lang.GetText("rosa_drivers"),-33}║");
+                Console.WriteLine($"║  4. {lang.GetText("search_by_type"),-33}║");
+                Console.WriteLine($"║  q. {lang.GetText("back"),-33}║");
+                Console.WriteLine("╚══════════════════════════════════════╝");
+                Console.Write($"\n{lang.GetText("choice")} ");
                 var choice = Console.ReadLine();
 
                 switch (choice)
                 {
-
                     case "1":
-                        {
-                            // Since we don´t have GPS tracking or driver´s region a random driver is picked.
-                            var closestDriver = _driverService.GetRandomAvailableDriver();
-
-                            // Checks if there are any avalable drivers
-                            if (closestDriver == null)
-                            {
-                                Console.WriteLine("No available drivers right now.");
-                                break;
-                            }
-                            Console.WriteLine($"Driver Id: {closestDriver.Id} - Name: {closestDriver.Name} - Rating: {closestDriver.Rating}");
-                            break;
-
-                        }
+                        CreateBookingFlow();
+                        break;
                     case "2":
-                        {
-                            var availableDrivers = _driverService.GetAvailableDrivers();
-
-                            if (!availableDrivers.Any())
-                            {
-                                Console.WriteLine("No available drivers right now.");
-                                break;
-                            }
-
-                            foreach (var d in availableDrivers)
-                            {
-                                Console.WriteLine($"Driver Id: {d.Id} - Name: {d.Name} - Rating: {d.Rating}");
-                            }
-
-                            break;
-                        }
-
+                        ShowAllDrivers();
+                        break;
                     case "3":
-                        {
-                            var femaleDrivers = _driverService.GetAvailableRosaTaxiDrivers();
-
-                            // Checks if there are any avalable female drivers
-
-                            if (!femaleDrivers.Any())
-                            {
-                                Console.WriteLine("No available drivers right now.");
-                                break;
-                            }
-
-                            foreach (var d in femaleDrivers)
-                            {
-                                Console.WriteLine($"Driver Id: {d.Id} - Name: {d.Name} - rating: {d.Rating}");
-                            }
-                            break;
-                        }
-
+                        ShowRosaDrivers();
+                        break;
                     case "4":
-                        {
-                            PrintAvailableVehiclesByType();
-                            break;
-                        }
-
-                    case "5":
-                        {
-                            var availableDrivers = _driverService.GetAvailableDrivers();
-
-                            if (!availableDrivers.Any())
-                            {
-                                Console.WriteLine("No available drivers right now.");
-                                break;
-                            }
-
-                            var customer = GetCustomerById();
-
-                            if (customer.IsBlackListed)
-                            {
-                                Console.WriteLine("Unfortunately, you are blacklisted and can not book");
-                                break;
-                            }
-
-                            var driver = GetDriverById();
-
-                            if (driver.IsBlackListed)
-                            {
-                                Console.WriteLine("Unfortunately, this driver is blacklisted and therefore not available");
-                                break;
-                            }
-
-                            var taxiType = ReturnTaxiType();
-
-                            // Checks that the driver has the Taxi type that customer expects
-                            var driverHasExpectedCar = _vehicleRepository.GetAll()
-                                .Any(v => v.OwnerId == driver.Id && v.Type == taxiType);
-
-                            if (!driverHasExpectedCar)
-                            {
-                                Console.WriteLine("This driver does not have this taxi type. Please search by taxi type.");
-                                break;
-                            }
-
-                            var location = Parser.ReadNonEmptyString("Pickup location: ");
-                            var destination = Parser.ReadNonEmptyString("Destination: ");
-
-                            _bookingService.CreateBooking(customer, driver, location, destination, taxiType);
-                            Console.WriteLine("Booking was successfully registered.");
-                            break;
-                        }
-
-
+                        PrintAvailableVehiclesByType();
+                        break;
                     case "q":
-                        {
-
-                            return;
-                        }
-
+                        return;
                     default:
-                        Console.WriteLine("Invalid choice");
+                        Console.WriteLine(lang.GetText("invalid_choice"));
                         break;
                 }
+
+                Console.WriteLine("\nTrykk en tast for å fortsette...");
+                Console.ReadKey();
             }
         }
 
-        // Prints vehicles by type where vehicle owner (driver) is available
-        public void PrintAvailableVehiclesByType()
+        private void CreateBookingFlow()
         {
-            var availableMinibuses = _vehicleService.GetAllAvailableMiniBuses();
-            var availableStandardCars = _vehicleService.GetAllAvailableStandardCars();
-            var availableSevenSeater = _vehicleService.GetAllAvailableSevenSeaters();
-            var availableRosaTaxies = _vehicleService.GetAllAvailablePinkTaxies();
+            var lang = LanguageService.Current;
+            Console.Clear();
 
+            Console.WriteLine("\n╔══════════════════════════════════════╗");
+            Console.WriteLine($"║  {lang.GetText("choose_type"),-36}║");
+            Console.WriteLine("╠══════════════════════════════════════╣");
+            Console.WriteLine($"║  1. {lang.GetText("standard"),-33}║");
+            Console.WriteLine($"║  2. {lang.GetText("rosa"),-33}║");
+            Console.WriteLine($"║  3. {lang.GetText("seven_seater"),-33}║");
+            Console.WriteLine($"║  4. {lang.GetText("minibus"),-33}║");
+            Console.WriteLine("╚══════════════════════════════════════╝");
+            Console.Write($"\n{lang.GetText("choice")} ");
 
-            // Early return if thher 
-            if (!availableMinibuses.Any() && !availableStandardCars.Any() && !availableSevenSeater.Any() && !availableRosaTaxies.Any())
+            var typeChoice = Console.ReadLine()?.Trim();
+            TaxiType taxiType = typeChoice switch
             {
-                Console.WriteLine("There are no vehicles available right now");
+                "2" => TaxiType.RosaTaxiNow,
+                "3" => TaxiType.SevenSeater,
+                "4" => TaxiType.MiniBus,
+                _   => TaxiType.Standard
+            };
+
+            var availableDrivers = taxiType == TaxiType.RosaTaxiNow
+                ? _driverService.GetAvailableRosaTaxiDrivers()
+                : _driverService.GetAvailableDrivers();
+
+            if (!availableDrivers.Any())
+            {
+                Console.WriteLine(lang.GetText("no_drivers"));
                 return;
             }
 
+            var customer = GetCustomerById();
 
-            if (!availableMinibuses.Any())
+            if (customer.IsBlackListed)
             {
-                Console.WriteLine("No available minibuses right now.");
+                Console.WriteLine(lang.GetText("customer_already_blacklisted"));
+                return;
             }
 
-            if (!availableStandardCars.Any())
+            var location = Parser.ReadNonEmptyString(
+                "\n" + lang.GetText("enter_pickup") + " ");
+            var destination = Parser.ReadNonEmptyString(
+                lang.GetText("enter_destination") + " ");
+
+            var assignedDriver = availableDrivers.First();
+
+            var booking = _bookingService.CreateBooking(
+                customer, assignedDriver, location, destination, taxiType);
+
+            Console.WriteLine($"\n✓ {lang.GetText("booking_confirmed")}");
+            Console.WriteLine(booking.GetBookingSummary());
+            Console.WriteLine($"{lang.GetText("estimated_price")} {booking.EstimatedPrice:F2} NOK");
+            Console.WriteLine($"Wait: ~{booking.EstimatedWaitMinutes} min");
+
+            if (booking.AssignedDriverId.HasValue)
             {
-                Console.WriteLine("No available standard cars right now.");
-            }
+                var assignedDriverInfo = _driverService.GetDriverById(
+                    booking.AssignedDriverId.Value);
 
-            if (!availableSevenSeater.Any())
-            {
-                Console.WriteLine("No available seven seaters right now.");
-            }
+                if (assignedDriverInfo != null)
+                    Console.Write($"Driver: {assignedDriverInfo.Name}");
 
-            if (!availableRosaTaxies.Any())
-            {
-                Console.WriteLine("No available rosa taxies right now.");
-            }
-
-
-            var TaxiType = ReturnTaxiType();
-
-            if (TaxiType == TaxiType.Standard)
-            {
-                Console.WriteLine("Available standard cars");
-                foreach (var standardCar in availableStandardCars)
+                if (!string.IsNullOrEmpty(booking.AssignedVehicleLicensePlate))
                 {
-                    Console.WriteLine($"DriverId: {standardCar.OwnerId} - TaxiType: {standardCar.Type} - Model: {standardCar.Model}");
+                    var vehicle = _vehicleService.GetVehicleByLicensePlate(
+                        booking.AssignedVehicleLicensePlate);
+
+                    if (vehicle != null)
+                        Console.WriteLine($" | {vehicle.Year} {vehicle.Model} | " +
+                            $"Plate: {vehicle.LicensePlate} | " +
+                            $"Type: {vehicle.GetType().Name}");
+                }
+                else
+                {
+                    Console.WriteLine();
                 }
             }
 
-
-            if (TaxiType == TaxiType.SevenSeater)
-            {
-                Console.WriteLine("Available cars with seven seats");
-                foreach (var sevenSeater in availableSevenSeater)
-                {
-                    Console.WriteLine($"DriverId: {sevenSeater.OwnerId} - TaxiType: {sevenSeater.Type} - Model: {sevenSeater.Model}");
-                }
-
-            }
-
-
-            if (TaxiType == TaxiType.MiniBus)
-            {
-                Console.WriteLine("Available minibuses");
-                foreach (var minibus in availableMinibuses)
-                {
-                    Console.WriteLine($"DriverId: {minibus.OwnerId} - TaxiType: {minibus.Type} - Model: {minibus.Model}");
-                }
-            }
-
-            if (TaxiType == TaxiType.RosaTaxiNow)
-            {
-                Console.WriteLine("Available rosa taxies");
-                foreach (var taxi in availableRosaTaxies)
-                {
-                    Console.WriteLine($"DriverId: {taxi.OwnerId} - TaxiType: {taxi.Type} Model: {taxi.Model}");
-                }
-            }
+            if (taxiType == TaxiType.RosaTaxiNow)
+                Console.WriteLine("\n🌸 " + lang.GetText("thank_you_rosa"));
+            else
+                Console.WriteLine("\n" + lang.GetText("thank_you_std"));
         }
 
+        private void ShowAllDrivers()
+        {
+            var lang = LanguageService.Current;
+            var drivers = _driverService.GetAvailableDrivers();
+
+            if (!drivers.Any())
+            {
+                Console.WriteLine(lang.GetText("no_drivers"));
+                return;
+            }
+
+            Console.WriteLine($"\n── {lang.GetText("all_drivers")} ─────────────────");
+            foreach (var d in drivers)
+                Console.WriteLine($"  ID: {d.Id} | {lang.GetText("name")} {d.Name} | " +
+                    $"{lang.GetText("rating")} {d.Rating:F1}");
+        }
+
+        private void ShowRosaDrivers()
+        {
+            var lang = LanguageService.Current;
+            var drivers = _driverService.GetAvailableRosaTaxiDrivers();
+
+            if (!drivers.Any())
+            {
+                Console.WriteLine(lang.GetText("no_drivers"));
+                return;
+            }
+
+            Console.WriteLine($"\n🌸 ── {lang.GetText("rosa_drivers")} ──────────");
+            foreach (var d in drivers)
+                Console.WriteLine($"  ID: {d.Id} | {lang.GetText("name")} {d.Name} | " +
+                    $"{lang.GetText("rating")} {d.Rating:F1}");
+        }
+
+        public void PrintAvailableVehiclesByType()
+        {
+            var lang = LanguageService.Current;
+            var taxiType = ReturnTaxiType();
+
+            var vehicles = _vehicleRepository.GetAll()
+                .Where(v => v.Type == taxiType && v.IsAvailable)
+                .ToList();
+
+            if (!vehicles.Any())
+            {
+                Console.WriteLine(lang.GetText("no_drivers"));
+                return;
+            }
+
+            string header = taxiType switch
+            {
+                TaxiType.Standard    => lang.GetText("available_standard"),
+                TaxiType.SevenSeater => lang.GetText("available_seven"),
+                TaxiType.MiniBus     => lang.GetText("available_minibus"),
+                TaxiType.RosaTaxiNow => lang.GetText("available_rosa"),
+                _                    => taxiType.ToString()
+            };
+
+            Console.WriteLine($"\n── {header} ─────────────────");
+            foreach (var v in vehicles)
+                Console.WriteLine($"  {v.LicensePlate} | {v.Model} | {v.Color} | {v.Year}");
+        }
 
         public static TaxiType ReturnTaxiType()
         {
+            var lang = LanguageService.Current;
             while (true)
             {
-                Console.WriteLine("""
-                1. Standard car
-                2. Seven seater 
-                3. Minibus
-                4. Rosa
-                """);
+                Console.WriteLine($"1. {lang.GetText("standard")}");
+                Console.WriteLine($"2. {lang.GetText("seven_seater")}");
+                Console.WriteLine($"3. {lang.GetText("minibus")}");
+                Console.WriteLine($"4. {lang.GetText("rosa")}");
+                var input = Parser.Int(lang.GetText("choice") + " ");
 
-                var input = Parser.Int("Choice: ");
+                if (input == 1) return TaxiType.Standard;
+                if (input == 2) return TaxiType.SevenSeater;
+                if (input == 3) return TaxiType.MiniBus;
+                if (input == 4) return TaxiType.RosaTaxiNow;
 
-                if (input == 1)
-                    return TaxiType.Standard;
-
-                if (input == 2)
-                    return TaxiType.SevenSeater;
-
-                if (input == 3)
-                    return TaxiType.MiniBus;
-
-                if (input == 4)
-                    return TaxiType.RosaTaxiNow;
-
-                else
-                {
-                    Console.WriteLine("Vehicle can not be empty");
-                }
-
-
+                Console.WriteLine(lang.GetText("invalid_choice"));
             }
         }
-
     }
 }
