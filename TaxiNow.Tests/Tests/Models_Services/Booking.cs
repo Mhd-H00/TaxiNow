@@ -282,7 +282,7 @@ namespace TaxiNow.Tests.UnitTests.Models_Services
             trip.StartTrip();
 
             // Assert
-            Assert.Equal(trip.Status, TripStatus.InProgress);
+            Assert.Equal(TripStatus.InProgress, trip.Status);
         }
 
         [Fact]
@@ -295,7 +295,7 @@ namespace TaxiNow.Tests.UnitTests.Models_Services
             trip.EndTrip(500);
 
             // Assert
-            Assert.Equal(trip.Status, TripStatus.Completed);
+            Assert.Equal(TripStatus.Completed, trip.Status);
         }
 
 
