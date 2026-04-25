@@ -12,6 +12,16 @@ Prosjektet er satt opp med .net 10 <br>
 Github repositoriet kan klones med følgende git komando: <br>  
 git clone https://github.com/Mhd-H00/TaxiNow.git <br>
 
+## Kjøring
+- Åpne slnx fil i Visual Studio eller Rider
+- Sett TaxiNow som startup project
+- Kjør programmet ved å klikke på start knappen eller bruk terminal med kommando: dotnet run --project TaxiNow
+- Testen kjøres ved å velge Run Tests eller bruke terminal med kommando: dotnet test
+- Programmet vil ved oppstart bli beriket med dummy data. Bruk følgende brukere for å teste programflyt: <br> 
+    - Jan, admin rettigheter
+    - Kjell, kunde rettigheter
+    - Per, sjåfør 
+
 ## Grener 
 Prosjektet er delt inn i følgende hovedgrener: <br>
 - feature/projectlead-core (Mohammads gren)
@@ -26,26 +36,24 @@ Prosjektet har følgende avhengigheter
 
 ## Om løsningen
 
-TaxiNow er en utfordrer i taxi markedet som tilbyr muligheten til å bestille kvinnelige sjåfører også kalt "Pink taxi". <br>  
-Det er utviklet egne brukergrensesnitt for kunder, sjåfører og administratorer. Hvilket brukergrensesnitt som blir vist, <br>  
-blir styrt av en påloggingen. Påloggingen fungerer slik at man skriver inn sitt registrerte navn, <br>  
-deretter sjekker programmet om det finnes en bruker med samme navn, om det finnes en bruker med tilsvarende navn, <br>   
-blir man bedt om å skrive inn sin brukerId i tillegg. <br> 
+TaxiNow er en utfordrer i taxi markedet som tilbyr muligheten til å bestille kvinnelige sjåfører også kalt "Pink taxi". <br>
+Løsningen er bygget opp med et sterkt fokus på sikkerhet, og kunde skal være trygg på at deres behov er ivaretatt. <br>
+Det er utviklet egne brukergrensesnitt for kunder, sjåfører og administratorer. Hvilket brukergrensesnitt som blir vist, <br>
+blir styrt av en påloggingen. Påloggingen fungerer slik at man skriver inn sitt registrerte navn, <br>
+deretter sjekker programmet om det finnes en bruker med samme navn, om det finnes en bruker med tilsvarende navn, <br>
+blir man bedt om å skrive inn sin brukerId i tillegg. <br>
 
 ### TaxiNow kunde meny
 Kundemenyen hos TaxiNow er bygget opp med søkefunksjonelitet der man kan hente alle tilgjengelige sjåfører, <br>
 alle tilgjengelige kvinnelige sjåfører eller søke etter bestemte biltyper med tilgjengelige sjåfører. <br>
-Itillegg kan man søke opp nærmest tilgjengelige sjåfør, men per dag dato er det ingen GPS sporing av fjåfører. <br>
-En tilfeldig sjåfør blir hentet om kunden tar dette meny valget. <br> 
 
-Etter at kunden har funnet den sjåføren som kunden ønsker å reise med, kan kunden booke taxi. <br>
-Det er satt opp logikk som gjør at kunden ikke kan booke svartelistede sjåfører eller få reise om kunden selv er svartelistet. <br>
-Videre kan ikke kunden booke en taxi type som tilgjengelig sjåfør ikke har. <br>
+Etter at kunden har funnet den sjåføren som kunden ønsker å reise med kan kunden booke taxi. <br>
+Det er satt opp logikk som gjør at kunden ikke kan booke om kunden selv er svartelistet. <br>
 
 ### TaxiNow admin meny
 Admin menyen har valg for om man skal administrere kunder eller sjåfører. <br>
 Tanken er på sikt at man kan ha flere administratorer med ulike rettigheter. <br> 
-Velger man kundeadministrator valget har man flere valg: <br>
+Velger man **kundeadministrator** valget har man flere valg: <br>
 
 - Hent kundeinformasjon 
 - Hent loyalitetspoeng 
@@ -53,7 +61,7 @@ Velger man kundeadministrator valget har man flere valg: <br>
 - Legg til ny kunde
 - Eller q for å komme tilbake til hovedadministrator siden
  
-Velger man derimot sjåføradministrator valget får man andre valg: <br> 
+Velger man derimot **sjåføradministrator** valget får man andre valg: <br> 
 
 - Hen sjåførinformasjon
 - Svartelist sjåfør
@@ -72,6 +80,7 @@ Sjåfører har følgende valg:
 - Se kjøretøyinfo
 - Se min ytelse
 - Start/avslutt vakt
+- Se verifiseringshistorikk  
 - Logg ut (q)
 
 ## Arkitektur
@@ -82,7 +91,6 @@ Prosjektet er delt i flere lag: <br>
 - Services, inneholder klasser med foretningslogikk
 
 I tillegg er Interfaces og Enums skilt ut i egne hovedmapper.
-
 
 
 
