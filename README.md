@@ -1,12 +1,24 @@
 # TaxiNow
 
+## Bidragsytere
+- Mohammad Hoori
+- Mobin Aryan
+- Kristian Spikkeland
+
+## Installasjon
+Prosjektet er satt opp med .net 10
+Github repositoriet kan klones med følgende git komando:
+git clone https://github.com/Mhd-H00/TaxiNow.git 
+
+## Om løsningen
+
 TaxiNow er en utfordrer i taxi markedet som tilbyr muligheten til å bestille kvinnelige sjåfører også kalt "Pink taxi".
 Det er utviklet egne brukergrensesnitt for kunder, sjåfører og administratorer. Hvilket brukergrensesnitt som blir vist,
 blir styrt av en påloggingen. Påloggingen fungerer slik at man skriver inn sitt registrerte navn, 
 deretter sjekker programmet om det finnes en bruker med samme navn, om det finnes en bruker med tilsvarende navn, 
 blir man bedt om å skrive inn sin brukerId i tillegg. 
 
-## TaxiNow kunde meny
+### TaxiNow kunde meny
 Kundemenyen hos TaxiNow er bygget opp med søkefunksjonelitet der man kan hente alle tilgjengelige sjåfører,
 alle tilgjengelige kvinnelige sjåfører eller søke etter bestemte biltyper med tilgjengelige sjåfører.
 Itillegg kan man søke opp nærmest tilgjengelige sjåfør, men per dag dato er det ingen GPS sporing av fjåfører.
@@ -16,7 +28,7 @@ Etter at kunden har funnet den sjåføren som kunden ønsker å reise med, kan k
 Det er satt opp logikk som gjør at kunden ikke kan booke svartelistede sjåfører eller få reise om kunden selv er svartelistet.
 Videre kan ikke kunden booke en taxi type som tilgjengelig sjåfør ikke har.
 
-## TaxiNow admin meny
+### TaxiNow admin meny
 Admin menyen har valg for om man skal administrere kunder eller sjåfører.
 Tanken er på sikt at man kan ha flere administratorer med ulike rettigheter. 
 Velger man kundeadministrator valget har man flere valg:
@@ -39,7 +51,7 @@ Velger man derimot sjåføradministrator valget får man andre valg:
 Per dags dato er det ikke lagt til noen egen konto klasse. 
 En bolean egenskap kalt IsActiveAccount blir endret mellom true/false om adminstratoren tar et av kontovalgene.
 
-## TaxiNow sjåfør meny
+### TaxiNow sjåfør meny
 Sjåfører har følgende valg:
 - Se tretthetsstauts
 - Se tilgjengelige bestillinger
@@ -47,6 +59,15 @@ Sjåfører har følgende valg:
 - Se min ytelse
 - Start/avslutt vakt
 - Logg ut (q)
+
+## Arkitektur
+Prosjektet er delt i flere lag:
+- Application, inneholder konsoll skriving og logikken rundt det bruker ser
+- Models, inneholder domeneklassene
+- Data, inneholder Json repositoriet samt en FileHandler
+- Services, inneholder klasser med foretningslogikk
+
+I tillegg er Interfaces og Enums skilt ut i egne hovedmapper.
 
 
 
