@@ -168,32 +168,26 @@ namespace TaxiNow.Services
 
         public void ShowVerificationHistory(DriverId driverId)
         {
-            Console.WriteLine("\n=== VERIFICATION HISTORY ===\n");
+            var lang = LanguageService.Current;
+            Console.WriteLine($"\n=== {lang.GetText("verification_history")} ===\n");
 
             var alcoholTests = GetDriverAlcoholHistory(driverId);
-            Console.WriteLine("── Alcohol Tests ──────────────────────");
+            Console.WriteLine($"── {lang.GetText("alcohol_tests")} ──────────────────────");
             if (!alcoholTests.Any())
-            {
-                Console.WriteLine("No alcohol tests found.");
-            }
+                Console.WriteLine(lang.GetText("no_alcohol_tests"));
             else
-            {
                 foreach (var test in alcoholTests)
                     Console.WriteLine(test.GetCheckResult());
-            }
 
             var photoVerifs = GetDriverPhotoHistory(driverId);
-            Console.WriteLine("\n── Photo Verifications ────────────────");
+            Console.WriteLine($"\n── {lang.GetText("photo_verifications")} ────────────────────");
             if (!photoVerifs.Any())
-            {
-                Console.WriteLine("No photo verifications found.");
-            }
+                Console.WriteLine(lang.GetText("no_photo_verifications"));
             else
-            {
                 foreach (var verif in photoVerifs)
                     Console.WriteLine(verif.GetCheckResult());
-            }
         }
+        
 
         private void SaveAllVerificationsToJson()
         {

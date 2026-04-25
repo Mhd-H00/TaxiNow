@@ -78,27 +78,24 @@ namespace TaxiNow.Application
 
             var customer = GetCustomerById();
 
-            Console.Write("\nBooking ID (eks. B001): ");
+            Console.Write($"\n{lang.GetText("booking_id_prompt")} ");
             string bookingInput = Console.ReadLine() ?? "";
             BookingId.TryParse(bookingInput, out var bookingId);
 
             Console.Write($"{lang.GetText("estimated_price")} ");
             double estimated = double.TryParse(
-                Console.ReadLine(), out double e)
-                ? e
-                : 0;
+                Console.ReadLine(), out double e) ? e : 0;
 
-            Console.Write("Faktisk pris: ");
+            Console.Write($"{lang.GetText("actual_price")} ");
             double actual = double.TryParse(
-                Console.ReadLine(), out double a)
-                ? a
-                : 0;
+                Console.ReadLine(), out double a) ? a : 0;
 
             var request = _rpaRefundService.CreateRefundRequest(
                 customer.Id, bookingId, estimated, actual,
                 "evidence/receipt.jpg");
 
             _rpaRefundService.ProcessRefund(request);
+            Console.WriteLine(lang.GetText("submit_refund_success"));
         }
     } // Closes CustomerApp class
 } // Closes TaxiNow.Application namespace
