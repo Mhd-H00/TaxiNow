@@ -44,10 +44,12 @@ namespace TaxiNow.Application
             case "1":
                 var customer = GetCustomerById();
                 Console.WriteLine(customer.GetUserInfo());
+                Console.ReadKey();
                 break;
             case "2":
                 var customerLP = GetCustomerById();
                 Console.WriteLine($"{lang.GetText("loyalty_points")} {customerLP.LoyaltyPoints}");
+                Console.ReadKey();
                 break;
             case "3":
                 var customerBL = GetCustomerById();
@@ -55,13 +57,16 @@ namespace TaxiNow.Application
                 Console.WriteLine(blacklisted
                     ? lang.GetText("customer_blacklisted")
                     : lang.GetText("customer_already_blacklisted"));
+                Console.ReadKey();
                 break;
             case "4":
                 RegisterCustomer();
+                Console.ReadKey();
                 break;
             case "q": return;
             default:
                 Console.WriteLine(lang.GetText("invalid_choice"));
+                Console.ReadKey();
                 break;
         }
     }

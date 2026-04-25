@@ -124,5 +124,9 @@
   "enter_driver_id": "Skriv inn sjåfør-ID (eks. D001):",
   "enter_admin_id": "Skriv inn admin-ID (eks. A001):",
   "found": "Funnet",
-  "try_again": "Prøv igjen"
+  "try_again": "Prøv igjen",
+  "verification_history": "Se verifiseringshistorikk",
+  "shift_blocked": "Vaktstart blokkert — verifisering feilet.",
+  "emergency_alerts": "Se nødvarsler",
+  "submit_refund_success": "Refusjon sendt inn!"
 }

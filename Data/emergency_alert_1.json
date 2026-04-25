@@ -1,0 +1,20 @@
+{
+  "Id": 1,
+  "TripId": 0,
+  "DriverId": "D001",
+  "ActivatedAt": "2026-04-24T20:45:00.9929731Z",
+  "DeactivatedAt": null,
+  "IsActive": true,
+  "GPSLocation": "Oslo, Akersveien 4",
+  "RecordingFilePath": "Data\\recordings\\emergency_1_20260424204500.mp4",
+  "AlertType": "Medical",
+  "PoliceNotified": true,
+  "ContactsNotified": true,
+  "ControlCenterNotified": true,
+  "LocationLog": [
+    "20:45:01 - Initial: Oslo s",
+    "20:45:01 - Oslo, Dronningens gate 8",
+    "20:45:02 - Oslo, Karl Johans gate 22",
+    "20:45:02 - Oslo, Akersveien 4"
+  ]
+}

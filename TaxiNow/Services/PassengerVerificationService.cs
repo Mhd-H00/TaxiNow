@@ -32,7 +32,7 @@ namespace TaxiNow.Services
                 _nextId++,
                 booking.Id,
                 booking.CustomerId,
-                vehicle.LicensePlate,
+                vehicle.LicensePlate ?? string.Empty,
                 booking.TaxiType);
 
             ShowVerificationIntro(verification, vehicle);
