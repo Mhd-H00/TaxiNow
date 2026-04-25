@@ -79,31 +79,32 @@ namespace TaxiNow.Application
             var all = _rpaRefundService.GetAllRequests();
             var escalated = _rpaRefundService.GetEscalatedRequests();
 
-            Console.WriteLine($"║  Totale refusjoner: {all.Count,-18}║");
-            Console.WriteLine($"║  Eskalert til admin: {escalated.Count,-17}║");
+            Console.WriteLine($"║  {lang.GetText("total_refunds"),-20} {all.Count,-15}║");
+            Console.WriteLine($"║  {lang.GetText("escalated_refunds"),-20} {escalated.Count,-15}║");
             Console.WriteLine("╚══════════════════════════════════════╝");
 
             if (escalated.Any())
             {
-                Console.WriteLine("\n⚠️  Eskalerte refusjoner:");
+                Console.WriteLine($"\n⚠️  {lang.GetText("escalated_list")}");
                 foreach (var r in escalated)
                     r.ShowDetails();
             }
             else
             {
-                Console.WriteLine("\n✅ Ingen eskalerte refusjoner.");
+                Console.WriteLine($"\n✅ {lang.GetText("no_escalated")}");
             }
 
-            Console.WriteLine("\nTrykk en tast for å fortsette...");
+            Console.WriteLine($"\n{lang.GetText("press_key")}");
             Console.ReadKey();
         }
 
         private void ViewEmergencyAlerts()
         {
+            var lang = LanguageService.Current;
             Console.Clear();
             _emergencyService.ShowAllAlerts();
             _emergencyService.ShowEmergencyStatistics();
-            Console.WriteLine("\nTrykk en tast for å fortsette...");
+            Console.WriteLine($"\n{lang.GetText("press_key")}");
             Console.ReadKey();
         }
     } // Closes AdminMainApp

@@ -168,15 +168,23 @@ namespace TaxiNow.Application
 
         private void ViewVehicleInfo()
         {
-            var lang = LanguageService.Current;
-            Console.WriteLine();
-            if (_currentDriver is null) { Console.WriteLine(lang.GetText("not_found")); return; }
-            var vehicle = _vehicleService.GetAllVehicles()
-                .FirstOrDefault(v => v.OwnerId == _currentDriver.Id);
-            if (vehicle is not null)
-                Console.WriteLine($"  {vehicle.LicensePlate} | {vehicle.Model} | {vehicle.Color} | {vehicle.Year}");
-            else
-                Console.WriteLine(lang.GetText("no_vehicle"));
+                var lang = LanguageService.Current;
+                Console.WriteLine();
+                if (_currentDriver is null) { Console.WriteLine(lang.GetText("not_found")); return; }
+                var vehicle = _vehicleService.GetAllVehicles()
+                    .FirstOrDefault(v => v.OwnerId == _currentDriver.Id);
+                if (vehicle is not null)
+                {
+                    string colorKey = $"color_{vehicle.Color.ToLower()}";
+                    string colorText = lang.GetText(colorKey) != $"[{colorKey}]"
+                        ? lang.GetText(colorKey)
+                        : vehicle.Color;
+
+                    Console.WriteLine($"  {vehicle.LicensePlate} | {vehicle.Model} | {colorText} | {vehicle.Year}");
+                }
+                else
+                    Console.WriteLine(lang.GetText("no_vehicle"));
+            
         }
 
         private void ViewPerformance()
@@ -207,7 +215,7 @@ namespace TaxiNow.Application
             Console.Write(lang.GetText("enter_pickup") + " ");
             string location = Console.ReadLine() ?? "Unknown";
 
-            Console.WriteLine("\n1. Harassment  2. Threat  3. Medical  4. Other");
+            Console.WriteLine($"\n{lang.GetText("incident_type")}");
             Console.Write(lang.GetText("choice") + " ");
             string? typeInput = Console.ReadLine()?.Trim();
 
@@ -222,10 +230,12 @@ namespace TaxiNow.Application
             var alert = _emergencyService.ActivateEmergency(
                 0, _currentDriver.Id, location, alertType);
 
-            Console.Write("\nDeaktiver nødvarsel? (j/n): ");
-            if (Console.ReadLine()?.Trim().ToLower() == "j")
+            Console.Write($"\n{lang.GetText("deactivate_alert")} ");
+            string? answer = Console.ReadLine()?.Trim().ToLower();
+
+            if (answer == "j" || answer == "y")
             {
-                Console.Write("Skriv inn kode: ");
+                Console.Write(lang.GetText("enter_code") + " ");
                 string code = Console.ReadLine() ?? "";
                 _emergencyService.DeactivateEmergency(alert.Id, code);
             }
