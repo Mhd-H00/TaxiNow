@@ -172,5 +172,16 @@
   "rpa_rejected_small": "Difference is within acceptable range",
   "rpa_partial": "Partial refund approved (50%)",
   "rpa_full": "Full refund approved",
-  "rpa_escalated": "Difference too large — escalated to admin"
+  "rpa_escalated": "Difference too large — escalated to admin",
+  "step1_alcohol": "Step 1: Alcohol Test",
+  "step2_photo": "Step 2: Photo Verification",
+  "shift_approved": "SHIFT START APPROVED!",
+  "both_must_pass": "Both must pass to start shift!",
+  "shift_blocked_alcohol": "Shift start blocked! Alcohol test failed.",
+  "shift_blocked_photo": "Shift start blocked! Photo verification failed.",
+  "press_to_begin": "Press any key to begin...",
+  "connecting_device": "Connecting to alcohol test device...",
+  "activating_camera": "Activating camera...",
+  "verification_title": "SHIFT START VERIFICATION",
+  "driver_label": "Driver:"
 }

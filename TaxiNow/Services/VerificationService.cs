@@ -27,25 +27,24 @@ namespace TaxiNow.Services
 
         public bool PerformShiftStartVerification(Driver driver)
         {
+            var lang = LanguageService.Current;
             Console.Clear();
             Console.WriteLine("╔══════════════════════════════════════╗");
-            Console.WriteLine("║       SHIFT START VERIFICATION       ║");
-            Console.WriteLine($"║  Driver: {driver.Name,-29}║");
+            Console.WriteLine($"║  {lang.GetText("verification_title"),-36}║");
+            Console.WriteLine($"║  {lang.GetText("driver_label"),-5} {driver.Name,-30}║");
             Console.WriteLine("╠══════════════════════════════════════╣");
-            Console.WriteLine("║  Step 1: Alcohol Test                ║");
-            Console.WriteLine("║  Step 2: Photo Verification          ║");
-            Console.WriteLine("║  Both must pass to start shift!      ║");
+            Console.WriteLine($"║  1. {lang.GetText("step1_alcohol"),-33}║");
+            Console.WriteLine($"║  2. {lang.GetText("step2_photo"),-33}║");
+            Console.WriteLine($"║  {lang.GetText("both_must_pass"),-36}║");
             Console.WriteLine("╚══════════════════════════════════════╝");
-            Console.WriteLine("\nPress any key to begin...");
+            Console.WriteLine($"\n{lang.GetText("press_to_begin")}");
             Console.ReadKey();
 
             bool alcoholPassed = PerformAlcoholTest(driver);
 
             if (!alcoholPassed)
             {
-                Console.WriteLine("\n❌ Shift start BLOCKED!");
-                Console.WriteLine("   Alcohol test failed.");
-                Console.WriteLine("   Please contact your supervisor.");
+                Console.WriteLine($"\n❌ {lang.GetText("shift_blocked_alcohol")}");
                 Console.ReadKey();
                 return false;
             }
@@ -55,9 +54,7 @@ namespace TaxiNow.Services
 
             if (!photoPassed)
             {
-                Console.WriteLine("\n❌ Shift start BLOCKED!");
-                Console.WriteLine("   Photo verification failed.");
-                Console.WriteLine("   Please try again.");
+                Console.WriteLine($"\n❌ {lang.GetText("shift_blocked_photo")}");
                 Console.ReadKey();
                 return false;
             }
@@ -66,12 +63,10 @@ namespace TaxiNow.Services
             driver.IsAvailable = true;
             driver.StartWorkDay();
 
-            _driverService.SetDriverAvailability(driver.Id, true);
-
             Console.WriteLine("\n╔══════════════════════════════════════╗");
-            Console.WriteLine("║      ✅ SHIFT START APPROVED!         ║");
-            Console.WriteLine($"║  Welcome, {driver.Name,-28}║");
-            Console.WriteLine($"║  Time: {DateTime.UtcNow:dd.MM.yyyy HH:mm,-31}║");
+            Console.WriteLine($"║  ✅ {lang.GetText("shift_approved"),-33}║");
+            Console.WriteLine($"║  {lang.GetText("welcome"),-36}║");
+            Console.WriteLine($"║  {DateTime.UtcNow:dd.MM.yyyy HH:mm,-36}║");
             Console.WriteLine("╚══════════════════════════════════════╝");
 
             SaveAllVerificationsToJson();
@@ -81,12 +76,13 @@ namespace TaxiNow.Services
 
         public bool PerformPreTripVerification(Driver driver)
         {
+            var lang = LanguageService.Current;
             Console.Clear();
             Console.WriteLine("╔══════════════════════════════════════╗");
-            Console.WriteLine("║        PRE-TRIP VERIFICATION         ║");
-            Console.WriteLine($"║  Driver: {driver.Name,-29}║");
+            Console.WriteLine($"║  {lang.GetText("step2_photo"),-36}║");
+            Console.WriteLine($"║  {lang.GetText("driver_label"),-5} {driver.Name,-30}║");
             Console.WriteLine("╚══════════════════════════════════════╝");
-            Console.WriteLine("\nPress any key to begin...");
+            Console.WriteLine($"\n{lang.GetText("press_to_begin")}");
             Console.ReadKey();
 
             bool photoPassed = PerformPhotoVerification(
@@ -94,13 +90,12 @@ namespace TaxiNow.Services
 
             if (!photoPassed)
             {
-                Console.WriteLine("\n❌ Trip start BLOCKED!");
-                Console.WriteLine("   Photo verification failed.");
+                Console.WriteLine($"\n❌ {lang.GetText("shift_blocked_photo")}");
                 Console.ReadKey();
                 return false;
             }
 
-            Console.WriteLine("\n✅ Pre-trip verification APPROVED!");
+            Console.WriteLine($"\n✅ {lang.GetText("shift_approved")}");
             SaveAllVerificationsToJson();
             Console.ReadKey();
             return true;
@@ -108,8 +103,9 @@ namespace TaxiNow.Services
 
         private bool PerformAlcoholTest(Driver driver)
         {
-            Console.WriteLine("\n── Step 1: Alcohol Test ──────────────");
-            Console.WriteLine("Connecting to alcohol test device...");
+            var lang = LanguageService.Current;
+            Console.WriteLine($"\n── {lang.GetText("step1_alcohol")} ──────────────────────");
+            Console.WriteLine(lang.GetText("connecting_device"));
             System.Threading.Thread.Sleep(800);
 
             var test = new AlcoholTest(_nextTestId++, driver.Id);
@@ -124,12 +120,13 @@ namespace TaxiNow.Services
         private bool PerformPhotoVerification(
             Driver driver, VerificationType type)
         {
+            var lang = LanguageService.Current;
             string stepLabel = type == VerificationType.ShiftStart
-                ? "── Step 2: Photo Verification ────────"
-                : "── Photo Verification ────────────────";
+                ? $"── {lang.GetText("step2_photo")} ────────────────────"
+                : $"── {lang.GetText("photo_verifications")} ────────────────";
 
             Console.WriteLine($"\n{stepLabel}");
-            Console.WriteLine("Activating camera...");
+            Console.WriteLine(lang.GetText("activating_camera"));
             System.Threading.Thread.Sleep(500);
 
             var verif = new PhotoVerification(
@@ -187,7 +184,6 @@ namespace TaxiNow.Services
                 foreach (var verif in photoVerifs)
                     Console.WriteLine(verif.GetCheckResult());
         }
-        
 
         private void SaveAllVerificationsToJson()
         {
