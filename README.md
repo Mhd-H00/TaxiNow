@@ -133,3 +133,110 @@ C4Component
     Rel(tst, srv, "Tests", "Logic validation")
     Rel(tst, mdl, "Tests", "Model validation")
 ```
+
+## 📁 Mappestruktur
+
+```
+TaxiNow/
+├── 🚀 Program.cs
+├── 📋 TaxiNow.slnx
+├── 📄 README.md
+│
+├── 🖥️ Application/
+│   ├── Admin/
+│   │   ├── AdminMainApp.cs
+│   │   ├── AdminDriverApp.cs
+│   │   └── AdminCustomerApp.cs
+│   ├── Customer/
+│   │   ├── CustomerApp.cs
+│   │   └── SearchAndBookingApp.cs
+│   ├── Driver/
+│   │   └── DriverApp.cs
+│   ├── Dummy/
+│   │   └── SeedApplication.cs
+│   └── Shared/
+│       ├── ApplicationBase.cs
+│       ├── Parser.cs
+│       └── UserLogin.cs
+│
+├── 🏗️ Models/
+│   ├── Users/
+│   │   ├── User.cs          ← Abstract
+│   │   ├── Customer.cs
+│   │   ├── Driver.cs
+│   │   └── Admin.cs
+│   ├── Vehicle/
+│   │   ├── Vehicle.cs       ← Abstract
+│   │   ├── StandardCar.cs
+│   │   ├── SevenSeaterCar.cs
+│   │   └── MiniBus.cs
+│   ├── Booking.cs
+│   ├── Trip.cs
+│   ├── AlcoholTest.cs
+│   ├── PhotoVerification.cs
+│   ├── SafetyCheck.cs       ← Abstract
+│   ├── EmergencyAlert.cs
+│   ├── RefundRequest.cs
+│   ├── AllergyProfile.cs
+│   ├── PassengerVerification.cs
+│   ├── FatigueLog.cs
+│   ├── SpeedLog.cs
+│   └── IncidentReport.cs
+│
+├── ⚙️ Services/
+│   ├── BookingService.cs
+│   ├── DriverService.cs
+│   ├── CustomerService.cs
+│   ├── VehicleService.cs
+│   ├── VerificationService.cs
+│   ├── EmergencyService.cs
+│   ├── RPARefundService.cs
+│   ├── FatigueMonitoringService.cs
+│   ├── SpeedMonitoringService.cs
+│   ├── PassengerVerificationService.cs
+│   ├── LanguageService.cs
+│   ├── BlacklistService.cs
+│   ├── TripOfferService.cs
+│   ├── ScheduledBookingService.cs
+│   ├── IncidentReportService.cs
+│   └── UserService.cs
+│
+├── 🔌 Interfaces/
+│   ├── IRepository.cs
+│   ├── ISafetyCheck.cs
+│   ├── IBookable.cs
+│   ├── ILanguageProvider.cs
+│   ├── IAllergyAware.cs
+│   ├── IRefundProcessor.cs
+│   ├── IReportable.cs
+│   ├── IVehicleCalculator.cs
+│   └── IAlertable.cs
+│
+├── 📊 Enums/
+│   ├── TaxiType.cs
+│   ├── Language.cs
+│   ├── BookingStatus.cs
+│   ├── TripStatus.cs
+│   ├── AllergyType.cs
+│   ├── VerificationStatus.cs
+│   ├── Gender.cs
+│   ├── UserRole.cs
+│   └── EmergencyType.cs
+│
+├── 💾 Data/
+│   ├── JsonRepository.cs
+│   ├── FileHandler.cs
+│   ├── no.json              ← Norsk språkfil
+│   └── en.json              ← Engelsk språkfil
+│
+└── 🧪 TaxiNow.Tests/
+    └── Tests/
+        ├── CustomerTests.cs
+        ├── DriverTests.cs
+        ├── BookingTests.cs
+        ├── VehicleTests.cs
+        ├── RefundTests.cs
+        ├── AdminTests.cs
+        ├── LoginTests.cs
+        └── FatigueTests.cs
+```
