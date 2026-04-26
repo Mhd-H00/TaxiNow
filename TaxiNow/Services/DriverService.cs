@@ -25,20 +25,22 @@ namespace TaxiNow.Services
         public List<Driver> GetAvailableDrivers()
         {
             return _driverRepository.GetAll()
-                .Where(d => d.CanDrive() && !d.IsBlackListed)
+                .Where(d => d.IsAvailable &&
+                            d.IsOnDuty &&
+                            !d.IsBlackListed)
                 .ToList();
         }
 
         public List<Driver> GetAvailableRosaTaxiDrivers()
         {
             return _driverRepository.GetAll()
-                .Where(d => d.CanDrive() &&
+                .Where(d => d.IsAvailable &&
+                            d.IsOnDuty &&
                             !d.IsBlackListed &&
                             d.Gender == Gender.Female &&
                             d.IsPinkTaxiDriver)
                 .ToList();
         }
-
         public Driver? GetDriverById(DriverId id)
         {
             return _driverRepository.GetAll()
