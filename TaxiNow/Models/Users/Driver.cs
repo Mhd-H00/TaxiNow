@@ -94,17 +94,18 @@ namespace TaxiNow.Models
 
         public bool IsWithinWorkingHours()
         {
+            if (StartOfWorkDay == default)
+                return true;
+
             var dateTimeNow = DateTime.Now;
             TimeSpan dif = dateTimeNow - StartOfWorkDay;
             var difHours = dif.TotalHours;
 
             if (difHours >= 13)
-            {
                 return false;
-            }
+
             return true;
         }
-
         public bool IsFatigued()
         {
             var dateTimeNow = DateTime.Now;
