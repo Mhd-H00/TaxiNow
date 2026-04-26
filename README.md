@@ -101,25 +101,35 @@ C4Component
     title Component Diagram: TaxiNow Project Structure
 
     Container_Boundary(core, "TaxiNow (Main Application)") {
-        Component(prog, "Program.cs", "C# / .NET", "Entry point: Coordinates system startup")
+        Component(prog, "Program.cs", "C# / .NET", "Entry point: Coordinates system startup and dependency injection")
         
-        Component(srv, "Services Layer", "8 Service Files", "Business logic for rides, drivers, and users")
+        Component(srv, "Services Layer", "15+ Service Files", "BookingService, DriverService, CustomerService, VehicleService, VerificationService, EmergencyService, RPARefundService, FatigueMonitoringService, SpeedMonitoringService, PassengerVerificationService, LanguageService, BlacklistService, TripOfferService, ScheduledBookingService, IncidentReportService")
         
-        Component(mdl, "Models & Interfaces", "22 Files", "Data structures (11), Abstracts (3), and Contracts (8)")
+        Component(app, "Application Layer", "6 Files", "AdminMainApp, AdminDriverApp, AdminCustomerApp, CustomerApp, SearchAndBookingApp, DriverApp")
         
-        Component(enm, "Enums Folder", "11 Files", "System constants and status types")
+        Component(mdl, "Models Layer", "20+ Files", "User(abstract), Driver, Customer, Admin, Vehicle(abstract), StandardCar, SevenSeaterCar, MiniBus, Booking, Trip, AlcoholTest, PhotoVerification, SafetyCheck(abstract), EmergencyAlert, RefundRequest, AllergyProfile, PassengerVerification, FatigueLog, SpeedLog, IncidentReport")
         
-        Component(data, "Data Access", "FileHandler.cs", "Handles JSON/CSV file persistence")
+        Component(iface, "Interfaces", "9 Files", "IRepository, ISafetyCheck, IBookable, ILanguageProvider, IAllergyAware, IRefundProcessor, IReportable, IVehicleCalculator, IAlertable")
+        
+        Component(enm, "Enums", "9 Files", "TaxiType, Language, BookingStatus, TripStatus, AllergyType, VerificationStatus, Gender, UserRole, EmergencyType, RefundStatus")
+        
+        Component(data, "Data Access", "JsonRepository + FileHandler", "Generic JsonRepository<T> handles all JSON persistence for customers, drivers, vehicles, bookings")
+        
+        Component(lang, "Language Files", "no.json + en.json", "Full Norwegian and English translation support")
     }
 
     Container_Boundary(tests, "TaxiNow.Tests") {
-        Component(tst, "Unit Tests", "8 Files", "Verifies business logic and service edge cases")
+        Component(tst, "Unit Tests", "53 Tests / 8 Files", "CustomerTests, DriverTests, BookingTests, VehicleTests, RefundTests, AdminTests, LoginTests, FatigueTests using xUnit and Moq")
     }
 
-    %% Relationships and Data Flow
-    Rel(prog, srv, "Invokes", "Calls services")
-    Rel(srv, mdl, "Uses", "Data contracts")
-    Rel(mdl, enm, "Defines", "Types")
-    Rel(srv, data, "Persists", "File I/O")
+    Rel(prog, app, "Creates and starts", "Dependency Injection")
+    Rel(prog, srv, "Initializes", "Service setup")
+    Rel(app, srv, "Calls", "Business logic")
+    Rel(srv, mdl, "Uses", "Domain models")
+    Rel(srv, data, "Persists", "JSON File I/O")
+    Rel(mdl, iface, "Implements", "Contracts")
+    Rel(mdl, enm, "Uses", "Type definitions")
+    Rel(app, lang, "Reads", "Language support")
     Rel(tst, srv, "Tests", "Logic validation")
+    Rel(tst, mdl, "Tests", "Model validation")
 ```
