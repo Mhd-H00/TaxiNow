@@ -176,5 +176,16 @@
   "rpa_rejected_small": "Differansen er innenfor akseptabelt område",
   "rpa_partial": "Delvis refusjon godkjent (50%)",
   "rpa_full": "Full refusjon godkjent",
-  "rpa_escalated": "Differansen er for stor — eskalert til admin"
+  "rpa_escalated": "Differansen er for stor — eskalert til admin",
+  "step1_alcohol": "Steg 1: Alkoholtest",
+  "step2_photo": "Steg 2: Fotoverifisering",
+  "shift_approved": "VAKTSTART GODKJENT!",
+  "both_must_pass": "Begge må bestå for å starte vakt!",
+  "shift_blocked_alcohol": "Vaktstart blokkert! Alkoholtest feilet.",
+  "shift_blocked_photo": "Vaktstart blokkert! Fotoverifisering feilet.",
+  "press_to_begin": "Trykk en tast for å begynne...",
+  "connecting_device": "Kobler til alkoholtestenhet...",
+  "activating_camera": "Aktiverer kamera...",
+  "verification_title": "VAKTSTART VERIFISERING",
+  "driver_label": "Sjåfør:"
 }

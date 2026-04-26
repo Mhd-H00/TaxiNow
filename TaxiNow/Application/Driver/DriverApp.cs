@@ -116,11 +116,13 @@ namespace TaxiNow.Application
             {
                 Console.WriteLine(lang.GetText("shift_ending"));
                 _currentDriver.EndWorkDay();
+                _driverService.SetDriverAvailability(_currentDriver.Id, false);
                 Console.WriteLine("✅ " + lang.GetText("shift_ended"));
             }
             else
             {
                 Console.WriteLine(lang.GetText("shift_starting"));
+
                 bool verified = _verificationService
                     .PerformShiftStartVerification(_currentDriver);
 
@@ -129,6 +131,8 @@ namespace TaxiNow.Application
                     Console.WriteLine("❌ " + lang.GetText("shift_blocked"));
                     return;
                 }
+
+                _driverService.SetDriverAvailability(_currentDriver.Id, true);
                 Console.WriteLine("✅ " + lang.GetText("shift_started"));
             }
         }
@@ -168,23 +172,25 @@ namespace TaxiNow.Application
 
         private void ViewVehicleInfo()
         {
-                var lang = LanguageService.Current;
-                Console.WriteLine();
-                if (_currentDriver is null) { Console.WriteLine(lang.GetText("not_found")); return; }
-                var vehicle = _vehicleService.GetAllVehicles()
-                    .FirstOrDefault(v => v.OwnerId == _currentDriver.Id);
-                if (vehicle is not null)
-                {
-                    string colorKey = $"color_{vehicle.Color.ToLower()}";
-                    string colorText = lang.GetText(colorKey) != $"[{colorKey}]"
-                        ? lang.GetText(colorKey)
-                        : vehicle.Color;
-
-                    Console.WriteLine($"  {vehicle.LicensePlate} | {vehicle.Model} | {colorText} | {vehicle.Year}");
-                }
-                else
-                    Console.WriteLine(lang.GetText("no_vehicle"));
-            
+            var lang = LanguageService.Current;
+            Console.WriteLine();
+            if (_currentDriver is null)
+            {
+                Console.WriteLine(lang.GetText("not_found"));
+                return;
+            }
+            var vehicle = _vehicleService.GetAllVehicles()
+                .FirstOrDefault(v => v.OwnerId == _currentDriver.Id);
+            if (vehicle is not null)
+            {
+                string colorKey = $"color_{vehicle.Color.ToLower()}";
+                string colorText = lang.GetText(colorKey) != $"[{colorKey}]"
+                    ? lang.GetText(colorKey)
+                    : vehicle.Color;
+                Console.WriteLine($"  {vehicle.LicensePlate} | {vehicle.Model} | {colorText} | {vehicle.Year}");
+            }
+            else
+                Console.WriteLine(lang.GetText("no_vehicle"));
         }
 
         private void ViewPerformance()
