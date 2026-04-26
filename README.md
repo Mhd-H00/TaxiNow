@@ -94,7 +94,7 @@ I tillegg er Interfaces og Enums skilt ut i egne hovedmapper.
 
 
 
-# Project structure
+# 🏗️ Prosjektstruktur
 
 ```mermaid
 C4Component
