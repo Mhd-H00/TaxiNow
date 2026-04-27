@@ -46,7 +46,7 @@ namespace TaxiNow.Application.Shared
                 var totalMatches = equalCustomer + equalDrivers + equalAdmins;
                 if (totalMatches > 1)
                 {
-                    Console.WriteLine("You need to provde UserId");
+                    Console.WriteLine("You need to provide UserId");
 
                     var userRole = ReturnUserRole();
 
