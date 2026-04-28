@@ -183,5 +183,6 @@
   "connecting_device": "Connecting to alcohol test device...",
   "activating_camera": "Activating camera...",
   "verification_title": "SHIFT START VERIFICATION",
-  "driver_label": "Driver:"
+  "driver_label": "Driver:",
+  "manage_blacklist": "Manage blacklist"
 }

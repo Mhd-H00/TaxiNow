@@ -28,7 +28,7 @@ namespace TaxiNow.Models
             return (decimal)km * basePrice;
         }
 
-        public override bool CanAcceptPassengers(int count)
+        public override bool CanTakePassengers(int count)
         {
             return count > 0 && count <= MaxPassengers;
         }

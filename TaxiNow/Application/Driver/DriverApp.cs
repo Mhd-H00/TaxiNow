@@ -15,6 +15,7 @@ namespace TaxiNow.Application
         private readonly FatigueMonitoringService _fatigueMonitoringService;
         private readonly VerificationService _verificationService;
         private readonly EmergencyService _emergencyService;
+        private readonly DriverPerformanceService _driverPerformanceService;
         private Driver? _currentDriver;
 
         public DriverApp(
@@ -24,7 +25,8 @@ namespace TaxiNow.Application
             VehicleService vehicleService,
             FatigueMonitoringService fatigueMonitoringService,
             VerificationService verificationService,
-            EmergencyService emergencyService)
+            EmergencyService emergencyService,
+            DriverPerformanceService driverPerformanceService)
             : base(userService)
         {
             _driverService = driverService;
@@ -33,6 +35,7 @@ namespace TaxiNow.Application
             _fatigueMonitoringService = fatigueMonitoringService;
             _verificationService = verificationService;
             _emergencyService = emergencyService;
+            _driverPerformanceService = driverPerformanceService;
         }
 
         public void DriverMenu(Driver? loggedInDriver = null)
@@ -194,17 +197,10 @@ namespace TaxiNow.Application
         }
 
         private void ViewPerformance()
-        {
-            var lang = LanguageService.Current;
-            Console.WriteLine();
-            if (_currentDriver is not null)
-            {
-                Console.WriteLine($"  {lang.GetText("total_trips")} {_currentDriver.TotalTripsCompleted}");
-                Console.WriteLine($"  {lang.GetText("rating")} {_currentDriver.Rating:F1}/5.0");
-                Console.WriteLine($"  {lang.GetText("on_duty")} {(_currentDriver.IsOnDuty ? lang.GetText("yes_text") : lang.GetText("no_text"))}");
-                Console.WriteLine($"  {lang.GetText("today_earnings")} {_currentDriver.TodayEarnings:F2} NOK");
-            }
-        }
+{
+    		if (_currentDriver is null) return;
+    		_driverPerformanceService.GenerateEndOfShiftReport(_currentDriver);
+}
 
         private void ViewVerificationHistory()
         {
