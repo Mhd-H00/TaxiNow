@@ -10,8 +10,7 @@ namespace TaxiNow.Models
         public SevenSeaterCar(DriverId ownerId, string model, string licenseplate) 
             : base(ownerId, model, TaxiType.SevenSeater, licenseplate)
         {
-            MaxPassengers = 6; // 7 seats total: 1 driver + 6 passengers
-            
+            MaxPassengers = 6;
         }
 
         public override string GetVehicleInfo()
@@ -27,11 +26,11 @@ namespace TaxiNow.Models
 
         public override decimal CalculatePrice(double km)
         {
-            const decimal basePrice = 35m; // 35 NOK/km
+            const decimal basePrice = 35m;
             return (decimal)km * basePrice;
         }
 
-        public override bool CanAcceptPassengers(int count)
+        public override bool CanTakePassengers(int count)
         {
             return count > 0 && count <= MaxPassengers;
         }

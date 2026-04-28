@@ -1,25 +1,20 @@
 ﻿using System;
 using System.Text.Json.Serialization;
 using TaxiNow.Enums;
+using TaxiNow.Interfaces;
 
 namespace TaxiNow.Models
 {
-
-    // Added to avoid needing to create and read from multiple vehicle repos for each vehicle type.
     [JsonPolymorphic(TypeDiscriminatorPropertyName = "$type")]
     [JsonDerivedType(typeof(MiniBus), "minibus")]
     [JsonDerivedType(typeof(StandardCar), "standardcar")]
     [JsonDerivedType(typeof(SevenSeaterCar), "sevenseatercar")]
-
-    public abstract class Vehicle 
+    public abstract class Vehicle : IVehicleCalculator
     {
         public int Id { get; set; }
-
-        // Refrence to drivers id
         public DriverId OwnerId { get; init; }
         public TaxiType Type { get; init; }
 
-        // License plate can be null or empty, but if provided, it must be exactly 7 characters long
         private string? _licensePlate;
         public string? LicensePlate 
         {
@@ -41,7 +36,6 @@ namespace TaxiNow.Models
         public string Model { get; set; } 
         public string Color { get; set; } = string.Empty;
 
-        // Year can be null, but if provided, it must be between 1800 and the current year.
         private int? _year;
         public int? Year
         {
@@ -56,25 +50,20 @@ namespace TaxiNow.Models
         }
 
         public bool IsAvailable { get; set; } = true;
-        
-        
         public bool IsSmokeFree { get; set; } = true;
         public bool HasPetHair { get; set; } = false;
-        
         public bool HasAirFreshener { get; set; } = false;
 
-        protected Vehicle(DriverId ownerId, string model, TaxiType TaxiType, string licenseplate)
+        protected Vehicle(DriverId ownerId, string model, TaxiType taxiType, string licenseplate)
         {
             OwnerId = ownerId;
             Model = model;
-            Type = TaxiType;
+            Type = taxiType;
             LicensePlate = licenseplate;
         }
 
-
-
         public abstract string GetVehicleInfo();
-        public abstract decimal CalculatePrice(double km);
-        public abstract bool CanAcceptPassengers(int count);
+        public abstract decimal CalculatePrice(double distance);
+        public abstract bool CanTakePassengers(int count);
     }
 }

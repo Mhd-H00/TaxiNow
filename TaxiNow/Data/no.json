@@ -187,5 +187,6 @@
   "connecting_device": "Kobler til alkoholtestenhet...",
   "activating_camera": "Aktiverer kamera...",
   "verification_title": "VAKTSTART VERIFISERING",
-  "driver_label": "Sjåfør:"
+  "driver_label": "Sjåfør:",
+  "manage_blacklist": "Administrer svarteliste"
 }

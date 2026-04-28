@@ -31,9 +31,12 @@ public class Program
         var languageService = new LanguageService(dataFolder);
         var bookingService = new BookingService(bookingRepository, driverService, vehicleService);
         var verificationService = new VerificationService(driverService, dataFolder);
+        var driverPerformanceService = new DriverPerformanceService(
+            bookingRepository, fatigueMonitoringService, dataFolder);
         var emergencyService = new EmergencyService(dataFolder);
         var rpaRefundService = new RPARefundService(dataFolder);
-        var passengerVerificationService = new PassengerVerificationService(dataFolder);
+        var blacklistService = new BlacklistService(customerRepository, dataFolder);
+        
 
         // 3. Instantiate Sub-Applications (This fixes your "does not exist" errors)
         var adminDriverApp = new AdminDriverApp(userService, driverService, fatigueMonitoringService, vehicleService);
@@ -50,7 +53,7 @@ public class Program
         var loginApp = new UserLogin(userService);
 
         var adminMainApp = new AdminMainApp(
-            adminDriverApp, adminCustomerApp, emergencyService, rpaRefundService);
+            adminDriverApp, adminCustomerApp, emergencyService, rpaRefundService, blacklistService);
 
         var customerApp = new CustomerApp(
             languageService, customerSearchApp, userService,
@@ -59,7 +62,8 @@ public class Program
         var driverApp = new DriverApp(
             userService, driverService, bookingService,
             vehicleService, fatigueMonitoringService,
-            verificationService, emergencyService);
+            verificationService, emergencyService,
+            driverPerformanceService);
 
         // 5. Seed data
         var adminDummy = new AdminDummy(userService);

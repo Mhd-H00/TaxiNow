@@ -5,43 +5,39 @@ using TaxiNow.Interfaces;
 
 namespace TaxiNow.Models
 {
-    public class Customer : User/*, IAllergyAware*/
+    public class Customer : User
     {
-        // StrongId
         public CustomerId Id { get; init; }
         public string LoyaltyTier { get; set; }
         public int TotalRides { get; set; }
         public int LoyaltyPoints { get; private set; }
         public TaxiType PreferredTaxiType { get; set; } = TaxiType.Standard; 
-        //public AllergyProfile AllergyProfile { get; set; }
+        public AllergyProfile AllergyProfile { get; set; }
         public bool IsBlackListed { get; set; }
 
-        // Lists
         public List<Booking> BookingHistory { get; set; } = new List<Booking>();
         private List<AllergyType> _allergies = new List<AllergyType>();
         private List<string> FavouriteLocations = new List<string>();
         private List<DriverId> FavouriteDriverIds = new List<DriverId>();
-
 
         public Customer(CustomerId id, string name, string phoneNumber, string email)
             : base(name, phoneNumber, email, UserRole.Customer)
         {
             Id = id;
             LoyaltyTier = "Standard";
-            //AllergyProfile = new AllergyProfile(id, Id);
+    
+            
+            int numericId = int.Parse(id.Value.Substring(1));
+    
+           
+            AllergyProfile = new AllergyProfile(numericId, id);
         }
 
         public bool CanBookTrip()
         {
-            if (IsBlackListed == false)
-            {
-                return true;
-            }
-            return false;
+            return !IsBlackListed;
         }
 
-
-        // Adds loyalty points. (10 points + earned points)
         public void AddLoyaltyPoints()
         {
             LoyaltyPoints += 10;
@@ -50,28 +46,23 @@ namespace TaxiNow.Models
         public override string GetUserInfo() =>
             $"Customer: {Name} | Phone: {PhoneNumber} | Preferred: {PreferredTaxiType}";
 
-
         public override string GetWelcomeMessage()
         {
             return $"Welcome, {Name}!";
         }
 
-
         public List<AllergyType> GetAllergies() => _allergies;
-
 
         public void AddAllergy(AllergyType allergy)
         {
             if (!_allergies.Contains(allergy))
             {
                 _allergies.Add(allergy);
-                //AllergyProfile.AddAllergy(allergy);
+                AllergyProfile.AddAllergy(allergy);
             }
         }
 
-
         public bool HasAllergy(AllergyType allergy) => _allergies.Contains(allergy);
-
 
         public void Blacklist()
         {
@@ -79,16 +70,10 @@ namespace TaxiNow.Models
         }
     }
 
-
-
-
-
     public record struct CustomerId(string Value)
     {
-        // Returns the CustomerID as a string
         public override string ToString() => Value;
 
-        // Checks that input satisfies CustomerId requirements and parses the string input into a CustomerId
         public static bool TryParse(string input, out CustomerId id)
         {
             id = default;
@@ -108,7 +93,6 @@ namespace TaxiNow.Models
                 return true;
             }
             return false;
-
         }
     }
 }

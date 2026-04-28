@@ -67,26 +67,26 @@ namespace TaxiNow.Tests.UnitTests.Models.Vehicle
         }
 
         [Fact]
-        public void StandardCar_CanAcceptPassengers_ShouldReturnFalseIfNotAvailableSeats()
+        public void StandardCar_CanTakePassengers_ShouldReturnFalseIfNotAvailableSeats()
         {
             var car = new StandardCar(new DriverId("001"), "Skoda Octavia", "PX43132");
-            var result = car.CanAcceptPassengers(5);
+            var result = car.CanTakePassengers(5);
             Assert.False(result);
         }
 
         [Fact]
-        public void SevenSeaterCar_CanAcceptPassengers_ShouldReturnFalseIfNotAvailableSeats()
+        public void SevenSeaterCar_CanTakePassengers_ShouldReturnFalseIfNotAvailableSeats()
         {
             var car = new SevenSeaterCar(new DriverId("001"), "Skoda Octavia", "PX43132");
-            var result = car.CanAcceptPassengers(7);
+            var result = car.CanTakePassengers(7);
             Assert.False(result);
         }
 
         [Fact]
-        public void MiniBus_CanAcceptPassengers_ShouldReturnFalseIfNotAvailableSeats()
+        public void MiniBus_CanTakePassengers_ShouldReturnFalseIfNotAvailableSeats()
         {
             var car = new MiniBus(new DriverId("001"), "Skoda Octavia", "PX43132");
-            var result = car.CanAcceptPassengers(16);
+            var result = car.CanTakePassengers(16);
             Assert.False(result);
         }
 

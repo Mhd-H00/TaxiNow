@@ -1,9 +1,10 @@
 ﻿using System;
 using TaxiNow.Enums;
+using TaxiNow.Interfaces;
 
 namespace TaxiNow.Models
 {
-    public class Booking
+    public class Booking : IBookable
     {
         private string _pickupLocation = string.Empty;
         private string _destination = string.Empty;

@@ -13,17 +13,21 @@ namespace TaxiNow.Application
         private readonly AdminCustomerApp _adminCustomerApp;
         private readonly EmergencyService _emergencyService;
         private readonly RPARefundService _rpaRefundService;
+        
+        private readonly BlacklistService _blacklistService;
 
         public AdminMainApp(
             AdminDriverApp adminDriverApp,
             AdminCustomerApp adminCustomerApp,
             EmergencyService emergencyService,
-            RPARefundService rpaRefundService)
+            RPARefundService rpaRefundService,
+            BlacklistService blacklistService)
         {
             _adminDriverApp = adminDriverApp;
             _adminCustomerApp = adminCustomerApp;
             _emergencyService = emergencyService;
             _rpaRefundService = rpaRefundService;
+            _blacklistService = blacklistService;
         }
 
         public void AdminMainMenu()
@@ -39,6 +43,7 @@ namespace TaxiNow.Application
                 Console.WriteLine($"║  2. {lang.GetText("manage_drivers"),-33}║");
                 Console.WriteLine($"║  3. {lang.GetText("manage_refunds"),-33}║");
                 Console.WriteLine($"║  4. {lang.GetText("emergency_alerts"),-33}║");
+                Console.WriteLine($"║  5. {lang.GetText("manage_blacklist"),-33}║");
                 Console.WriteLine($"║  q. {lang.GetText("back"),-33}║");
                 Console.WriteLine("╚══════════════════════════════════════╝");
                 Console.Write($"\n{lang.GetText("choice")} ");
@@ -57,6 +62,9 @@ namespace TaxiNow.Application
                         break;
                     case "4":
                         ViewEmergencyAlerts();
+                        break;
+                    case "5":
+                        ManageBlacklist();
                         break;
                     case "q":
                         return;
@@ -107,5 +115,34 @@ namespace TaxiNow.Application
             Console.WriteLine($"\n{lang.GetText("press_key")}");
             Console.ReadKey();
         }
-    } // Closes AdminMainApp
-} // Closes TaxiNow.Application
+
+        private void ManageBlacklist()
+        {
+            var lang = LanguageService.Current;
+            Console.Clear();
+            Console.WriteLine("\n╔══════════════════════════════════════╗");
+            Console.WriteLine($"║  {lang.GetText("manage_blacklist"),-36}║");
+            Console.WriteLine("╠══════════════════════════════════════╣");
+            Console.WriteLine("║  1. Se ventende saker                ║");
+            Console.WriteLine("║  2. Se alle saker                    ║");
+            Console.WriteLine($"║  q. {lang.GetText("back"),-33}║");
+            Console.WriteLine("╚══════════════════════════════════════╝");
+            Console.Write($"\n{lang.GetText("choice")} ");
+
+            var choice = Console.ReadLine();
+            switch (choice)
+            {
+                case "1":
+                    _blacklistService.ShowPendingRequests();
+                    break;
+                case "2":
+                    _blacklistService.ShowAllRequests();
+                    break;
+            }
+
+            Console.WriteLine($"\n{lang.GetText("press_key")}");
+            Console.ReadKey();
+        }
+    }
+    
+} 
