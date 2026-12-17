@@ -2,6 +2,12 @@
 
 ![PinkTaxi](./Images/PinkTaxi.png)
 
+# 🚕 TaxiNow
+
+[![.NET Build and Test](https://github.com/Mhd-H00/TaxiNow/actions/workflows/main.yml/badge.svg?branch=MainTaxiNow)](https://github.com/Mhd-H00/TaxiNow/actions/workflows/main.yml)
+
+![PinkTaxi](./Images/PinkTaxi.png)
+
 ## 👥 Bidragsytere 
 - Mohammad Hoori (Team Lead, utvikler) <br>  
 - Mobin Aryan (GitHub ansvarlig, utvikler) <br>  
