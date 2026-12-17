@@ -54,6 +54,30 @@ automatisering av utviklingsprosessen.
 
 [Se GitHub Actions](https://github.com/Mhd-H00/TaxiNow/actions)
 
+### ⚡ Optimalisering av CI-prosessen
+
+CI-prosessen er videreutviklet med fokus på
+automatisering, ressursutnyttelse og effektivitet.
+
+Implementerte forbedringer:
+
+- Gjenbruk av NuGet-avhengigheter gjennom caching.
+- Filtrering av dokumentasjonsendringer.
+- Automatisk kansellering av utdaterte kjøringer.
+- Tidsbegrensning for automatiserte prosesser.
+- Oppdatering av GitHub Actions til nyere versjoner.
+
+#### Verifiserte resultater
+
+- 61 av 61 enhetstester bestått.
+- 0 kompileringsfeil.
+- 0 kompileringsadvarsler.
+- Omtrent 41 MB avhengigheter gjenbrukt fra cache.
+- Siste målte kjøretid: 39 sekunder.
+
+Videre optimalisering baseres på måling, analyse
+og evaluering av automatiseringsprosessen.
+
 ## 📦 Avhengigheter
 Prosjektet har følgende avhengigheter 
 - Xunit, testbibliotek 
