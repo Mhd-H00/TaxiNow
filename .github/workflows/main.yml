@@ -2,9 +2,9 @@ name: .NET Build and Test
 
 on:
   push:
-    branches: [main]
+    branches: [MainTaxiNow]
   pull_request:
-    branches: [main]
+    branches: [MainTaxiNow]
   workflow_dispatch:
 
 permissions:
