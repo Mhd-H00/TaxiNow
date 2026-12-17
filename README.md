@@ -28,6 +28,25 @@ Prosjektet er delt inn i følgende hovedgrener: <br>
 - feature/utviklergitansvarlig-core (Mobins gren)
 - feature/utviklertester-core (Kristians gren)
 
+## 🔄 Kontinuerlig integrasjon (CI)
+
+Prosjektet benytter GitHub Actions for automatisert bygging
+og testing av applikasjonen.
+
+Ved endringer i MainTaxiNow eller ved opprettelse og
+oppdatering av pull requests kjøres følgende prosess automatisk:
+
+- Installasjon av .NET 10 SDK
+- Gjenoppretting av prosjektavhengigheter
+- Kompilering av applikasjonen
+- Kjøring av automatiserte enhetstester med xUnit og Moq
+- Rapportering av resultatene
+
+Formålet er å redusere manuelle kontrolloppgaver,
+oppdage feil tidlig og forbedre kodekvaliteten gjennom
+automatisering av utviklingsprosessen.
+
+[Se GitHub Actions](https://github.com/Mhd-H00/TaxiNow/actions)
 
 ## 📦 Avhengigheter
 Prosjektet har følgende avhengigheter 
